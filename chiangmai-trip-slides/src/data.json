@@ -1,0 +1,1254 @@
+{
+ "title": "yipeng trip - 22 - 28 Nov",
+ "sheetUrl": "https://docs.google.com/spreadsheets/d/1FoFcDzb90dFxXOFXzoJ7bhpbqY4C0OQFCg5xcyhwu-w/edit",
+ "days": [
+  {
+   "idx": 1,
+   "dow": "SUN",
+   "date": "22 พ.ย.",
+   "items": [
+    {
+     "time": "07:00",
+     "text": "to Suvannabhoom",
+     "rows": [
+      5
+     ],
+     "cell": "B5",
+     "kind": "travel",
+     "start": 420,
+     "end": 660
+    },
+    {
+     "time": "11:00",
+     "text": "Depart",
+     "rows": [
+      13
+     ],
+     "cell": "B13",
+     "kind": "activity",
+     "start": 660,
+     "end": 720
+    },
+    {
+     "time": "12:00",
+     "text": "arrived",
+     "rows": [
+      15
+     ],
+     "cell": "B15",
+     "kind": "activity",
+     "start": 720,
+     "end": 750
+    },
+    {
+     "time": "12:30",
+     "text": "drive 14 mins to cafe",
+     "rows": [
+      16
+     ],
+     "cell": "B16",
+     "kind": "travel",
+     "start": 750,
+     "end": 780
+    },
+    {
+     "time": "13:00",
+     "text": "Always LOAF U Tha Phae Gate",
+     "rows": [
+      17
+     ],
+     "cell": "B17",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/z44AD9JD3bySHs1H7",
+     "linkFromOtherCell": false,
+     "gmapsName": "Always LOAF U Eatery & Cafe (Tha Phae Gate)",
+     "coords": [
+      18.7882857,
+      98.9945579
+     ],
+     "img": "assets/z44AD9JD3bySHs1H7.jpg",
+     "start": 780,
+     "end": 900
+    },
+    {
+     "time": "15:00",
+     "text": "out of cafe, drive 9 mins",
+     "rows": [
+      21
+     ],
+     "cell": "B21",
+     "kind": "travel",
+     "start": 900,
+     "end": 930
+    },
+    {
+     "time": "15:30",
+     "text": "check in hotel",
+     "rows": [
+      22
+     ],
+     "cell": "B22",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/mR3MznQ4r4GR48hU6",
+     "linkFromOtherCell": false,
+     "gmapsName": "โรงแรมฮ็อป อินน์ เชียงใหม่ ช้างคลาน",
+     "coords": [
+      18.7735935,
+      98.9979586
+     ],
+     "img": "assets/mR3MznQ4r4GR48hU6.jpg",
+     "start": 930,
+     "end": 1020
+    },
+    {
+     "time": "17:00",
+     "text": "out to market, drive 4 mins",
+     "rows": [
+      25
+     ],
+     "cell": "B25",
+     "kind": "travel",
+     "start": 1020,
+     "end": 1050
+    },
+    {
+     "time": "17:30",
+     "text": "ถนนคนเดินท่าแพ",
+     "rows": [
+      26
+     ],
+     "cell": "B26",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/AawkRctP1ZMhNjAc9",
+     "linkFromOtherCell": false,
+     "gmapsName": "ถนนคนเดินท่าแพ",
+     "coords": [
+      18.7877956,
+      98.9929613
+     ],
+     "img": "assets/AawkRctP1ZMhNjAc9.jpg",
+     "start": 1050,
+     "end": 1080
+    },
+    {
+     "time": "18:00",
+     "text": "ถนนคนเดินเชียงใหม่",
+     "rows": [
+      27
+     ],
+     "cell": "B27",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/CpUkzJJGEkBYysQ17",
+     "linkFromOtherCell": false,
+     "gmapsName": "ถนนคนเดินเชียงใหม่",
+     "coords": [
+      18.7883222,
+      98.9863534
+     ],
+     "img": "assets/CpUkzJJGEkBYysQ17.jpg",
+     "start": 1080,
+     "end": 1110
+    },
+    {
+     "time": "18:30",
+     "text": "out to market, drive 4 mins",
+     "rows": [
+      28
+     ],
+     "cell": "B28",
+     "kind": "travel",
+     "start": 1110,
+     "end": 1140
+    },
+    {
+     "time": "19:00",
+     "text": "MaHoRee city of music",
+     "rows": [
+      29
+     ],
+     "cell": "B29",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/EGYhng3YnkMKWvvu7",
+     "linkFromOtherCell": false,
+     "gmapsName": "MaHoRee city of music",
+     "coords": [
+      18.7889544,
+      98.9879476
+     ],
+     "img": "assets/EGYhng3YnkMKWvvu7.jpg",
+     "start": 1140,
+     "end": 1260
+    },
+    {
+     "time": "21:00",
+     "text": "back to hotel, drive 6 mins",
+     "rows": [
+      33
+     ],
+     "cell": "B33",
+     "kind": "travel",
+     "start": 1260,
+     "end": 1290
+    }
+   ]
+  },
+  {
+   "idx": 2,
+   "dow": "MON",
+   "date": "23 พ.ย.",
+   "items": [
+    {
+     "time": "07:30",
+     "text": "out to temple, drive 20 mins",
+     "rows": [
+      6
+     ],
+     "cell": "C6",
+     "kind": "travel",
+     "start": 450,
+     "end": 480
+    },
+    {
+     "time": "08:00",
+     "text": "เฮือนกาสะลอง เช่าชุดวัดต้นเกว๋น",
+     "rows": [
+      7
+     ],
+     "cell": "C7",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/q5gdMaxVBg4yHVLY7",
+     "linkFromOtherCell": false,
+     "gmapsName": "เฮือนกาสะลอง เช่าชุดวัดต้นเกว๋น",
+     "coords": [
+      18.723151,
+      98.925499
+     ],
+     "img": "assets/q5gdMaxVBg4yHVLY7.jpg",
+     "start": 480,
+     "end": 510
+    },
+    {
+     "time": "08:30",
+     "text": "วัดต้นเกว๋น",
+     "rows": [
+      8
+     ],
+     "cell": "C8",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/VmMiaBhuMG88MCFF6",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดอินทราวาส (วัดต้นเกว๋น)",
+     "coords": [
+      18.7228125,
+      98.9254375
+     ],
+     "img": "assets/VmMiaBhuMG88MCFF6.jpg",
+     "start": 510,
+     "end": 600
+    },
+    {
+     "time": "10:00",
+     "text": "out to bruch, 20 mins",
+     "rows": [
+      11
+     ],
+     "cell": "C11",
+     "kind": "travel",
+     "start": 600,
+     "end": 630
+    },
+    {
+     "time": "10:30",
+     "text": "เช้า เช้า อาหารเช้าเชียงใหม่",
+     "rows": [
+      12
+     ],
+     "cell": "C12",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/k2mzMptCC1KmVkRs5",
+     "linkFromOtherCell": false,
+     "gmapsName": "เช้า เช้า อาหารเช้าเชียงใหม่",
+     "coords": [
+      18.7966547,
+      98.9713361
+     ],
+     "img": "assets/k2mzMptCC1KmVkRs5.jpg",
+     "start": 630,
+     "end": 750
+    },
+    {
+     "time": "12:30",
+     "text": "out to wandering, drive 3 mins",
+     "rows": [
+      16
+     ],
+     "cell": "C16",
+     "kind": "travel",
+     "start": 750,
+     "end": 780
+    },
+    {
+     "time": "13:00",
+     "text": "One Nimman",
+     "rows": [
+      17
+     ],
+     "cell": "C17",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/DtDGowUQr4Y1xPoUA",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัน นิมมาน",
+     "coords": [
+      18.8001447,
+      98.9676326
+     ],
+     "img": "assets/DtDGowUQr4Y1xPoUA.jpg",
+     "start": 780,
+     "end": 810
+    },
+    {
+     "time": "13:30",
+     "text": "เดินเล่น หาร้านนั่ง",
+     "rows": [
+      18
+     ],
+     "cell": "C18",
+     "kind": "activity",
+     "start": 810,
+     "end": 870
+    },
+    {
+     "time": "14:30",
+     "text": "walk to ร้านเช่าชุด 1 mins",
+     "rows": [
+      20
+     ],
+     "cell": "C20",
+     "kind": "travel",
+     "start": 870,
+     "end": 900
+    },
+    {
+     "time": "15:00",
+     "text": "Thai Story Studio",
+     "rows": [
+      21
+     ],
+     "cell": "C21",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/AdSermPUPXWBqZPj9",
+     "linkFromOtherCell": false,
+     "gmapsName": "Thai Story Studio ร้านเช่าชุดไทยเชียงใหม่ Thai Costume Rental",
+     "coords": [
+      18.7989279,
+      98.9688249
+     ],
+     "img": "assets/AdSermPUPXWBqZPj9.jpg",
+     "start": 900,
+     "end": 960
+    },
+    {
+     "time": "16:00",
+     "text": "out to cafe, drive 8 mins",
+     "rows": [
+      23
+     ],
+     "cell": "C23",
+     "kind": "travel",
+     "start": 960,
+     "end": 990
+    },
+    {
+     "time": "16:30",
+     "text": "Slow3 Cafe",
+     "rows": [
+      24
+     ],
+     "cell": "C24",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/oxTusX2JXxFYJ3E98",
+     "linkFromOtherCell": false,
+     "gmapsName": "Slow3 Cafe",
+     "coords": [
+      18.7916949,
+      98.9938673
+     ],
+     "img": "assets/oxTusX2JXxFYJ3E98.jpg",
+     "start": 990,
+     "end": 1020
+    },
+    {
+     "time": "17:00",
+     "text": "or Starbucks Thapae Gate",
+     "rows": [
+      25
+     ],
+     "cell": "C25",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/hFuZhC7eznmELdoa9",
+     "linkFromOtherCell": false,
+     "gmapsName": "สตาร์บัคส์",
+     "coords": [
+      18.7879713,
+      98.9936925
+     ],
+     "img": "assets/hFuZhC7eznmELdoa9.jpg",
+     "start": 1020,
+     "end": 1050
+    },
+    {
+     "time": "17:30",
+     "text": "เลิกงาน",
+     "rows": [
+      26
+     ],
+     "cell": "C26",
+     "kind": "activity",
+     "start": 1050,
+     "end": 1080
+    },
+    {
+     "time": "18:00",
+     "text": "out to temple, drive 4 mins",
+     "rows": [
+      27
+     ],
+     "cell": "C27",
+     "kind": "travel",
+     "start": 1080,
+     "end": 1110
+    },
+    {
+     "time": "18:30",
+     "text": "วัดเจดีย์หลวงวรวิหาร",
+     "rows": [
+      28
+     ],
+     "cell": "C28",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/Tsj2biMwNz7ZdT8Q7",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดเจดีย์หลวงวรวิหาร",
+     "coords": [
+      18.7869693,
+      98.9865804
+     ],
+     "img": "assets/Tsj2biMwNz7ZdT8Q7.jpg",
+     "start": 1110,
+     "end": 1140
+    },
+    {
+     "time": "19:00",
+     "text": "เดินเล่นรอบดูดวงประทีป",
+     "rows": [
+      29
+     ],
+     "cell": "C29",
+     "kind": "activity",
+     "start": 1140,
+     "end": 1170
+    }
+   ]
+  },
+  {
+   "idx": 3,
+   "dow": "TUE",
+   "date": "24 พ.ย.",
+   "items": [
+    {
+     "time": "09:30",
+     "text": "out คืนชุด, drive 11 mins",
+     "rows": [
+      10
+     ],
+     "cell": "D10",
+     "kind": "travel",
+     "start": 570,
+     "end": 600
+    },
+    {
+     "time": "10:00",
+     "text": "Thai Story Studio 4 mins",
+     "rows": [
+      11
+     ],
+     "cell": "D11",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/AdSermPUPXWBqZPj9",
+     "linkFromOtherCell": false,
+     "gmapsName": "Thai Story Studio ร้านเช่าชุดไทยเชียงใหม่ Thai Costume Rental",
+     "coords": [
+      18.7989279,
+      98.9688249
+     ],
+     "img": "assets/AdSermPUPXWBqZPj9.jpg",
+     "start": 600,
+     "end": 630
+    },
+    {
+     "time": "10:30",
+     "text": "เฮือนม่วนใจ๋",
+     "rows": [
+      12
+     ],
+     "cell": "D12",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/Pn29PNDbG5DHSH1QA",
+     "linkFromOtherCell": false,
+     "gmapsName": "เฮือนม่วนใจ๋",
+     "coords": [
+      18.7998592,
+      98.9756064
+     ],
+     "img": "assets/Pn29PNDbG5DHSH1QA.jpg",
+     "start": 630,
+     "end": 690
+    },
+    {
+     "time": "11:30",
+     "text": "out to depart 11:45, drive 12 min",
+     "rows": [
+      14
+     ],
+     "cell": "D14",
+     "kind": "travel",
+     "start": 690,
+     "end": 720
+    },
+    {
+     "time": "12:00",
+     "text": "ศูนย์ประชุมและแสดงสินค้านานาชาติเชียงใหม่",
+     "rows": [
+      15
+     ],
+     "cell": "D15",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/ta47imaxyZS6c4S98",
+     "linkFromOtherCell": false,
+     "gmapsName": "ศูนย์ประชุมและแสดงสินค้านานาชาติเชียงใหม่",
+     "coords": [
+      18.8267708,
+      98.961488
+     ],
+     "img": "assets/ta47imaxyZS6c4S98.jpg",
+     "start": 720,
+     "end": 780
+    },
+    {
+     "time": "13:00",
+     "text": "Shuttle pick-up period for travel to the event",
+     "rows": [
+      17
+     ],
+     "cell": "D17",
+     "kind": "activity",
+     "start": 780,
+     "end": 870
+    },
+    {
+     "time": "14:30",
+     "text": "The CAD Cultural Center Lanna",
+     "rows": [
+      20
+     ],
+     "cell": "D20",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/vriNUVHDfhzvtj2g7",
+     "linkFromOtherCell": false,
+     "gmapsName": "The CAD Cultural Center Lanna",
+     "coords": [
+      18.7661477,
+      99.2417546
+     ],
+     "img": "assets/vriNUVHDfhzvtj2g7.jpg",
+     "start": 870,
+     "end": 900
+    },
+    {
+     "time": "15:00",
+     "text": "Explore and participate in various on-site activities",
+     "rows": [
+      21
+     ],
+     "cell": "D21",
+     "kind": "activity",
+     "start": 900,
+     "end": 1110
+    },
+    {
+     "time": "18:30",
+     "text": "Enjoy Lanna-style dinner, snacks, desserts, and drinks in the dining zone according to your ticket type",
+     "rows": [
+      28
+     ],
+     "cell": "D28",
+     "kind": "activity",
+     "start": 1110,
+     "end": 1170
+    },
+    {
+     "time": "19:30",
+     "text": "Enter the ceremonial area near the pagoda",
+     "rows": [
+      30
+     ],
+     "cell": "D30",
+     "kind": "activity",
+     "start": 1170,
+     "end": 1215
+    },
+    {
+     "time": "20:15",
+     "text": "Simultaneous lantern release",
+     "rows": [
+      31
+     ],
+     "cell": "D31",
+     "kind": "activity",
+     "start": 1215,
+     "end": 1245
+    },
+    {
+     "time": "20:45",
+     "text": "Ceremony concludes",
+     "rows": [
+      32
+     ],
+     "cell": "D32",
+     "kind": "activity",
+     "start": 1245,
+     "end": 1260
+    },
+    {
+     "time": "21:00",
+     "text": "out to , 38 mins",
+     "rows": [
+      33
+     ],
+     "cell": "D33",
+     "kind": "travel",
+     "start": 1260,
+     "end": 1320
+    },
+    {
+     "time": "22:00",
+     "text": "Night Bazaar",
+     "rows": [
+      35
+     ],
+     "cell": "D35",
+     "kind": "place",
+     "link": "https://www.google.com/maps/search/?api=1&query=Night%20Bazaar%20Chiang%20Mai",
+     "coords": [
+      18.7867043,
+      99.0007492
+     ],
+     "coordSource": "Nominatim (OSM)",
+     "img": "assets/night-bazaar-commons.jpg",
+     "imgCredit": "Wikimedia Commons: CHIANG MAI NIGHT BAZAAR THAILAND FEB 2012 (6869571256).jpg",
+     "linkFromOtherCell": false,
+     "start": 1320,
+     "end": 1350
+    }
+   ]
+  },
+  {
+   "idx": 4,
+   "dow": "WED",
+   "date": "25 พ.ย.",
+   "items": [
+    {
+     "time": "08:00",
+     "text": "out, 13 mins",
+     "rows": [
+      7
+     ],
+     "cell": "E7",
+     "kind": "travel",
+     "start": 480,
+     "end": 510
+    },
+    {
+     "time": "08:30",
+     "text": "Bar Cha",
+     "rows": [
+      8
+     ],
+     "cell": "E8",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/t3hocjgpCG8zzUUi8",
+     "linkFromOtherCell": false,
+     "gmapsName": "Bar Cha - Matcha and Bakery",
+     "coords": [
+      18.8078813,
+      98.9949843
+     ],
+     "img": "assets/t3hocjgpCG8zzUUi8.jpg",
+     "start": 510,
+     "end": 540
+    },
+    {
+     "time": "09:00",
+     "text": "out, 4 mins",
+     "rows": [
+      9
+     ],
+     "cell": "E9",
+     "kind": "travel",
+     "start": 540,
+     "end": 570
+    },
+    {
+     "time": "09:30",
+     "text": "จริงใจมาร์เก็ต",
+     "rows": [
+      10
+     ],
+     "cell": "E10",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/UtkVKt16zi1xCxv29",
+     "linkFromOtherCell": false,
+     "gmapsName": "จริงใจมาร์เก็ต เชียงใหม่",
+     "coords": [
+      18.806253,
+      98.9953026
+     ],
+     "img": "assets/UtkVKt16zi1xCxv29.jpg",
+     "start": 570,
+     "end": 600
+    },
+    {
+     "time": "10:00",
+     "text": "out, 25 mins",
+     "rows": [
+      11
+     ],
+     "cell": "E11",
+     "kind": "travel",
+     "start": 600,
+     "end": 630
+    },
+    {
+     "time": "10:30",
+     "text": "ข้าวซอยยุคสมัย",
+     "rows": [
+      12
+     ],
+     "cell": "E12",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/xUMzKLzvruKrqkkS7",
+     "linkFromOtherCell": false,
+     "gmapsName": "Yook Samai",
+     "coords": [
+      18.7763104,
+      98.9486975
+     ],
+     "img": "assets/xUMzKLzvruKrqkkS7.jpg",
+     "start": 630,
+     "end": 660
+    },
+    {
+     "time": "11:00",
+     "text": "เดินเล่นหาคาเฟ่",
+     "rows": [
+      13
+     ],
+     "cell": "E13",
+     "kind": "activity",
+     "start": 660,
+     "end": 690
+    },
+    {
+     "time": "11:30",
+     "text": "บ้านข้างวัด",
+     "rows": [
+      14
+     ],
+     "cell": "E14",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/nV2sV68pYdy4XwVv5",
+     "linkFromOtherCell": false,
+     "gmapsName": "บ้านข้างวัด",
+     "coords": [
+      18.7761906,
+      98.9483622
+     ],
+     "img": "assets/nV2sV68pYdy4XwVv5.jpg",
+     "start": 690,
+     "end": 750
+    },
+    {
+     "time": "12:30",
+     "text": "out, 5 mins",
+     "rows": [
+      16
+     ],
+     "cell": "E16",
+     "kind": "travel",
+     "start": 750,
+     "end": 780
+    },
+    {
+     "time": "13:00",
+     "text": "วัดอุโมงค์",
+     "rows": [
+      17
+     ],
+     "cell": "E17",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/moNpFi5yQotAmXpu9",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดอุโมงค์ สวนพุทธธรรม",
+     "coords": [
+      18.7827263,
+      98.9521099
+     ],
+     "img": "assets/moNpFi5yQotAmXpu9.jpg",
+     "start": 780,
+     "end": 810
+    },
+    {
+     "time": "13:30",
+     "text": "out, 18 mins",
+     "rows": [
+      18
+     ],
+     "cell": "E18",
+     "kind": "travel",
+     "start": 810,
+     "end": 840
+    },
+    {
+     "time": "14:00",
+     "text": "หวายน้ำผึ้ง",
+     "rows": [
+      19
+     ],
+     "cell": "E19",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/SzY9gUyoz7T9S5kk7",
+     "linkFromOtherCell": false,
+     "gmapsName": "หวายน้ำผึ้ง ช้างม่อย",
+     "coords": [
+      18.7903602,
+      98.99468
+     ],
+     "img": "assets/SzY9gUyoz7T9S5kk7.jpg",
+     "start": 840,
+     "end": 870
+    },
+    {
+     "time": "14:30",
+     "text": "out, 2 mins",
+     "rows": [
+      20
+     ],
+     "cell": "E20",
+     "kind": "travel",
+     "start": 870,
+     "end": 900
+    },
+    {
+     "time": "15:00",
+     "text": "ตลาดวโรรส (กาดหลวง)",
+     "rows": [
+      21
+     ],
+     "cell": "E21",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/UQrW97Wky66D1FXp7",
+     "linkFromOtherCell": false,
+     "gmapsName": "ตลาดวโรรส (กาดหลวง)",
+     "coords": [
+      18.7897378,
+      99.000695
+     ],
+     "img": "assets/UQrW97Wky66D1FXp7.jpg",
+     "start": 900,
+     "end": 930
+    },
+    {
+     "time": "15:30",
+     "text": "วัดอุปคุต",
+     "rows": [
+      22
+     ],
+     "cell": "E22",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/CZfRdCG5jUAAq9Uq9",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดอุปคุต",
+     "coords": [
+      18.787663,
+      99.0012132
+     ],
+     "img": "assets/CZfRdCG5jUAAq9Uq9.jpg",
+     "start": 930,
+     "end": 1050
+    },
+    {
+     "time": "17:30",
+     "text": "dinner",
+     "rows": [
+      26
+     ],
+     "cell": "E26",
+     "kind": "activity",
+     "start": 1050,
+     "end": 1140
+    },
+    {
+     "time": "19:00",
+     "text": "วัดโลกโมฬี",
+     "rows": [
+      29
+     ],
+     "cell": "E29",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/ReEfFHEvfFx7KGXT8",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดโลกโมฬี",
+     "coords": [
+      18.7960243,
+      98.9825675
+     ],
+     "img": "assets/ReEfFHEvfFx7KGXT8.jpg",
+     "start": 1140,
+     "end": 1170
+    },
+    {
+     "time": "19:30",
+     "text": "วัดพระสิงห์วรมหาวิหาร",
+     "rows": [
+      30
+     ],
+     "cell": "E30",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/NMKzKBEr95EPAHWB7",
+     "linkFromOtherCell": true,
+     "gmapsName": "วัดพระสิงห์วรมหาวิหาร",
+     "coords": [
+      18.7885265,
+      98.9819946
+     ],
+     "img": "assets/NMKzKBEr95EPAHWB7.jpg",
+     "start": 1170,
+     "end": 1200
+    },
+    {
+     "time": "20:00",
+     "text": "วัดเจดีย์หลวงวรวิหาร",
+     "rows": [
+      31
+     ],
+     "cell": "E31",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/Tsj2biMwNz7ZdT8Q7",
+     "linkFromOtherCell": true,
+     "gmapsName": "วัดเจดีย์หลวงวรวิหาร",
+     "coords": [
+      18.7869693,
+      98.9865804
+     ],
+     "img": "assets/Tsj2biMwNz7ZdT8Q7.jpg",
+     "start": 1200,
+     "end": 1230
+    }
+   ]
+  },
+  {
+   "idx": 5,
+   "dow": "THU",
+   "date": "26 พ.ย.",
+   "items": [
+    {
+     "time": "08:00",
+     "text": "out, drive 20 mins",
+     "rows": [
+      7
+     ],
+     "cell": "F7",
+     "kind": "travel",
+     "start": 480,
+     "end": 510
+    },
+    {
+     "time": "08:30",
+     "text": "วัดศรีดอนมูล",
+     "rows": [
+      8
+     ],
+     "cell": "F8",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/VnAPWyr4h7KaRDix9",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดศรีดอนมูล",
+     "coords": [
+      18.7032865,
+      99.0605459
+     ],
+     "img": "assets/VnAPWyr4h7KaRDix9.jpg",
+     "start": 510,
+     "end": 540
+    },
+    {
+     "time": "09:00",
+     "text": "out, drive 45  mins",
+     "rows": [
+      9
+     ],
+     "cell": "F9",
+     "kind": "travel",
+     "start": 540,
+     "end": 600
+    },
+    {
+     "time": "10:00",
+     "text": "วัดม่อนกุเวร",
+     "rows": [
+      11
+     ],
+     "cell": "F11",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/NLSEFVnxLGAxB2sh6",
+     "linkFromOtherCell": false,
+     "gmapsName": "ม่อนกุเวร อุทยานมหาราชท้าวเวสสุวรรณ จันทมงคลสถาน",
+     "coords": [
+      18.8444158,
+      99.2750412
+     ],
+     "img": "assets/NLSEFVnxLGAxB2sh6.jpg",
+     "start": 600,
+     "end": 630
+    },
+    {
+     "time": "10:30",
+     "text": "out to cafe, drive 5 mins",
+     "rows": [
+      12
+     ],
+     "cell": "F12",
+     "kind": "travel",
+     "start": 630,
+     "end": 660
+    },
+    {
+     "time": "11:00",
+     "text": "ฮักแกะ",
+     "rows": [
+      13
+     ],
+     "cell": "F13",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/AcrbYBooWMyi8Hwm7",
+     "linkFromOtherCell": false,
+     "gmapsName": "ฮักแกะ Cafe and Farm",
+     "coords": [
+      18.8593742,
+      99.2740294
+     ],
+     "img": "assets/AcrbYBooWMyi8Hwm7.jpg",
+     "start": 660,
+     "end": 690
+    },
+    {
+     "time": "11:30",
+     "text": "out, drive 23 mins",
+     "rows": [
+      14
+     ],
+     "cell": "F14",
+     "kind": "travel",
+     "start": 690,
+     "end": 720
+    },
+    {
+     "time": "12:00",
+     "text": "แม่กำปอง",
+     "rows": [
+      15
+     ],
+     "cell": "F15",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/gLxYCpQZR8pbEemZ7",
+     "linkFromOtherCell": false,
+     "gmapsName": "หมู่บ้านแม่กำปอง",
+     "coords": [
+      18.8655073,
+      99.3509846
+     ],
+     "img": "assets/gLxYCpQZR8pbEemZ7.jpg",
+     "start": 720,
+     "end": 870
+    },
+    {
+     "time": "14:30",
+     "text": "back to city, drive 1 hr/ 1.5 hr",
+     "rows": [
+      20
+     ],
+     "cell": "F20",
+     "kind": "travel",
+     "start": 870,
+     "end": 960
+    },
+    {
+     "time": "16:00",
+     "text": "hotel or somewhere in city",
+     "rows": [
+      23
+     ],
+     "cell": "F23",
+     "kind": "activity",
+     "start": 960,
+     "end": 1110
+    },
+    {
+     "time": "18:30",
+     "text": "SALT & FIRE Rooftop Bar",
+     "rows": [
+      28
+     ],
+     "cell": "F28",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/bGZ3vGmrjoK7r13Y6",
+     "linkFromOtherCell": false,
+     "gmapsName": "SALT & FIRE Rooftop Bar",
+     "coords": [
+      18.796678,
+      98.981099
+     ],
+     "img": "assets/bGZ3vGmrjoK7r13Y6.jpg",
+     "start": 1110,
+     "end": 1140
+    },
+    {
+     "time": "19:00",
+     "text": "rikuto",
+     "rows": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+     ],
+     "cell": "F29",
+     "kind": "place",
+     "link": "https://www.google.com/maps/search/?api=1&query=rikuto%20Chiang%20Mai",
+     "coords": null,
+     "img": null,
+     "linkFromOtherCell": false,
+     "repeat": true,
+     "start": 1140,
+     "end": 1350,
+     "endLabel": "22:30"
+    }
+   ]
+  },
+  {
+   "idx": 6,
+   "dow": "FRI",
+   "date": "27 พ.ย.",
+   "items": [
+    {
+     "time": "08:00",
+     "text": "out, 10 mins",
+     "rows": [
+      7
+     ],
+     "cell": "G7",
+     "kind": "travel",
+     "start": 480,
+     "end": 510
+    },
+    {
+     "time": "08:30",
+     "text": "วัดเชียงมั่น",
+     "rows": [
+      8
+     ],
+     "cell": "G8",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/x7Gpwzw3SVxZrVdX6",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดเชียงมั่น",
+     "coords": [
+      18.7938126,
+      98.9892703
+     ],
+     "img": "assets/x7Gpwzw3SVxZrVdX6.jpg",
+     "start": 510,
+     "end": 540
+    },
+    {
+     "time": "09:00",
+     "text": "out, 3 mins",
+     "rows": [
+      9
+     ],
+     "cell": "G9",
+     "kind": "travel",
+     "start": 540,
+     "end": 570
+    },
+    {
+     "time": "09:30",
+     "text": "วัดโลกโมฬี",
+     "rows": [
+      10
+     ],
+     "cell": "G10",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/ReEfFHEvfFx7KGXT8",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดโลกโมฬี",
+     "coords": [
+      18.7960243,
+      98.9825675
+     ],
+     "img": "assets/ReEfFHEvfFx7KGXT8.jpg",
+     "start": 570,
+     "end": 600
+    },
+    {
+     "time": "10:00",
+     "text": "out, 4 mins",
+     "rows": [
+      11
+     ],
+     "cell": "G11",
+     "kind": "travel",
+     "start": 600,
+     "end": 630
+    },
+    {
+     "time": "10:30",
+     "text": "วัดพระสิงห์วรมหาวิหาร",
+     "rows": [
+      12
+     ],
+     "cell": "G12",
+     "kind": "place",
+     "link": "https://maps.app.goo.gl/NMKzKBEr95EPAHWB7",
+     "linkFromOtherCell": false,
+     "gmapsName": "วัดพระสิงห์วรมหาวิหาร",
+     "coords": [
+      18.7885265,
+      98.9819946
+     ],
+     "img": "assets/NMKzKBEr95EPAHWB7.jpg",
+     "start": 630,
+     "end": 660
+    }
+   ]
+  },
+  {
+   "idx": 7,
+   "dow": "SAT",
+   "date": "28 พ.ย.",
+   "items": []
+  }
+ ]
+}

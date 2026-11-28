@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>yipeng trip - 22 - 28 Nov · Trip Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{
+  --bg:#0f1420; --panel:#171d2b; --panel2:#1e2637; --line:#2b3550; --text:#eef1f7; --muted:#9aa5bd;
+  --accent:#f4a340; --accent2:#ff6b5a; --ok:#58c49a;
+  --topbar:64px; --radius:16px;
+  --font:"Noto Sans Thai","Prompt",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:"Prompt","Noto Sans Thai",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit}
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;height:var(--topbar);display:flex;align-items:center;gap:14px;padding:0 16px;background:rgba(15,20,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:1000}
+.brand{font-family:var(--head);font-weight:600;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.daynav{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.daynav::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;transition:all .2s;display:flex;gap:6px;align-items:center}
+.chip b{color:var(--text);font-weight:600}
+.chip:hover{border-color:var(--c,var(--accent));color:var(--text)}
+.chip.active{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:#111}
+.chip.active b{color:#111}
+.ctrl{display:flex;align-items:center;gap:6px}
+.navbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:all .2s}
+.navbtn:hover:not(:disabled){background:var(--accent);color:#111;border-color:var(--accent);transform:scale(1.06)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.counter{font-size:13px;color:var(--muted);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.progress{position:fixed;top:var(--topbar);left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1001;transition:width .45s ease}
+/* ---------- deck ---------- */
+.deck{position:fixed;inset:var(--topbar) 0 0 0}
+.slide{position:absolute;inset:0;padding:22px 26px 0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(60px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.slide.before{transform:translateX(-60px)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.slide h1,.slide h2{font-family:var(--head);margin:0;line-height:1.25}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--accent));font-weight:600}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.shead h2{font-size:28px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--text);font-size:15px;margin-right:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c,var(--accent));color:var(--text);background:transparent;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;text-decoration:none;transition:all .2s;white-space:nowrap}
+.btn:hover{background:var(--c,var(--accent));color:#111}
+.btn.solid{background:var(--c,var(--accent));color:#111}
+.btn.solid:hover{filter:brightness(1.1)}
+/* ---------- title slide ---------- */
+.title-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;padding-bottom:22px}
+.hero h1{font-size:44px;font-weight:700;background:linear-gradient(90deg,#fff,#ffd8a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--muted);margin:6px 0 18px;font-size:15px}
+.daycards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.daycard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;text-align:left;color:var(--text);padding:0;display:flex;flex-direction:column}
+.daycard:hover,.daycard:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 24px rgba(0,0,0,.35);outline:none}
+.daycard .thumb{height:78px;background:var(--panel2) center/cover no-repeat;position:relative}
+.daycard .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(23,29,43,.95))}
+.daycard .num{position:absolute;left:10px;top:8px;z-index:1;background:var(--c);color:#111;font-weight:700;font-family:var(--head);border-radius:8px;padding:2px 8px;font-size:12px}
+.daycard .body{padding:6px 10px 10px}
+.daycard .dname{font-family:var(--head);font-weight:600;font-size:15px}
+.daycard .meta{font-size:12px;color:var(--muted);margin:2px 0 4px}
+.daycard .hl{font-size:12px;color:#cfd6e6;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.daycard.empty .thumb{background:repeating-linear-gradient(45deg,#1b2233,#1b2233 8px,#202a3e 8px,#202a3e 16px)}
+.mapbox{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#1a2030;min-height:200px}
+.mapbox .map{position:absolute;inset:0}
+.legend{position:absolute;left:10px;bottom:10px;z-index:500;background:rgba(15,20,32,.85);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:11px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.source{font-size:11px;color:var(--muted);margin-top:12px}
+.source a{color:var(--muted)}
+/* ---------- overview slide ---------- */
+.ov-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.5fr 1fr;gap:18px;padding-bottom:22px}
+.plist{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.pitem{display:grid;grid-template-columns:30px 64px 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;transition:all .2s}
+.pitem:hover,.pitem.sel{border-color:var(--c);background:var(--panel2);transform:translateX(3px)}
+.pnum{width:26px;height:26px;border-radius:50%;background:var(--c);color:#111;font-weight:700;font-size:12px;display:grid;place-items:center}
+.pimg{width:64px;height:48px;border-radius:8px;background:var(--panel2) center/cover no-repeat}
+.pimg.ph,.dimg.ph,.tthumb.ph{display:grid;place-items:center;color:var(--muted);font-size:10px;text-align:center;background:repeating-linear-gradient(45deg,#1b2233,#1b2233 6px,#222b40 6px,#222b40 12px)}
+.ptext{min-width:0}
+.ptime{font-size:12px;color:var(--c);font-weight:600;font-variant-numeric:tabular-nums}
+.pname{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm{font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:var(--muted);transition:all .2s;white-space:nowrap}
+.gm:hover{border-color:var(--c);color:var(--text)}
+.empty-card{flex:1;margin-bottom:22px;display:grid;place-items:center;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);padding:24px}
+.empty-card .big{font-family:var(--head);font-size:22px;color:var(--text);margin-bottom:6px}
+/* ---------- timeline slide ---------- */
+.tl-top{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-height:0;overflow:hidden}
+.dimg{border-radius:12px;background:var(--panel2) center/cover no-repeat;min-height:160px;transition:background-image .3s}
+.dinfo{display:flex;flex-direction:column;gap:8px;min-width:0;overflow:auto}
+.dkind{font-size:12px;color:var(--c);font-weight:600;letter-spacing:.04em}
+.dname{font-family:var(--head);font-size:24px;font-weight:600;line-height:1.3;word-break:break-word}
+.dtime{font-size:15px;color:#d9dfeb;font-variant-numeric:tabular-nums}
+.dsub{font-size:12px;color:var(--muted)}
+.dnav{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted)}
+.timeline{flex:0 0 auto;margin:14px -26px 0;border-top:1px solid var(--line);background:linear-gradient(180deg,#121826,#0d111b);position:relative}
+.tl-scroll{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--line) transparent;touch-action:pan-x;-webkit-overflow-scrolling:touch;user-select:none}
+.tl-scroll.dragging{cursor:grabbing}
+.tl-scroll::-webkit-scrollbar{height:8px}
+.tl-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.tl-inner{position:relative}
+.tl-axis{position:absolute;left:0;right:0;height:2px;background:var(--line)}
+.tl-tick{position:absolute;width:1px;background:#2f3a57}
+.tl-tick.hour{background:#45527a}
+.tl-hlabel{position:absolute;font-size:12px;color:var(--muted);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.tl-span{position:absolute;height:6px;border-radius:6px;opacity:.85}
+.tl-dot{position:absolute;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg);transform:translate(-50%,-50%);z-index:2}
+.tl-stem{position:absolute;width:1px;opacity:.6}
+.tcard{position:absolute;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 6px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;color:var(--text);text-align:left;overflow:hidden}
+.tcard:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.tcard.sel{border-color:var(--c);background:#26304a;box-shadow:0 0 0 2px var(--c),0 10px 24px rgba(0,0,0,.4)}
+.tcard.travel{background:transparent;border-style:dashed;color:var(--muted)}
+.tcard.travel.sel{background:#1c2335}
+.tthumb{flex:0 0 auto;width:40px;height:40px;border-radius:8px;background:var(--panel2) center/cover no-repeat}
+.ticon{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#222b40;font-size:14px}
+.ttext{min-width:0}
+.ttime{font-size:11px;color:var(--c);font-weight:600;font-variant-numeric:tabular-nums}
+.tname{font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-fade{position:absolute;top:0;bottom:0;width:36px;pointer-events:none;z-index:3}
+.tl-fade.l{left:0;background:linear-gradient(90deg,#10151f,transparent)}
+.tl-fade.r{right:0;background:linear-gradient(270deg,#10151f,transparent)}
+.tl-help{position:absolute;right:16px;top:8px;font-size:11px;color:var(--muted);z-index:4;background:rgba(15,20,32,.8);padding:2px 8px;border-radius:8px}
+/* ---------- leaflet bits ---------- */
+.pin{width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .2s}
+.pin span{transform:rotate(45deg);font:700 12px var(--head);color:#111}
+.pin.hl{transform:rotate(-45deg) scale(1.35);box-shadow:0 0 0 6px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.6)}
+.leaflet-div-icon.pinwrap{background:none;border:none}
+.leaflet-popup-content-wrapper{background:#1b2232;color:var(--text);border-radius:12px}
+.leaflet-popup-tip{background:#1b2232}
+.leaflet-popup-content{margin:10px;font-family:var(--font);width:220px!important}
+.pop img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}
+.pop .ph{height:60px;border-radius:8px;margin-bottom:6px;display:grid;place-items:center;font-size:11px;color:var(--muted);background:repeating-linear-gradient(45deg,#1b2233,#1b2233 6px,#222b40 6px,#222b40 12px)}
+.pop .t{font-size:12px;color:var(--accent);font-weight:600}
+.pop .n{font-size:14px;font-weight:600;margin:2px 0 6px}
+.pop a{display:inline-block;font-size:12px;color:#111;background:var(--accent);padding:4px 10px;border-radius:999px;text-decoration:none}
+.pop .cr{font-size:10px;color:var(--muted);margin-top:4px}
+.leaflet-container{font-family:var(--font);background:#1a2030}
+.leaflet-container a.leaflet-popup-close-button{color:#ccc}
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  :root{--topbar:104px}
+  .topbar{flex-wrap:wrap;height:var(--topbar);padding:8px 12px;gap:6px 10px;align-content:center}
+  .brand{flex:1;font-size:14px}
+  .daynav{order:3;flex:0 0 100%}
+  .slide{padding:14px 14px 0}
+  .shead{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:10px}
+  .shead h2{font-size:21px}
+  .title-grid{grid-template-columns:1fr;grid-template-rows:auto minmax(220px,1fr);overflow-y:auto;gap:14px}
+  .hero h1{font-size:28px}
+  .daycards{grid-template-columns:repeat(2,1fr);gap:8px}
+  .daycard .thumb{height:56px}
+  .ov-grid{grid-template-columns:1fr;grid-template-rows:minmax(220px,42%) 1fr;gap:10px;padding-bottom:14px}
+  .pitem{grid-template-columns:26px 52px 1fr auto;gap:8px;padding:6px}
+  .pimg{width:52px;height:40px}
+  .tl-top{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;overflow:hidden}
+  .tl-top .mapbox{min-height:0}
+  .detail{grid-template-columns:96px 1fr;gap:10px;padding:10px}
+  .dimg{min-height:96px}
+  .dname{font-size:17px}
+  .dinfo{gap:5px}
+  .dtime{font-size:13px}
+  .hint,.dsub{display:none}
+  .btn{padding:6px 11px;font-size:12px}
+  .timeline{margin:10px -14px 0}
+  .tl-help{display:none}
+}
+@media (prefers-reduced-motion:reduce){.slide,.slide.active{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><span id="brandTitle"></span></div>
+  <nav class="daynav" id="daynav" aria-label="เลือกวัน"></nav>
+  <div class="ctrl">
+    <button class="navbtn" id="prevBtn" aria-label="สไลด์ก่อนหน้า">‹</button>
+    <span class="counter" id="counter"></span>
+    <button class="navbtn" id="nextBtn" aria-label="สไลด์ถัดไป">›</button>
+  </div>
+</header>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck"></main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const DATA = {"title": "yipeng trip - 22 - 28 Nov", "sheetUrl": "https://docs.google.com/spreadsheets/d/1FoFcDzb90dFxXOFXzoJ7bhpbqY4C0OQFCg5xcyhwu-w/edit", "days": [{"idx": 1, "dow": "SUN", "date": "22 พ.ย.", "items": [{"time": "07:00", "text": "to Suvannabhoom", "kind": "travel", "start": 420, "end": 660}, {"time": "11:00", "text": "Depart", "kind": "activity", "start": 660, "end": 720}, {"time": "12:00", "text": "arrived", "kind": "activity", "start": 720, "end": 750}, {"time": "12:30", "text": "drive 14 mins to cafe", "kind": "travel", "start": 750, "end": 780}, {"time": "13:00", "text": "Always LOAF U Tha Phae Gate", "kind": "place", "link": "https://maps.app.goo.gl/z44AD9JD3bySHs1H7", "linkFromOtherCell": false, "gmapsName": "Always LOAF U Eatery & Cafe (Tha Phae Gate)", "coords": [18.7882857, 98.9945579], "img": "assets/z44AD9JD3bySHs1H7.jpg", "start": 780, "end": 900}, {"time": "15:00", "text": "out of cafe, drive 9 mins", "kind": "travel", "start": 900, "end": 930}, {"time": "15:30", "text": "check in hotel", "kind": "place", "link": "https://maps.app.goo.gl/mR3MznQ4r4GR48hU6", "linkFromOtherCell": false, "gmapsName": "โรงแรมฮ็อป อินน์ เชียงใหม่ ช้างคลาน", "coords": [18.7735935, 98.9979586], "img": "assets/mR3MznQ4r4GR48hU6.jpg", "start": 930, "end": 1020}, {"time": "17:00", "text": "out to market, drive 4 mins", "kind": "travel", "start": 1020, "end": 1050}, {"time": "17:30", "text": "ถนนคนเดินท่าแพ", "kind": "place", "link": "https://maps.app.goo.gl/AawkRctP1ZMhNjAc9", "linkFromOtherCell": false, "gmapsName": "ถนนคนเดินท่าแพ", "coords": [18.7877956, 98.9929613], "img": "assets/AawkRctP1ZMhNjAc9.jpg", "start": 1050, "end": 1080}, {"time": "18:00", "text": "ถนนคนเดินเชียงใหม่", "kind": "place", "link": "https://maps.app.goo.gl/CpUkzJJGEkBYysQ17", "linkFromOtherCell": false, "gmapsName": "ถนนคนเดินเชียงใหม่", "coords": [18.7883222, 98.9863534], "img": "assets/CpUkzJJGEkBYysQ17.jpg", "start": 1080, "end": 1110}, {"time": "18:30", "text": "out to market, drive 4 mins", "kind": "travel", "start": 1110, "end": 1140}, {"time": "19:00", "text": "MaHoRee city of music", "kind": "place", "link": "https://maps.app.goo.gl/EGYhng3YnkMKWvvu7", "linkFromOtherCell": false, "gmapsName": "MaHoRee city of music", "coords": [18.7889544, 98.9879476], "img": "assets/EGYhng3YnkMKWvvu7.jpg", "start": 1140, "end": 1260}, {"time": "21:00", "text": "back to hotel, drive 6 mins", "kind": "travel", "start": 1260, "end": 1290}]}, {"idx": 2, "dow": "MON", "date": "23 พ.ย.", "items": [{"time": "07:30", "text": "out to temple, drive 20 mins", "kind": "travel", "start": 450, "end": 480}, {"time": "08:00", "text": "เฮือนกาสะลอง เช่าชุดวัดต้นเกว๋น", "kind": "place", "link": "https://maps.app.goo.gl/q5gdMaxVBg4yHVLY7", "linkFromOtherCell": false, "gmapsName": "เฮือนกาสะลอง เช่าชุดวัดต้นเกว๋น", "coords": [18.723151, 98.925499], "img": "assets/q5gdMaxVBg4yHVLY7.jpg", "start": 480, "end": 510}, {"time": "08:30", "text": "วัดต้นเกว๋น", "kind": "place", "link": "https://maps.app.goo.gl/VmMiaBhuMG88MCFF6", "linkFromOtherCell": false, "gmapsName": "วัดอินทราวาส (วัดต้นเกว๋น)", "coords": [18.7228125, 98.9254375], "img": "assets/VmMiaBhuMG88MCFF6.jpg", "start": 510, "end": 600}, {"time": "10:00", "text": "out to bruch, 20 mins", "kind": "travel", "start": 600, "end": 630}, {"time": "10:30", "text": "เช้า เช้า อาหารเช้าเชียงใหม่", "kind": "place", "link": "https://maps.app.goo.gl/k2mzMptCC1KmVkRs5", "linkFromOtherCell": false, "gmapsName": "เช้า เช้า อาหารเช้าเชียงใหม่", "coords": [18.7966547, 98.9713361], "img": "assets/k2mzMptCC1KmVkRs5.jpg", "start": 630, "end": 750}, {"time": "12:30", "text": "out to wandering, drive 3 mins", "kind": "travel", "start": 750, "end": 780}, {"time": "13:00", "text": "One Nimman", "kind": "place", "link": "https://maps.app.goo.gl/DtDGowUQr4Y1xPoUA", "linkFromOtherCell": false, "gmapsName": "วัน นิมมาน", "coords": [18.8001447, 98.9676326], "img": "assets/DtDGowUQr4Y1xPoUA.jpg", "start": 780, "end": 810}, {"time": "13:30", "text": "เดินเล่น หาร้านนั่ง", "kind": "activity", "start": 810, "end": 870}, {"time": "14:30", "text": "walk to ร้านเช่าชุด 1 mins", "kind": "travel", "start": 870, "end": 900}, {"time": "15:00", "text": "Thai Story Studio", "kind": "place", "link": "https://maps.app.goo.gl/AdSermPUPXWBqZPj9", "linkFromOtherCell": false, "gmapsName": "Thai Story Studio ร้านเช่าชุดไทยเชียงใหม่ Thai Costume Rental", "coords": [18.7989279, 98.9688249], "img": "assets/AdSermPUPXWBqZPj9.jpg", "start": 900, "end": 960}, {"time": "16:00", "text": "out to cafe, drive 8 mins", "kind": "travel", "start": 960, "end": 990}, {"time": "16:30", "text": "Slow3 Cafe", "kind": "place", "link": "https://maps.app.goo.gl/oxTusX2JXxFYJ3E98", "linkFromOtherCell": false, "gmapsName": "Slow3 Cafe", "coords": [18.7916949, 98.9938673], "img": "assets/oxTusX2JXxFYJ3E98.jpg", "start": 990, "end": 1020}, {"time": "17:00", "text": "or Starbucks Thapae Gate", "kind": "place", "link": "https://maps.app.goo.gl/hFuZhC7eznmELdoa9", "linkFromOtherCell": false, "gmapsName": "สตาร์บัคส์", "coords": [18.7879713, 98.9936925], "img": "assets/hFuZhC7eznmELdoa9.jpg", "start": 1020, "end": 1050}, {"time": "17:30", "text": "เลิกงาน", "kind": "activity", "start": 1050, "end": 1080}, {"time": "18:00", "text": "out to temple, drive 4 mins", "kind": "travel", "start": 1080, "end": 1110}, {"time": "18:30", "text": "วัดเจดีย์หลวงวรวิหาร", "kind": "place", "link": "https://maps.app.goo.gl/Tsj2biMwNz7ZdT8Q7", "linkFromOtherCell": false, "gmapsName": "วัดเจดีย์หลวงวรวิหาร", "coords": [18.7869693, 98.9865804], "img": "assets/Tsj2biMwNz7ZdT8Q7.jpg", "start": 1110, "end": 1140}, {"time": "19:00", "text": "เดินเล่นรอบดูดวงประทีป", "kind": "activity", "start": 1140, "end": 1170}]}, {"idx": 3, "dow": "TUE", "date": "24 พ.ย.", "items": [{"time": "09:30", "text": "out คืนชุด, drive 11 mins", "kind": "travel", "start": 570, "end": 600}, {"time": "10:00", "text": "Thai Story Studio 4 mins", "kind": "place", "link": "https://maps.app.goo.gl/AdSermPUPXWBqZPj9", "linkFromOtherCell": false, "gmapsName": "Thai Story Studio ร้านเช่าชุดไทยเชียงใหม่ Thai Costume Rental", "coords": [18.7989279, 98.9688249], "img": "assets/AdSermPUPXWBqZPj9.jpg", "start": 600, "end": 630}, {"time": "10:30", "text": "เฮือนม่วนใจ๋", "kind": "place", "link": "https://maps.app.goo.gl/Pn29PNDbG5DHSH1QA", "linkFromOtherCell": false, "gmapsName": "เฮือนม่วนใจ๋", "coords": [18.7998592, 98.9756064], "img": "assets/Pn29PNDbG5DHSH1QA.jpg", "start": 630, "end": 690}, {"time": "11:30", "text": "out to depart 11:45, drive 12 min", "kind": "travel", "start": 690, "end": 720}, {"time": "12:00", "text": "ศูนย์ประชุมและแสดงสินค้านานาชาติเชียงใหม่", "kind": "place", "link": "https://maps.app.goo.gl/ta47imaxyZS6c4S98", "linkFromOtherCell": false, "gmapsName": "ศูนย์ประชุมและแสดงสินค้านานาชาติเชียงใหม่", "coords": [18.8267708, 98.961488], "img": "assets/ta47imaxyZS6c4S98.jpg", "start": 720, "end": 780}, {"time": "13:00", "text": "Shuttle pick-up period for travel to the event", "kind": "activity", "start": 780, "end": 870}, {"time": "14:30", "text": "The CAD Cultural Center Lanna", "kind": "place", "link": "https://maps.app.goo.gl/vriNUVHDfhzvtj2g7", "linkFromOtherCell": false, "gmapsName": "The CAD Cultural Center Lanna", "coords": [18.7661477, 99.2417546], "img": "assets/vriNUVHDfhzvtj2g7.jpg", "start": 870, "end": 900}, {"time": "15:00", "text": "Explore and participate in various on-site activities", "kind": "activity", "start": 900, "end": 1110}, {"time": "18:30", "text": "Enjoy Lanna-style dinner, snacks, desserts, and drinks in the dining zone according to your ticket type", "kind": "activity", "start": 1110, "end": 1170}, {"time": "19:30", "text": "Enter the ceremonial area near the pagoda", "kind": "activity", "start": 1170, "end": 1215}, {"time": "20:15", "text": "Simultaneous lantern release", "kind": "activity", "start": 1215, "end": 1245}, {"time": "20:45", "text": "Ceremony concludes", "kind": "activity", "start": 1245, "end": 1260}, {"time": "21:00", "text": "out to , 38 mins", "kind": "travel", "start": 1260, "end": 1320}, {"time": "22:00", "text": "Night Bazaar", "kind": "place", "link": "https://www.google.com/maps/search/?api=1&query=Night%20Bazaar%20Chiang%20Mai", "coords": [18.7867043, 99.0007492], "coordSource": "Nominatim (OSM)", "img": "assets/night-bazaar-commons.jpg", "imgCredit": "Wikimedia Commons: CHIANG MAI NIGHT BAZAAR THAILAND FEB 2012 (6869571256).jpg", "linkFromOtherCell": false, "start": 1320, "end": 1350}]}, {"idx": 4, "dow": "WED", "date": "25 พ.ย.", "items": [{"time": "08:00", "text": "out, 13 mins", "kind": "travel", "start": 480, "end": 510}, {"time": "08:30", "text": "Bar Cha", "kind": "place", "link": "https://maps.app.goo.gl/t3hocjgpCG8zzUUi8", "linkFromOtherCell": false, "gmapsName": "Bar Cha - Matcha and Bakery", "coords": [18.8078813, 98.9949843], "img": "assets/t3hocjgpCG8zzUUi8.jpg", "start": 510, "end": 540}, {"time": "09:00", "text": "out, 4 mins", "kind": "travel", "start": 540, "end": 570}, {"time": "09:30", "text": "จริงใจมาร์เก็ต", "kind": "place", "link": "https://maps.app.goo.gl/UtkVKt16zi1xCxv29", "linkFromOtherCell": false, "gmapsName": "จริงใจมาร์เก็ต เชียงใหม่", "coords": [18.806253, 98.9953026], "img": "assets/UtkVKt16zi1xCxv29.jpg", "start": 570, "end": 600}, {"time": "10:00", "text": "out, 25 mins", "kind": "travel", "start": 600, "end": 630}, {"time": "10:30", "text": "ข้าวซอยยุคสมัย", "kind": "place", "link": "https://maps.app.goo.gl/xUMzKLzvruKrqkkS7", "linkFromOtherCell": false, "gmapsName": "Yook Samai", "coords": [18.7763104, 98.9486975], "img": "assets/xUMzKLzvruKrqkkS7.jpg", "start": 630, "end": 660}, {"time": "11:00", "text": "เดินเล่นหาคาเฟ่", "kind": "activity", "start": 660, "end": 690}, {"time": "11:30", "text": "บ้านข้างวัด", "kind": "place", "link": "https://maps.app.goo.gl/nV2sV68pYdy4XwVv5", "linkFromOtherCell": false, "gmapsName": "บ้านข้างวัด", "coords": [18.7761906, 98.9483622], "img": "assets/nV2sV68pYdy4XwVv5.jpg", "start": 690, "end": 750}, {"time": "12:30", "text": "out, 5 mins", "kind": "travel", "start": 750, "end": 780}, {"time": "13:00", "text": "วัดอุโมงค์", "kind": "place", "link": "https://maps.app.goo.gl/moNpFi5yQotAmXpu9", "linkFromOtherCell": false, "gmapsName": "วัดอุโมงค์ สวนพุทธธรรม", "coords": [18.7827263, 98.9521099], "img": "assets/moNpFi5yQotAmXpu9.jpg", "start": 780, "end": 810}, {"time": "13:30", "text": "out, 18 mins", "kind": "travel", "start": 810, "end": 840}, {"time": "14:00", "text": "หวายน้ำผึ้ง", "kind": "place", "link": "https://maps.app.goo.gl/SzY9gUyoz7T9S5kk7", "linkFromOtherCell": false, "gmapsName": "หวายน้ำผึ้ง ช้างม่อย", "coords": [18.7903602, 98.99468], "img": "assets/SzY9gUyoz7T9S5kk7.jpg", "start": 840, "end": 870}, {"time": "14:30", "text": "out, 2 mins", "kind": "travel", "start": 870, "end": 900}, {"time": "15:00", "text": "ตลาดวโรรส (กาดหลวง)", "kind": "place", "link": "https://maps.app.goo.gl/UQrW97Wky66D1FXp7", "linkFromOtherCell": false, "gmapsName": "ตลาดวโรรส (กาดหลวง)", "coords": [18.7897378, 99.000695], "img": "assets/UQrW97Wky66D1FXp7.jpg", "start": 900, "end": 930}, {"time": "15:30", "text": "วัดอุปคุต", "kind": "place", "link": "https://maps.app.goo.gl/CZfRdCG5jUAAq9Uq9", "linkFromOtherCell": false, "gmapsName": "วัดอุปคุต", "coords": [18.787663, 99.0012132], "img": "assets/CZfRdCG5jUAAq9Uq9.jpg", "start": 930, "end": 1050}, {"time": "17:30", "text": "dinner", "kind": "activity", "start": 1050, "end": 1140}, {"time": "19:00", "text": "วัดโลกโมฬี", "kind": "place", "link": "https://maps.app.goo.gl/ReEfFHEvfFx7KGXT8", "linkFromOtherCell": false, "gmapsName": "วัดโลกโมฬี", "coords": [18.7960243, 98.9825675], "img": "assets/ReEfFHEvfFx7KGXT8.jpg", "start": 1140, "end": 1170}, {"time": "19:30", "text": "วัดพระสิงห์วรมหาวิหาร", "kind": "place", "link": "https://maps.app.goo.gl/NMKzKBEr95EPAHWB7", "linkFromOtherCell": true, "gmapsName": "วัดพระสิงห์วรมหาวิหาร", "coords": [18.7885265, 98.9819946], "img": "assets/NMKzKBEr95EPAHWB7.jpg", "start": 1170, "end": 1200}, {"time": "20:00", "text": "วัดเจดีย์หลวงวรวิหาร", "kind": "place", "link": "https://maps.app.goo.gl/Tsj2biMwNz7ZdT8Q7", "linkFromOtherCell": true, "gmapsName": "วัดเจดีย์หลวงวรวิหาร", "coords": [18.7869693, 98.9865804], "img": "assets/Tsj2biMwNz7ZdT8Q7.jpg", "start": 1200, "end": 1230}]}, {"idx": 5, "dow": "THU", "date": "26 พ.ย.", "items": [{"time": "08:00", "text": "out, drive 20 mins", "kind": "travel", "start": 480, "end": 510}, {"time": "08:30", "text": "วัดศรีดอนมูล", "kind": "place", "link": "https://maps.app.goo.gl/VnAPWyr4h7KaRDix9", "linkFromOtherCell": false, "gmapsName": "วัดศรีดอนมูล", "coords": [18.7032865, 99.0605459], "img": "assets/VnAPWyr4h7KaRDix9.jpg", "start": 510, "end": 540}, {"time": "09:00", "text": "out, drive 45  mins", "kind": "travel", "start": 540, "end": 600}, {"time": "10:00", "text": "วัดม่อนกุเวร", "kind": "place", "link": "https://maps.app.goo.gl/NLSEFVnxLGAxB2sh6", "linkFromOtherCell": false, "gmapsName": "ม่อนกุเวร อุทยานมหาราชท้าวเวสสุวรรณ จันทมงคลสถาน", "coords": [18.8444158, 99.2750412], "img": "assets/NLSEFVnxLGAxB2sh6.jpg", "start": 600, "end": 630}, {"time": "10:30", "text": "out to cafe, drive 5 mins", "kind": "travel", "start": 630, "end": 660}, {"time": "11:00", "text": "ฮักแกะ", "kind": "place", "link": "https://maps.app.goo.gl/AcrbYBooWMyi8Hwm7", "linkFromOtherCell": false, "gmapsName": "ฮักแกะ Cafe and Farm", "coords": [18.8593742, 99.2740294], "img": "assets/AcrbYBooWMyi8Hwm7.jpg", "start": 660, "end": 690}, {"time": "11:30", "text": "out, drive 23 mins", "kind": "travel", "start": 690, "end": 720}, {"time": "12:00", "text": "แม่กำปอง", "kind": "place", "link": "https://maps.app.goo.gl/gLxYCpQZR8pbEemZ7", "linkFromOtherCell": false, "gmapsName": "หมู่บ้านแม่กำปอง", "coords": [18.8655073, 99.3509846], "img": "assets/gLxYCpQZR8pbEemZ7.jpg", "start": 720, "end": 870}, {"time": "14:30", "text": "back to city, drive 1 hr/ 1.5 hr", "kind": "travel", "start": 870, "end": 960}, {"time": "16:00", "text": "hotel or somewhere in city", "kind": "activity", "start": 960, "end": 1110}, {"time": "18:30", "text": "SALT & FIRE Rooftop Bar", "kind": "place", "link": "https://maps.app.goo.gl/bGZ3vGmrjoK7r13Y6", "linkFromOtherCell": false, "gmapsName": "SALT & FIRE Rooftop Bar", "coords": [18.796678, 98.981099], "img": "assets/bGZ3vGmrjoK7r13Y6.jpg", "start": 1110, "end": 1140}, {"time": "19:00", "text": "rikuto", "kind": "place", "link": "https://www.google.com/maps/search/?api=1&query=rikuto%20Chiang%20Mai", "coords": null, "img": null, "linkFromOtherCell": false, "start": 1140, "end": 1350, "endLabel": "22:30"}]}, {"idx": 6, "dow": "FRI", "date": "27 พ.ย.", "items": [{"time": "08:00", "text": "out, 10 mins", "kind": "travel", "start": 480, "end": 510}, {"time": "08:30", "text": "วัดเชียงมั่น", "kind": "place", "link": "https://maps.app.goo.gl/x7Gpwzw3SVxZrVdX6", "linkFromOtherCell": false, "gmapsName": "วัดเชียงมั่น", "coords": [18.7938126, 98.9892703], "img": "assets/x7Gpwzw3SVxZrVdX6.jpg", "start": 510, "end": 540}, {"time": "09:00", "text": "out, 3 mins", "kind": "travel", "start": 540, "end": 570}, {"time": "09:30", "text": "วัดโลกโมฬี", "kind": "place", "link": "https://maps.app.goo.gl/ReEfFHEvfFx7KGXT8", "linkFromOtherCell": false, "gmapsName": "วัดโลกโมฬี", "coords": [18.7960243, 98.9825675], "img": "assets/ReEfFHEvfFx7KGXT8.jpg", "start": 570, "end": 600}, {"time": "10:00", "text": "out, 4 mins", "kind": "travel", "start": 600, "end": 630}, {"time": "10:30", "text": "วัดพระสิงห์วรมหาวิหาร", "kind": "place", "link": "https://maps.app.goo.gl/NMKzKBEr95EPAHWB7", "linkFromOtherCell": false, "gmapsName": "วัดพระสิงห์วรมหาวิหาร", "coords": [18.7885265, 98.9819946], "img": "assets/NMKzKBEr95EPAHWB7.jpg", "start": 630, "end": 660}]}, {"idx": 7, "dow": "SAT", "date": "28 พ.ย.", "items": []}]};
+(function(){
+"use strict";
+const COLORS=["#f4a340","#ff6b5a","#c58cff","#4fc3f7","#58c49a","#ffd54f","#f48fb1"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const gmaps=it=>it.link||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.text));
+const KIND={place:"สถานที่",travel:"การเดินทาง",activity:"กิจกรรม"};
+const ICON={travel:"🚗",activity:"✦"};
+const days=DATA.days;
+days.forEach((d,i)=>{d.color=COLORS[i%COLORS.length];d.places=d.items.filter(x=>x.kind==="place");let n=0;d.places.forEach(p=>{p.num=++n;});});
+const tileUrl="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+const tileAttr="Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors";
+const hasL=typeof L!=="undefined";
+
+/* ---------- build slide list ---------- */
+const slides=[]; // {el, day, type, onShow}
+const deck=document.getElementById("deck");
+document.getElementById("brandTitle").textContent=DATA.title;
+document.title=DATA.title+" · Trip Slides";
+
+function el(html){const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstElementChild;}
+function timeRange(d){if(!d.items.length)return "";return hhmm(Math.min(...d.items.map(x=>x.start)))+"–"+hhmm(Math.max(...d.items.map(x=>x.end)));}
+function popupHtml(it,d){
+  const img=it.img?`<img src="${esc(it.img)}" alt="${esc(it.text)}" loading="lazy">`:`<div class="ph">ไม่มีรูปภาพ</div>`;
+  const t=hhmm(it.start)+(it.endLabel?"–"+it.endLabel:"");
+  return `<div class="pop">${img}<div class="t">วันที่ ${d.idx} · ${esc(d.dow)} ${esc(d.date)} · ${t}</div><div class="n">${esc(it.text)}</div><a href="${esc(gmaps(it))}" target="_blank" rel="noopener">เปิดใน Google Maps ↗</a>${it.imgCredit?`<div class="cr">ภาพ: ${esc(it.imgCredit)}</div>`:""}</div>`;
+}
+function pinIcon(color,label,hl){return L.divIcon({className:"pinwrap",html:`<div class="pin${hl?" hl":""}" style="background:${color}"><span>${esc(label)}</span></div>`,iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-26]});}
+function makeMap(container,opts){
+  if(!hasL){container.innerHTML='<div class="empty-card" style="height:100%;margin:0">โหลดแผนที่ไม่ได้ (ต้องต่ออินเทอร์เน็ต)</div>';return null;}
+  const m=L.map(container,Object.assign({zoomControl:true,scrollWheelZoom:true,tap:true},opts||{}));
+  L.tileLayer(tileUrl,{attribution:tileAttr,maxZoom:19}).addTo(m);
+  return m;
+}
+function fit(m,pts){if(!m)return;if(pts.length>1)m.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:16});else if(pts.length===1)m.setView(pts[0],15);else m.setView([18.79,98.99],12);}
+
+/* ----- title slide ----- */
+(function(){
+  const total=days.reduce((a,d)=>a+d.places.length,0);
+  const uniq=new Set();days.forEach(d=>d.places.forEach(p=>uniq.add(p.link||p.text)));
+  const s=el(`<section class="slide" aria-label="ภาพรวมทริป"><div class="title-grid">
+    <div class="hero"><div class="eyebrow">Trip overview · ${days.length} วัน</div>
+      <h1>${esc(DATA.title)}</h1>
+      <div class="sub">${esc(days[0].dow)} ${esc(days[0].date)} – ${esc(days[days.length-1].dow)} ${esc(days[days.length-1].date)} · ${total} จุดแวะในตาราง (${uniq.size} สถานที่ไม่ซ้ำ)</div>
+      <div class="daycards"></div>
+      <div class="source">ข้อมูลจาก Google Sheet: <a href="${esc(DATA.sheetUrl)}" target="_blank" rel="noopener">${esc(DATA.title)}</a> · รูปจากหน้าสถานที่ใน Google Maps ตามลิงก์ในชีต</div>
+    </div>
+    <div class="mapbox"><div class="map"></div><div class="legend"></div></div></div></section>`);
+  const cards=s.querySelector(".daycards"),legend=s.querySelector(".legend");
+  days.forEach(d=>{
+    const first=d.places.find(p=>p.img);
+    const hl=d.places.length?d.places.map(p=>p.text).join(" · "):"ยังไม่มีรายการในชีต";
+    const c=el(`<button class="daycard${d.items.length?"":" empty"}" style="--c:${d.color}" aria-label="ไปวันที่ ${d.idx}">
+      <div class="thumb" ${first?`style="background-image:url('${esc(first.img)}')"`:""}><span class="num">วันที่ ${d.idx}</span></div>
+      <div class="body"><div class="dname">${esc(d.dow)} · ${esc(d.date)}</div>
+      <div class="meta">${d.places.length} สถานที่${d.items.length?" · "+timeRange(d):""}</div>
+      <div class="hl">${esc(hl)}</div></div></button>`);
+    c.addEventListener("click",()=>go(dayStart[d.idx]));
+    cards.appendChild(c);
+    legend.appendChild(el(`<span><i style="background:${d.color}"></i>วันที่ ${d.idx}</span>`));
+  });
+  let map=null;
+  slides.push({el:s,day:0,type:"title",onShow(){
+    if(!map){map=makeMap(s.querySelector(".map"));if(map){const pts=[];days.forEach(d=>d.places.forEach(p=>{if(!p.coords)return;pts.push(p.coords);L.marker(p.coords,{icon:pinIcon(d.color,d.idx),title:p.text}).bindPopup(popupHtml(p,d)).addTo(map);}));map._pts=pts;}}
+    if(map){map.invalidateSize();fit(map,map._pts);}
+  }});
+})();
+
+/* ----- day slides ----- */
+const dayStart={};
+days.forEach(d=>{
+  dayStart[d.idx]=slides.length;
+  const head=(sub,extra)=>`<div class="shead"><div><div class="eyebrow">วันที่ ${d.idx} · ${sub}</div><h2>${esc(d.dow)} ${esc(d.date)}</h2></div><div class="stats">${extra}</div></div>`;
+  const stats=`<span class="stat"><b>${d.places.length}</b>สถานที่</span><span class="stat"><b>${d.items.length}</b>รายการ</span>${d.items.length?`<span class="stat"><b>${timeRange(d)}</b></span>`:""}`;
+  if(!d.items.length){
+    const s=el(`<section class="slide" style="--c:${d.color}" aria-label="วันที่ ${d.idx}">${head("ภาพรวม",stats)}<div class="empty-card"><div><div class="big">ยังไม่มีรายการสำหรับวันนี้ในชีต</div>คอลัมน์ ${esc(d.dow)} (${esc(d.date)}) ใน Google Sheet ยังว่างอยู่ จึงยังไม่มีแผนที่และไทม์ไลน์ของวันนี้</div></div></section>`);
+    slides.push({el:s,day:d.idx,type:"overview",onShow(){}});
+    return;
+  }
+  /* overview */
+  const ov=el(`<section class="slide" style="--c:${d.color}" aria-label="วันที่ ${d.idx} ภาพรวม">${head("ภาพรวม + แผนที่",stats+`<button class="btn solid tl-go">ดูไทม์ไลน์ →</button>`)}
+    <div class="ov-grid"><div class="mapbox"><div class="map"></div></div><div class="plist"></div></div></section>`);
+  const plist=ov.querySelector(".plist");
+  const ovMarkers=[];let ovMap=null;
+  d.places.forEach(p=>{
+    const img=p.img?`<div class="pimg" style="background-image:url('${esc(p.img)}')"></div>`:`<div class="pimg ph">ไม่มีรูป</div>`;
+    const row=el(`<div class="pitem" tabindex="0"><span class="pnum">${p.num}</span>${img}<div class="ptext"><div class="ptime">${hhmm(p.start)}${p.endLabel?"–"+p.endLabel:""}</div><div class="pname" title="${esc(p.text)}">${esc(p.text)}${p.coords?"":' <span class="dsub">(ไม่มีพิกัด)</span>'}</div></div><a class="gm" href="${esc(gmaps(p))}" target="_blank" rel="noopener" title="เปิดใน Google Maps">Maps ↗</a></div>`);
+    row.querySelector(".gm").addEventListener("click",e=>e.stopPropagation());
+    const pick=()=>{plist.querySelectorAll(".pitem").forEach(x=>x.classList.toggle("sel",x===row));const mk=ovMarkers[p.num];if(mk&&ovMap){ovMarkers.forEach((m,i)=>m&&m.setIcon(pinIcon(d.color,i,i===p.num)));ovMap.closePopup();ovMap.once('moveend',()=>mk.openPopup());ovMap.flyTo(p.coords,Math.max(ovMap.getZoom(),15),{duration:.6});}};
+    row.addEventListener("click",pick);row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
+    p._ovRow=row;plist.appendChild(row);
+  });
+  ov.querySelector(".tl-go").addEventListener("click",()=>go(dayStart[d.idx]+1));
+  slides.push({el:ov,day:d.idx,type:"overview",onShow(){
+    if(!ovMap){ovMap=makeMap(ov.querySelector(".map"));if(ovMap){d.places.forEach(p=>{if(!p.coords)return;const mk=L.marker(p.coords,{icon:pinIcon(d.color,p.num),title:p.text}).bindPopup(popupHtml(p,d)).addTo(ovMap);mk.on("click",()=>{plist.querySelectorAll(".pitem").forEach(x=>x.classList.toggle("sel",x===p._ovRow));p._ovRow.scrollIntoView({block:"nearest",behavior:"smooth"});ovMarkers.forEach((m,i)=>m&&m.setIcon(pinIcon(d.color,i,i===p.num)));});ovMarkers[p.num]=mk;});}}
+    if(ovMap){ovMap.invalidateSize();fit(ovMap,d.places.filter(p=>p.coords).map(p=>p.coords));}
+  }});
+
+  /* timeline slide */
+  const ts=el(`<section class="slide" style="--c:${d.color}" aria-label="วันที่ ${d.idx} ไทม์ไลน์">${head("ไทม์ไลน์",`<span class="stat"><b>${timeRange(d)}</b></span><button class="btn ov-go">← แผนที่ภาพรวม</button>`)}
+    <div class="tl-top"><div class="detail"><div class="dimg"></div><div class="dinfo"><div class="dkind"></div><div class="dname"></div><div class="dtime"></div><div class="dsub"></div>
+      <div class="dnav"><a class="btn solid dlink" target="_blank" rel="noopener">เปิดใน Google Maps ↗</a><button class="btn dprev" aria-label="รายการก่อนหน้า">‹ ก่อนหน้า</button><button class="btn dnext" aria-label="รายการถัดไป">ถัดไป ›</button></div>
+      <div class="hint">แตะรายการบนไทม์ไลน์ด้านล่างเพื่อดูรายละเอียดและไฮไลต์หมุดบนแผนที่</div></div></div>
+      <div class="mapbox"><div class="map"></div></div></div>
+    <div class="timeline"><div class="tl-help">ลาก / เลื่อน ⟷</div><div class="tl-fade l"></div><div class="tl-fade r"></div><div class="tl-scroll"><div class="tl-inner"></div></div></div></section>`);
+  ts.querySelector(".ov-go").addEventListener("click",()=>go(dayStart[d.idx]));
+  const scroller=ts.querySelector(".tl-scroll"),inner=ts.querySelector(".tl-inner");
+  let tlMap=null;const tlMarkers=[];let sel=-1;const cardEls=[];
+  function layoutTimeline(){
+    inner.innerHTML="";cardEls.length=0;
+    const mobile=window.innerWidth<=860;
+    const PPM=mobile?3.2:4.2; // px per minute
+    const t0=Math.floor(Math.min(...d.items.map(x=>x.start))/60)*60-15, t1=Math.ceil(Math.max(...d.items.map(x=>x.end))/60)*60+15;
+    const pad=24, X=m=>pad+(m-t0)*PPM, W=X(t1)+pad;
+    const CW=mobile?150:190, CH=54, LG=8;
+    const laneEnd=[];const lanes=[];
+    d.items.forEach((it,i)=>{const x=X(it.start);let l=0;while(laneEnd[l]!==undefined&&laneEnd[l]>x-4)l++;laneEnd[l]=x+CW;lanes[i]=l;});
+    const nL=Math.max(1,...lanes.map(l=>l+1));
+    const axisY=nL*(CH+LG)+22, H=axisY+34;
+    inner.style.width=W+"px";inner.style.height=H+"px";
+    inner.appendChild(el(`<div class="tl-axis" style="top:${axisY-1}px"></div>`));
+    for(let m=t0+15;m<=t1-15;m+=30){const hour=m%60===0;inner.appendChild(el(`<div class="tl-tick${hour?" hour":""}" style="left:${X(m)}px;top:${axisY-(hour?8:4)}px;height:${hour?16:8}px"></div>`));if(hour)inner.appendChild(el(`<div class="tl-hlabel" style="left:${X(m)}px;top:${axisY+10}px">${hhmm(m)}</div>`));}
+    d.items.forEach((it,i)=>{
+      const col=it.kind==="travel"?"#6b7894":d.color;
+      inner.appendChild(el(`<div class="tl-span" style="left:${X(it.start)}px;width:${Math.max(4,X(it.end)-X(it.start)-3)}px;top:${axisY-3}px;background:${col};opacity:${it.kind==="place"?.9:.45}"></div>`));
+      const cy=axisY-(lanes[i]+1)*(CH+LG)+LG/2;
+      inner.appendChild(el(`<div class="tl-stem" style="left:${X(it.start)}px;top:${cy+CH}px;height:${axisY-cy-CH}px;background:${col}"></div>`));
+      inner.appendChild(el(`<div class="tl-dot" style="left:${X(it.start)}px;top:${axisY}px;background:${col}"></div>`));
+      const lead=it.kind==="place"?(it.img?`<div class="tthumb" style="background-image:url('${esc(it.img)}')"></div>`:`<div class="tthumb ph">ไม่มีรูป</div>`):`<div class="ticon">${ICON[it.kind]}</div>`;
+      const c=el(`<button class="tcard ${it.kind}" style="left:${X(it.start)}px;top:${cy}px;width:${CW}px;height:${CH}px" title="${esc(it.text)}">${lead}<div class="ttext"><div class="ttime">${hhmm(it.start)}${it.endLabel?"–"+it.endLabel:""}${it.kind==="place"?" · #"+it.num:""}</div><div class="tname">${esc(it.text)}</div></div></button>`);
+      c.addEventListener("click",()=>{if(scroller._moved)return;select(i,true);});
+      cardEls[i]=c;inner.appendChild(c);
+    });
+    if(sel>=0)cardEls[sel].classList.add("sel");
+  }
+  function select(i,fromUser){
+    sel=Math.max(0,Math.min(d.items.length-1,i));const it=d.items[sel];
+    cardEls.forEach((c,j)=>c.classList.toggle("sel",j===sel));
+    const c=cardEls[sel];if(c){const left=c.offsetLeft-scroller.clientWidth/2+c.offsetWidth/2;scroller.scrollTo({left:Math.max(0,left),behavior:fromUser?"smooth":"auto"});}
+    const di=ts.querySelector(".dimg");
+    if(it.kind==="place"&&it.img){di.className="dimg";di.style.backgroundImage=`url('${it.img}')`;di.textContent="";}
+    else{di.className="dimg ph";di.style.backgroundImage="";di.textContent=it.kind==="place"?"ไม่มีรูปภาพ":(ICON[it.kind]+" "+KIND[it.kind]);}
+    ts.querySelector(".dkind").textContent=KIND[it.kind]+(it.kind==="place"?" #"+it.num:"")+` · ${sel+1}/${d.items.length}`;
+    ts.querySelector(".dname").textContent=it.text;
+    ts.querySelector(".dtime").textContent="🕒 "+hhmm(it.start)+(it.endLabel?"–"+it.endLabel:(sel+1<d.items.length?" → ถัดไป "+hhmm(d.items[sel+1].start):""));
+    const sub=[];
+    if(it.kind==="place"&&it.gmapsName&&it.gmapsName!==it.text)sub.push("ชื่อบน Google Maps: "+it.gmapsName);
+    if(it.kind==="place"&&!it.coords)sub.push("ไม่พบพิกัด จึงไม่มีหมุดบนแผนที่");
+    if(it.linkFromOtherCell)sub.push("ลิงก์จากชื่อเดียวกันในเซลล์อื่นของชีต");
+    if(it.coordSource)sub.push("พิกัดจาก "+it.coordSource);
+    if(it.imgCredit)sub.push("ภาพ: "+it.imgCredit);
+    ts.querySelector(".dsub").textContent=sub.join(" · ");
+    const a=ts.querySelector(".dlink");
+    if(it.kind==="place"){a.style.display="";a.href=gmaps(it);}else a.style.display="none";
+    ts.querySelector(".dprev").disabled=sel===0;ts.querySelector(".dnext").disabled=sel===d.items.length-1;
+    if(tlMap){tlMarkers.forEach((m,k)=>m&&m.setIcon(pinIcon(d.color,k,it.kind==="place"&&k===it.num)));
+      if(fromUser&&it.kind==="place"&&it.coords&&tlMarkers[it.num]){const mk=tlMarkers[it.num];tlMap.closePopup();tlMap.once('moveend',()=>mk.openPopup());tlMap.flyTo(it.coords,Math.max(tlMap.getZoom(),15),{duration:.6});}
+      else tlMap.closePopup();}
+  }
+  ts.querySelector(".dprev").addEventListener("click",()=>select(sel-1,true));
+  ts.querySelector(".dnext").addEventListener("click",()=>select(sel+1,true));
+  /* drag + wheel scrolling */
+  let sx=0,sl=0,down=false;
+  scroller.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;scroller._moved=false;sx=e.clientX;sl=scroller.scrollLeft;});
+  window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){scroller._moved=true;scroller.classList.add("dragging");}scroller.scrollLeft=sl-dx;});
+  window.addEventListener("pointerup",()=>{if(!down)return;down=false;scroller.classList.remove("dragging");setTimeout(()=>scroller._moved=false,0);});
+  scroller.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){scroller.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
+  let built=false;
+  slides.push({el:ts,day:d.idx,type:"timeline",relayout(){if(built){layoutTimeline();select(sel,false);}},onShow(){
+    if(!built){layoutTimeline();built=true;}
+    if(!tlMap){tlMap=makeMap(ts.querySelector(".map"));if(tlMap){d.places.forEach(p=>{if(!p.coords)return;const mk=L.marker(p.coords,{icon:pinIcon(d.color,p.num),title:p.text}).bindPopup(popupHtml(p,d)).addTo(tlMap);mk.on("click",()=>select(d.items.indexOf(p),true));tlMarkers[p.num]=mk;});}}
+    if(tlMap){tlMap.invalidateSize();fit(tlMap,d.places.filter(p=>p.coords).map(p=>p.coords));}
+    if(sel<0){const fp=d.items.findIndex(x=>x.kind==="place");select(fp<0?0:fp,false);}
+  }});
+});
+
+/* ---------- nav ---------- */
+slides.forEach(s=>deck.appendChild(s.el));
+const daynav=document.getElementById("daynav");
+const chipAll=el(`<button class="chip" data-day="0"><b>ภาพรวม</b></button>`);chipAll.addEventListener("click",()=>go(0));daynav.appendChild(chipAll);
+days.forEach(d=>{const c=el(`<button class="chip" data-day="${d.idx}" style="--c:${d.color}"><b>วันที่ ${d.idx}</b>${esc(d.dow)} ${esc(d.date)}</button>`);c.addEventListener("click",()=>go(dayStart[d.idx]));daynav.appendChild(c);});
+let cur=-1;
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+  slides.forEach((s,k)=>{s.el.classList.toggle("active",k===i);s.el.classList.toggle("before",k<i);s.el.setAttribute("aria-hidden",k===i?"false":"true");});
+  cur=i;const s=slides[i];
+  document.getElementById("counter").textContent=(i+1)+" / "+slides.length;
+  document.getElementById("prevBtn").disabled=i===0;document.getElementById("nextBtn").disabled=i===slides.length-1;
+  document.getElementById("progress").style.width=((i+1)/slides.length*100)+"%";
+  daynav.querySelectorAll(".chip").forEach(c=>{const on=+c.dataset.day===s.day;c.classList.toggle("active",on);if(on)c.scrollIntoView({inline:"nearest",block:"nearest",behavior:"smooth"});});
+  try{history.replaceState(null,"","#"+(i+1));}catch(e){}
+  try{s.onShow();}catch(e){console.warn(e);}
+  setTimeout(()=>{try{s.onShow();}catch(e){}},470); // re-measure after transition
+}
+document.getElementById("prevBtn").addEventListener("click",()=>go(cur-1));
+document.getElementById("nextBtn").addEventListener("click",()=>go(cur+1));
+document.addEventListener("keydown",e=>{
+  const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(cur+1);}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
+  else if(e.key==="Home"){go(0);}else if(e.key==="End"){go(slides.length-1);}
+  else if(/^[1-7]$/.test(e.key)&&dayStart[+e.key]!==undefined){go(dayStart[+e.key]);}
+});
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{slides.forEach(s=>s.relayout&&s.relayout());const s=slides[cur];if(s)try{s.onShow();}catch(e){}},200);});
+const start=parseInt((location.hash||"").slice(1),10);
+go(Number.isFinite(start)?start-1:0);
+})();
+</script>
+</body>
+</html>

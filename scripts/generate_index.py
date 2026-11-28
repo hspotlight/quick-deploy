@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerates index.html by listing every other *.html file in the repo root."""
+"""Regenerates index.html from root *.html files and each site folder's index.html."""
 import html
 import re
 from pathlib import Path
@@ -18,17 +18,23 @@ def page_title(path: Path) -> str:
     return path.stem.replace("-", " ").replace("_", " ").title()
 
 
+def page_href(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
 def collect_pages():
     pages = [
         p for p in ROOT.glob("*.html")
         if p.name != "index.html"
     ]
+    # Multi-file sites live in their own folder and ship an index.html.
+    pages.extend(ROOT.glob("*/index.html"))
     return sorted(pages, key=lambda p: page_title(p).lower())
 
 
 def render(pages) -> str:
     items = "\n".join(
-        f'      <li><a href="{html.escape(p.name)}">{html.escape(page_title(p))}</a></li>'
+        f'      <li><a href="{html.escape(page_href(p))}">{html.escape(page_title(p))}</a></li>'
         for p in pages
     )
     return f"""<!DOCTYPE html>
