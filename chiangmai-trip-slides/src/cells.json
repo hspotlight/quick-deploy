@@ -1,0 +1,1090 @@
+[
+{
+"cell": "A1",
+"row": 1,
+"col": 1,
+"value": "Day ",
+"link": null,
+"comment": null
+},
+{
+"cell": "B1",
+"row": 1,
+"col": 2,
+"value": "SUN ",
+"link": null,
+"comment": null
+},
+{
+"cell": "C1",
+"row": 1,
+"col": 3,
+"value": "MON",
+"link": null,
+"comment": null
+},
+{
+"cell": "D1",
+"row": 1,
+"col": 4,
+"value": "TUE",
+"link": null,
+"comment": null
+},
+{
+"cell": "E1",
+"row": 1,
+"col": 5,
+"value": "WED",
+"link": null,
+"comment": null
+},
+{
+"cell": "F1",
+"row": 1,
+"col": 6,
+"value": "THU",
+"link": null,
+"comment": null
+},
+{
+"cell": "G1",
+"row": 1,
+"col": 7,
+"value": "FRI",
+"link": null,
+"comment": null
+},
+{
+"cell": "H1",
+"row": 1,
+"col": 8,
+"value": "SAT",
+"link": null,
+"comment": null
+},
+{
+"cell": "A2",
+"row": 2,
+"col": 1,
+"value": "Date",
+"link": null,
+"comment": null
+},
+{
+"cell": "B2",
+"row": 2,
+"col": 2,
+"value": "2026-11-22 00:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C2",
+"row": 2,
+"col": 3,
+"value": "2026-11-23 00:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "D2",
+"row": 2,
+"col": 4,
+"value": "2026-11-24 00:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "E2",
+"row": 2,
+"col": 5,
+"value": "2026-11-25 00:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "F2",
+"row": 2,
+"col": 6,
+"value": "2026-11-26 00:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "G2",
+"row": 2,
+"col": 7,
+"value": "2026-11-27 00:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "H2",
+"row": 2,
+"col": 8,
+"value": "2026-11-28 00:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "A3",
+"row": 3,
+"col": 1,
+"value": "06:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "A4",
+"row": 4,
+"col": 1,
+"value": "06:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "A5",
+"row": 5,
+"col": 1,
+"value": "07:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B5",
+"row": 5,
+"col": 2,
+"value": "to Suvannabhoom",
+"link": null,
+"comment": null
+},
+{
+"cell": "A6",
+"row": 6,
+"col": 1,
+"value": "07:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C6",
+"row": 6,
+"col": 3,
+"value": "out to temple, drive 20 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "A7",
+"row": 7,
+"col": 1,
+"value": "08:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C7",
+"row": 7,
+"col": 3,
+"value": "เฮือนกาสะลอง เช่าชุดวัดต้นเกว๋น",
+"link": "https://maps.app.goo.gl/q5gdMaxVBg4yHVLY7",
+"comment": null
+},
+{
+"cell": "E7",
+"row": 7,
+"col": 5,
+"value": "out, 13 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "F7",
+"row": 7,
+"col": 6,
+"value": "out, drive 20 mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "G7",
+"row": 7,
+"col": 7,
+"value": "out, 10 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "A8",
+"row": 8,
+"col": 1,
+"value": "08:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C8",
+"row": 8,
+"col": 3,
+"value": "วัดต้นเกว๋น",
+"link": "https://maps.app.goo.gl/VmMiaBhuMG88MCFF6",
+"comment": null
+},
+{
+"cell": "E8",
+"row": 8,
+"col": 5,
+"value": "Bar Cha",
+"link": "https://maps.app.goo.gl/t3hocjgpCG8zzUUi8",
+"comment": null
+},
+{
+"cell": "F8",
+"row": 8,
+"col": 6,
+"value": "วัดศรีดอนมูล",
+"link": "https://maps.app.goo.gl/VnAPWyr4h7KaRDix9",
+"comment": null
+},
+{
+"cell": "G8",
+"row": 8,
+"col": 7,
+"value": "วัดเชียงมั่น",
+"link": "https://maps.app.goo.gl/x7Gpwzw3SVxZrVdX6",
+"comment": null
+},
+{
+"cell": "A9",
+"row": 9,
+"col": 1,
+"value": "09:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "E9",
+"row": 9,
+"col": 5,
+"value": "out, 4 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "F9",
+"row": 9,
+"col": 6,
+"value": "out, drive 45  mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "G9",
+"row": 9,
+"col": 7,
+"value": "out, 3 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "A10",
+"row": 10,
+"col": 1,
+"value": "09:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "D10",
+"row": 10,
+"col": 4,
+"value": "out คืนชุด, drive 11 mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "E10",
+"row": 10,
+"col": 5,
+"value": "จริงใจมาร์เก็ต",
+"link": "https://maps.app.goo.gl/UtkVKt16zi1xCxv29",
+"comment": null
+},
+{
+"cell": "G10",
+"row": 10,
+"col": 7,
+"value": "วัดโลกโมฬี",
+"link": "https://maps.app.goo.gl/ReEfFHEvfFx7KGXT8",
+"comment": null
+},
+{
+"cell": "A11",
+"row": 11,
+"col": 1,
+"value": "10:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C11",
+"row": 11,
+"col": 3,
+"value": "out to bruch, 20 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "D11",
+"row": 11,
+"col": 4,
+"value": "Thai Story Studio 4 mins",
+"link": "https://maps.app.goo.gl/AdSermPUPXWBqZPj9",
+"comment": null
+},
+{
+"cell": "E11",
+"row": 11,
+"col": 5,
+"value": "out, 25 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "F11",
+"row": 11,
+"col": 6,
+"value": "วัดม่อนกุเวร",
+"link": "https://maps.app.goo.gl/NLSEFVnxLGAxB2sh6",
+"comment": null
+},
+{
+"cell": "G11",
+"row": 11,
+"col": 7,
+"value": "out, 4 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "A12",
+"row": 12,
+"col": 1,
+"value": "10:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C12",
+"row": 12,
+"col": 3,
+"value": "เช้า เช้า อาหารเช้าเชียงใหม่",
+"link": "https://maps.app.goo.gl/k2mzMptCC1KmVkRs5",
+"comment": null
+},
+{
+"cell": "D12",
+"row": 12,
+"col": 4,
+"value": "เฮือนม่วนใจ๋",
+"link": "https://maps.app.goo.gl/Pn29PNDbG5DHSH1QA",
+"comment": null
+},
+{
+"cell": "E12",
+"row": 12,
+"col": 5,
+"value": "ข้าวซอยยุคสมัย",
+"link": "https://maps.app.goo.gl/xUMzKLzvruKrqkkS7",
+"comment": null
+},
+{
+"cell": "F12",
+"row": 12,
+"col": 6,
+"value": "out to cafe, drive 5 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "G12",
+"row": 12,
+"col": 7,
+"value": "วัดพระสิงห์วรมหาวิหาร",
+"link": "https://maps.app.goo.gl/NMKzKBEr95EPAHWB7",
+"comment": null
+},
+{
+"cell": "A13",
+"row": 13,
+"col": 1,
+"value": "11:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B13",
+"row": 13,
+"col": 2,
+"value": "Depart ",
+"link": null,
+"comment": null
+},
+{
+"cell": "E13",
+"row": 13,
+"col": 5,
+"value": "เดินเล่นหาคาเฟ่ ",
+"link": null,
+"comment": null
+},
+{
+"cell": "F13",
+"row": 13,
+"col": 6,
+"value": "ฮักแกะ",
+"link": "https://maps.app.goo.gl/AcrbYBooWMyi8Hwm7",
+"comment": null
+},
+{
+"cell": "A14",
+"row": 14,
+"col": 1,
+"value": "11:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "D14",
+"row": 14,
+"col": 4,
+"value": "out to depart 11:45, drive 12 min",
+"link": null,
+"comment": null
+},
+{
+"cell": "E14",
+"row": 14,
+"col": 5,
+"value": "บ้านข้างวัด",
+"link": "https://maps.app.goo.gl/nV2sV68pYdy4XwVv5",
+"comment": null
+},
+{
+"cell": "F14",
+"row": 14,
+"col": 6,
+"value": "out, drive 23 mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "A15",
+"row": 15,
+"col": 1,
+"value": "12:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B15",
+"row": 15,
+"col": 2,
+"value": "arrived",
+"link": null,
+"comment": null
+},
+{
+"cell": "D15",
+"row": 15,
+"col": 4,
+"value": "ศูนย์ประชุมและแสดงสินค้านานาชาติเชียงใหม่",
+"link": "https://maps.app.goo.gl/ta47imaxyZS6c4S98",
+"comment": null
+},
+{
+"cell": "F15",
+"row": 15,
+"col": 6,
+"value": "แม่กำปอง",
+"link": "https://maps.app.goo.gl/gLxYCpQZR8pbEemZ7",
+"comment": null
+},
+{
+"cell": "A16",
+"row": 16,
+"col": 1,
+"value": "12:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B16",
+"row": 16,
+"col": 2,
+"value": "drive 14 mins to cafe",
+"link": null,
+"comment": null
+},
+{
+"cell": "C16",
+"row": 16,
+"col": 3,
+"value": "out to wandering, drive 3 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "E16",
+"row": 16,
+"col": 5,
+"value": "out, 5 mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "A17",
+"row": 17,
+"col": 1,
+"value": "13:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B17",
+"row": 17,
+"col": 2,
+"value": "Always LOAF U Tha Phae Gate",
+"link": "https://maps.app.goo.gl/z44AD9JD3bySHs1H7",
+"comment": null
+},
+{
+"cell": "C17",
+"row": 17,
+"col": 3,
+"value": "One Nimman",
+"link": "https://maps.app.goo.gl/DtDGowUQr4Y1xPoUA",
+"comment": null
+},
+{
+"cell": "D17",
+"row": 17,
+"col": 4,
+"value": "Shuttle pick-up period for travel to the event",
+"link": null,
+"comment": null
+},
+{
+"cell": "E17",
+"row": 17,
+"col": 5,
+"value": "วัดอุโมงค์ ",
+"link": "https://maps.app.goo.gl/moNpFi5yQotAmXpu9",
+"comment": null
+},
+{
+"cell": "A18",
+"row": 18,
+"col": 1,
+"value": "13:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C18",
+"row": 18,
+"col": 3,
+"value": "เดินเล่น หาร้านนั่ง",
+"link": null,
+"comment": null
+},
+{
+"cell": "E18",
+"row": 18,
+"col": 5,
+"value": "out, 18 mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "A19",
+"row": 19,
+"col": 1,
+"value": "14:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "E19",
+"row": 19,
+"col": 5,
+"value": "หวายน้ำผึ้ง",
+"link": "https://maps.app.goo.gl/SzY9gUyoz7T9S5kk7",
+"comment": null
+},
+{
+"cell": "A20",
+"row": 20,
+"col": 1,
+"value": "14:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C20",
+"row": 20,
+"col": 3,
+"value": "walk to ร้านเช่าชุด 1 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "D20",
+"row": 20,
+"col": 4,
+"value": "The CAD Cultural Center Lanna",
+"link": "https://maps.app.goo.gl/vriNUVHDfhzvtj2g7",
+"comment": null
+},
+{
+"cell": "E20",
+"row": 20,
+"col": 5,
+"value": "out, 2 mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "F20",
+"row": 20,
+"col": 6,
+"value": "back to city, drive 1 hr/ 1.5 hr",
+"link": null,
+"comment": null
+},
+{
+"cell": "A21",
+"row": 21,
+"col": 1,
+"value": "15:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B21",
+"row": 21,
+"col": 2,
+"value": "out of cafe, drive 9 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "C21",
+"row": 21,
+"col": 3,
+"value": "Thai Story Studio",
+"link": "https://maps.app.goo.gl/AdSermPUPXWBqZPj9",
+"comment": null
+},
+{
+"cell": "D21",
+"row": 21,
+"col": 4,
+"value": "Explore and participate in various on-site activities",
+"link": null,
+"comment": null
+},
+{
+"cell": "E21",
+"row": 21,
+"col": 5,
+"value": "ตลาดวโรรส (กาดหลวง)",
+"link": "https://maps.app.goo.gl/UQrW97Wky66D1FXp7",
+"comment": null
+},
+{
+"cell": "A22",
+"row": 22,
+"col": 1,
+"value": "15:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B22",
+"row": 22,
+"col": 2,
+"value": "check in hotel ",
+"link": "https://maps.app.goo.gl/mR3MznQ4r4GR48hU6",
+"comment": null
+},
+{
+"cell": "E22",
+"row": 22,
+"col": 5,
+"value": "วัดอุปคุต",
+"link": "https://maps.app.goo.gl/CZfRdCG5jUAAq9Uq9",
+"comment": null
+},
+{
+"cell": "A23",
+"row": 23,
+"col": 1,
+"value": "16:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C23",
+"row": 23,
+"col": 3,
+"value": "out to cafe, drive 8 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "F23",
+"row": 23,
+"col": 6,
+"value": "hotel or somewhere in city ",
+"link": null,
+"comment": null
+},
+{
+"cell": "A24",
+"row": 24,
+"col": 1,
+"value": "16:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "C24",
+"row": 24,
+"col": 3,
+"value": "Slow3 Cafe",
+"link": "https://maps.app.goo.gl/oxTusX2JXxFYJ3E98",
+"comment": null
+},
+{
+"cell": "A25",
+"row": 25,
+"col": 1,
+"value": "17:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B25",
+"row": 25,
+"col": 2,
+"value": "out to market, drive 4 mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "C25",
+"row": 25,
+"col": 3,
+"value": "or Starbucks Thapae Gate",
+"link": "https://maps.app.goo.gl/hFuZhC7eznmELdoa9",
+"comment": null
+},
+{
+"cell": "A26",
+"row": 26,
+"col": 1,
+"value": "17:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B26",
+"row": 26,
+"col": 2,
+"value": "ถนนคนเดินท่าแพ",
+"link": "https://maps.app.goo.gl/AawkRctP1ZMhNjAc9",
+"comment": null
+},
+{
+"cell": "C26",
+"row": 26,
+"col": 3,
+"value": "เลิกงาน",
+"link": null,
+"comment": null
+},
+{
+"cell": "E26",
+"row": 26,
+"col": 5,
+"value": "dinner",
+"link": null,
+"comment": null
+},
+{
+"cell": "A27",
+"row": 27,
+"col": 1,
+"value": "18:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B27",
+"row": 27,
+"col": 2,
+"value": "ถนนคนเดินเชียงใหม่",
+"link": "https://maps.app.goo.gl/CpUkzJJGEkBYysQ17",
+"comment": null
+},
+{
+"cell": "C27",
+"row": 27,
+"col": 3,
+"value": "out to temple, drive 4 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "A28",
+"row": 28,
+"col": 1,
+"value": "18:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B28",
+"row": 28,
+"col": 2,
+"value": "out to market, drive 4 mins ",
+"link": null,
+"comment": null
+},
+{
+"cell": "C28",
+"row": 28,
+"col": 3,
+"value": "วัดเจดีย์หลวงวรวิหาร",
+"link": "https://maps.app.goo.gl/Tsj2biMwNz7ZdT8Q7",
+"comment": null
+},
+{
+"cell": "D28",
+"row": 28,
+"col": 4,
+"value": "Enjoy Lanna-style dinner, snacks, desserts, and drinks in the dining zone according to your ticket type",
+"link": null,
+"comment": null
+},
+{
+"cell": "F28",
+"row": 28,
+"col": 6,
+"value": "SALT & FIRE Rooftop Bar",
+"link": "https://maps.app.goo.gl/bGZ3vGmrjoK7r13Y6",
+"comment": null
+},
+{
+"cell": "A29",
+"row": 29,
+"col": 1,
+"value": "19:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B29",
+"row": 29,
+"col": 2,
+"value": "MaHoRee city of music",
+"link": "https://maps.app.goo.gl/EGYhng3YnkMKWvvu7",
+"comment": null
+},
+{
+"cell": "C29",
+"row": 29,
+"col": 3,
+"value": "เดินเล่นรอบดูดวงประทีป ",
+"link": null,
+"comment": null
+},
+{
+"cell": "E29",
+"row": 29,
+"col": 5,
+"value": "วัดโลกโมฬี",
+"link": "https://maps.app.goo.gl/ReEfFHEvfFx7KGXT8",
+"comment": null
+},
+{
+"cell": "F29",
+"row": 29,
+"col": 6,
+"value": "rikuto",
+"link": null,
+"comment": null
+},
+{
+"cell": "A30",
+"row": 30,
+"col": 1,
+"value": "19:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "D30",
+"row": 30,
+"col": 4,
+"value": "Enter the ceremonial area near the pagoda",
+"link": null,
+"comment": null
+},
+{
+"cell": "E30",
+"row": 30,
+"col": 5,
+"value": "วัดพระสิงห์วรมหาวิหาร",
+"link": null,
+"comment": null
+},
+{
+"cell": "F30",
+"row": 30,
+"col": 6,
+"value": "rikuto",
+"link": null,
+"comment": null
+},
+{
+"cell": "A31",
+"row": 31,
+"col": 1,
+"value": "20:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "D31",
+"row": 31,
+"col": 4,
+"value": "20:15 Simultaneous lantern release ",
+"link": null,
+"comment": null
+},
+{
+"cell": "E31",
+"row": 31,
+"col": 5,
+"value": "วัดเจดีย์หลวงวรวิหาร",
+"link": null,
+"comment": null
+},
+{
+"cell": "F31",
+"row": 31,
+"col": 6,
+"value": "rikuto",
+"link": null,
+"comment": null
+},
+{
+"cell": "A32",
+"row": 32,
+"col": 1,
+"value": "20:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "D32",
+"row": 32,
+"col": 4,
+"value": "20:45 Ceremony concludes",
+"link": null,
+"comment": null
+},
+{
+"cell": "F32",
+"row": 32,
+"col": 6,
+"value": "rikuto",
+"link": null,
+"comment": null
+},
+{
+"cell": "A33",
+"row": 33,
+"col": 1,
+"value": "21:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "B33",
+"row": 33,
+"col": 2,
+"value": "back to hotel, drive 6 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "D33",
+"row": 33,
+"col": 4,
+"value": "out to , 38 mins",
+"link": null,
+"comment": null
+},
+{
+"cell": "F33",
+"row": 33,
+"col": 6,
+"value": "rikuto",
+"link": null,
+"comment": null
+},
+{
+"cell": "A34",
+"row": 34,
+"col": 1,
+"value": "21:30:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "F34",
+"row": 34,
+"col": 6,
+"value": "rikuto",
+"link": null,
+"comment": null
+},
+{
+"cell": "A35",
+"row": 35,
+"col": 1,
+"value": "22:00:00",
+"link": null,
+"comment": null
+},
+{
+"cell": "D35",
+"row": 35,
+"col": 4,
+"value": "Night Bazaar ",
+"link": null,
+"comment": null
+},
+{
+"cell": "F35",
+"row": 35,
+"col": 6,
+"value": "rikuto",
+"link": null,
+"comment": null
+}
+]
