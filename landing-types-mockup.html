@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing page ทำได้มากกว่าขายของ · 10 แบบ (ต้นแบบ) · หัวหน้าฮง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{
+  --bg:#FFF8EE; --paper:#ffffff; --ink:#1f1b2e; --muted:#6b6478; --line:#eadfce;
+  --orange:#ff7a45; --purple:#6c5ce7; --teal:#10a99a; --yellow:#ffc845; --pink:#ff5d8f;
+  --radius:18px; --shadow:0 10px 30px -12px rgba(60,40,20,.25);
+  font-family:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--purple)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;border:0;background:none;padding:0}
+.bun{width:30px;height:30px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#fff 0 30%,#fbe9d5 70%);box-shadow:inset 0 -4px 0 #f1d3b0,0 2px 0 #e9c79f;position:relative;flex:none}
+.bun:after{content:"";position:absolute;left:50%;top:6px;width:8px;height:6px;transform:translateX(-50%);border-radius:50%;border-top:2px solid #e2b98a}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-width:34px;height:34px;padding:0 10px;font-weight:600;font-size:14px;transition:.2s}
+.pill:hover{border-color:var(--orange)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.star{border-color:var(--orange);color:var(--orange)}
+.pill.star.on{background:var(--orange);color:#fff}
+.view{display:none;padding:28px 0 60px}
+.view.on{display:block;animation:viewIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.vhead .num{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.08em}
+.vhead h2{margin:2px 0 4px;font-size:clamp(22px,3.4vw,32px);line-height:1.25}
+.vhead p{margin:0;color:var(--muted);max-width:640px}
+.navbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:600;background:var(--ink);color:#fff;transition:transform .15s, box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn.orange{background:var(--orange)}
+.btn.purple{background:var(--purple)}
+.btn.teal{background:var(--teal)}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px;overflow:hidden;position:relative}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:#fff1e0;color:#b4541f}
+.tag.ex{background:#efeafe;color:#5b48d6}
+.note{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+@keyframes rise{to{opacity:1;transform:none}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:14px}
+.field input[type=text],.field input[type=email],.field textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf9;outline:none;transition:border .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(108,92,231,.15)}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:6px 14px;font-size:14px;transition:.2s}
+.chip.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.hero{padding:34px 0 10px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,50px);line-height:1.15;margin:12px 0}
+.hero h1 .hl{background:linear-gradient(transparent 62%,#ffd9a8 62%);padding:0 4px}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto;font-size:17px}
+.floaty{display:flex;justify-content:center;gap:14px;margin:18px 0 6px}
+.floaty span{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--paper);box-shadow:var(--shadow);animation:bob 3s ease-in-out infinite}
+.floaty span:nth-child(2){animation-delay:.3s}.floaty span:nth-child(3){animation-delay:.6s}.floaty span:nth-child(4){animation-delay:.9s}.floaty span:nth-child(5){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:26px}
+.card{position:relative;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);padding:16px 16px 18px;box-shadow:0 2px 0 var(--line);transition:box-shadow .25s,border-color .25s;opacity:0;transform:translateY(20px) scale(.98);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+.card:hover{box-shadow:var(--shadow);border-color:#f3c9a6}
+.card .mini{height:110px;border-radius:12px;margin-bottom:12px;position:relative;overflow:hidden}
+.card h3{margin:0 0 4px;font-size:17px;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .n{position:absolute;top:24px;left:24px;z-index:2;background:rgba(255,255,255,.9);border-radius:8px;padding:0 8px;font-weight:700;font-size:13px}
+.card.feature{grid-column:span 2;border:2px solid var(--orange)}
+.card.feature .mini{height:150px}
+@media (max-width:600px){.card.feature{grid-column:auto}}
+.badge{position:absolute;top:24px;right:24px;z-index:2;background:var(--orange);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,122,69,.18)}}
+.m1{background:#fff1e0}.m1 .bar{position:absolute;bottom:18px;width:16%;background:var(--orange);border-radius:6px 6px 0 0;animation:grow 2.4s ease-in-out infinite alternate}
+@keyframes grow{from{height:15%}to{height:70%}}
+.m2{background:#efeafe;display:grid;place-items:center}.m2 .ticket{width:60%;height:62%;background:#fff;border-radius:10px;box-shadow:0 6px 14px -6px rgba(0,0,0,.25);animation:pop 3s ease-in-out infinite;position:relative}
+.m2 .ticket:before,.m2 .ticket:after{content:"";position:absolute;left:12%;height:8px;border-radius:4px;background:#d9d1ff}
+.m2 .ticket:before{top:22%;width:60%}.m2 .ticket:after{top:48%;width:40%;background:var(--purple)}
+@keyframes pop{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg) translateY(-6px)}}
+.m3{background:linear-gradient(#e6f7f4,#fff)}.m3 .ln{position:absolute;left:15%;right:15%;height:8px;border-radius:4px;background:#bfe9e3;animation:scrollUp 4s linear infinite}
+@keyframes scrollUp{from{transform:translateY(110px)}to{transform:translateY(-30px)}}
+.m4{background:#fff7d6}.m4 .av{position:absolute;left:14%;top:22%;width:42px;height:42px;border-radius:50%;background:var(--yellow)}
+.m4 .sk{position:absolute;left:44%;height:8px;border-radius:4px;background:#f0d27a;animation:skill 2.5s ease-in-out infinite alternate}
+@keyframes skill{from{width:10%}to{width:42%}}
+.m5{background:#e8f1ff}.m5 svg{position:absolute;inset:0;width:100%;height:100%}
+.m5 .route{stroke-dasharray:6 6;animation:dash 2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.m6{background:#ffe9f0}.m6 .half{position:absolute;inset:0;background:var(--pink);animation:wipe 3s ease-in-out infinite alternate}
+@keyframes wipe{from{clip-path:inset(0 80% 0 0)}to{clip-path:inset(0 20% 0 0)}}
+.m7{background:linear-gradient(135deg,#ffecd9,#ffe0f0)}.m7 .opt{position:absolute;left:12%;right:30%;height:18px;border-radius:9px;background:#fff;box-shadow:0 2px 0 #f2cdb5}
+.m7 .opt.pick{animation:pick 3s infinite}
+@keyframes pick{0%,30%{background:#fff}40%,100%{background:var(--orange)}}
+.m7 .res{position:absolute;right:8%;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:26px;animation:spinIn 3s infinite}
+@keyframes spinIn{0%,40%{transform:scale(0) rotate(-90deg)}60%,100%{transform:scale(1) rotate(0)}}
+.m8{background:#e6f7f4;display:grid;place-items:center}.m8 .ring{width:70px;height:70px;border-radius:50%;background:conic-gradient(var(--teal) var(--p,30%),#c9ece6 0);animation:tick 6s linear infinite}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes tick{from{--p:0%}to{--p:100%}}
+.m9{background:#efeafe}.m9 .phone{position:absolute;left:50%;top:14px;width:62px;height:100px;margin-left:-31px;border-radius:12px;background:#fff;border:3px solid var(--ink)}
+.m9 .tap{position:absolute;left:50%;top:60px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:rgba(108,92,231,.5);animation:tap 1.6s infinite}
+@keyframes tap{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.m10{background:#1f1b2e;perspective:400px;display:grid;place-items:center}.m10 .cube{width:50px;height:50px;position:relative;transform-style:preserve-3d;animation:rot 6s linear infinite}
+.m10 .cube i{position:absolute;inset:0;border-radius:6px;opacity:.9}
+.m10 .cube i:nth-child(1){background:var(--orange);transform:translateZ(25px)}.m10 .cube i:nth-child(2){background:var(--purple);transform:rotateY(90deg) translateZ(25px)}.m10 .cube i:nth-child(3){background:var(--teal);transform:rotateY(180deg) translateZ(25px)}.m10 .cube i:nth-child(4){background:var(--yellow);transform:rotateY(-90deg) translateZ(25px)}.m10 .cube i:nth-child(5){background:var(--pink);transform:rotateX(90deg) translateZ(25px)}.m10 .cube i:nth-child(6){background:#fff;transform:rotateX(-90deg) translateZ(25px)}
+@keyframes rot{to{transform:rotateX(360deg) rotateY(720deg)}}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 10px}
+.big{font-size:clamp(46px,8vw,76px);font-weight:700;line-height:1;color:var(--orange);font-variant-numeric:tabular-nums}
+.meter{height:14px;border-radius:7px;background:#f6e6d4;overflow:hidden;margin:14px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--orange));border-radius:7px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.advice{border-radius:14px;padding:14px;background:#fff7ef;border:1px dashed #f3c9a6}
+.advice b{display:block}
+.reco{opacity:0;transform:translateY(8px);animation:rise .45s forwards}
+.cardout{border-radius:20px;padding:24px;color:#fff;min-height:330px;position:relative;overflow:hidden;transition:background .4s}
+.cardout h4{margin:0;font-size:24px;line-height:1.3}
+.cardout .who{opacity:.85;font-size:14px}
+.cardout ul{list-style:none;padding:0;margin:16px 0}
+.cardout li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.35)}
+.cardout li .bx{width:20px;height:20px;border-radius:6px;border:2px solid #fff;flex:none}
+.cardout .seal{position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.15);animation:bob 4s ease-in-out infinite}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.flash{animation:flash .6s}
+@keyframes flash{30%{transform:scale(1.03) rotate(-1deg)}}
+.scrolly{height:520px;overflow-y:auto;border-radius:18px;background:linear-gradient(#fdf6ec,#f3f0ff);position:relative}
+.scrolly .inner{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 24px}
+.sticky{position:sticky;top:0;height:520px;display:grid;place-items:center}
+.vis{width:260px;height:260px;position:relative}
+.vis .blob{position:absolute;inset:0;margin:auto;border-radius:50%;transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.vis .lbl{position:absolute;left:0;right:0;bottom:-36px;text-align:center;font-weight:700;transition:.4s}
+.steps{padding:200px 0 260px}
+.step{min-height:300px;display:flex;align-items:center}
+.step .box{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow);opacity:.3;transform:translateX(16px);transition:.5s}
+.step.act .box{opacity:1;transform:none}
+.step .box b{color:var(--purple)}
+.scrollhint{position:sticky;bottom:12px;margin:-40px auto 0;width:max-content;display:block;font-size:13px;background:#fff;border-radius:999px;padding:4px 12px;box-shadow:var(--shadow);animation:bob 2s infinite;pointer-events:none;transition:opacity .3s}
+.progress3{position:sticky;top:0;height:4px;width:0;background:var(--purple);z-index:3;transition:width .1s}
+@media (max-width:700px){.scrolly .inner{grid-template-columns:1fr}.sticky{height:210px;top:0;z-index:2;background:#fbf5ef;margin:0 -24px;box-shadow:0 8px 12px -10px rgba(0,0,0,.15)}.vis{width:130px;height:130px;margin-top:-20px}.vis .lbl{bottom:-30px}.steps{padding:40px 0 200px}.step{min-height:260px}}
+.cv-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cv-av{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--yellow),var(--orange));display:grid;place-items:center;font-size:34px;color:#fff;font-weight:700;animation:pop 4s ease-in-out infinite}
+.skill{margin:10px 0}.skill .t{display:flex;justify-content:space-between;font-size:14px}
+.skill .tr{height:10px;border-radius:5px;background:#f2ead9;overflow:hidden}
+.skill .tr i{display:block;height:100%;width:0;background:var(--teal);border-radius:5px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.case{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer;transition:.25s;background:#fffdf9}
+.case:hover{border-color:var(--teal)}
+.case .more{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.case.open .more{max-height:240px}
+.case .kpi{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.case .kpi span{background:#e6f7f4;color:#0b7c71;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:600}
+.case.hide{display:none}
+.tl{border-left:3px solid var(--line);padding-left:14px;margin-left:6px}
+.tl div{position:relative;margin-bottom:12px}
+.tl div:before{content:"";position:absolute;left:-22px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.mapwrap{display:grid;grid-template-columns:300px 1fr;gap:16px}
+#map{height:440px;border-radius:16px;border:1px solid var(--line);background:#e8eef5;z-index:1}
+.plist{display:flex;flex-direction:column;gap:8px;max-height:440px;overflow:auto}
+.place{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fffdf9;border-radius:14px;padding:10px;transition:.2s}
+.place.on{border-color:var(--orange);background:#fff3e8;transform:translateX(4px)}
+.place .pn{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.place small{color:var(--muted);display:block}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--orange);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center}
+.pin span{transform:rotate(45deg);color:#fff;font-weight:700;font-size:13px}
+.walker{font-size:26px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+@media (max-width:760px){.mapwrap{grid-template-columns:1fr}#map{height:320px}.plist{flex-direction:row;overflow-x:auto;max-height:none}.place{min-width:220px}.place.on{transform:none}}
+.ba{position:relative;height:340px;border-radius:16px;overflow:hidden;user-select:none;touch-action:none;border:1px solid var(--line)}
+.ba .layer{position:absolute;inset:0;padding:26px}
+.ba .plain{background:#fafafa;font-family:"Times New Roman",serif;color:#333}
+.ba .plain h5{font-size:20px;margin:0 0 8px;font-weight:400}
+.ba .fancy{background:linear-gradient(135deg,#6c5ce7,#ff7a45);color:#fff}
+.ba .fancy h5{font-size:28px;margin:0 0 8px;line-height:1.2}
+.ba .fancy .cta{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700}
+.ba .handle{position:absolute;top:0;bottom:0;width:4px;background:#fff;margin-left:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.1);cursor:ew-resize}
+.ba .handle:after{content:"⇆";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:700;box-shadow:var(--shadow)}
+.ba .lab{position:absolute;bottom:12px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:2px 10px}
+.themecard{border-radius:16px;padding:22px;min-height:300px;transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.themecard h5{margin:0 0 6px;font-size:24px;line-height:1.25;transition:.5s}
+.themecard .b{margin-top:14px;display:inline-block;padding:8px 16px;font-weight:700;transition:.5s}
+.t-minimal{background:#fff;color:#222;border:1px solid #ddd}.t-minimal .b{border:1.5px solid #222;border-radius:4px}
+.t-cute{background:#ffe9f0;color:#7a2747;border:3px dashed #ff9fbe}.t-cute h5{font-size:26px}.t-cute .b{background:#ff5d8f;color:#fff;border-radius:999px}
+.t-dark{background:#14121f;color:#e9e6ff;border:1px solid #333}.t-dark .b{background:#12e0c4;color:#14121f;border-radius:10px}
+.t-paper{background:#f5ecd7;color:#4b3b22;border:1px solid #d9c7a3;box-shadow:6px 6px 0 #d9c7a3}.t-paper .b{background:#4b3b22;color:#f5ecd7;border-radius:2px}
+.q7{max-width:720px;margin:0 auto}
+.savebar{margin-top:18px;border-radius:18px;padding:18px;background:#fff7ef;border:2px dashed #f3c9a6}
+.savebar h4{margin:0 0 4px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.how div{background:#fff;border-radius:12px;padding:10px;font-size:14px;border:1px solid var(--line)}
+.how b{display:block;color:var(--orange)}
+@media (max-width:640px){.how{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:24px;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;z-index:999;transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:90vw;text-align:center}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.timer{display:grid;place-items:center;gap:14px}
+.tring{width:220px;height:220px;position:relative}
+.tring svg{transform:rotate(-90deg);display:block}
+.tring .tt{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.tring circle{transition:stroke-dashoffset .3s linear}
+.todo{list-style:none;padding:0;margin:10px 0}
+.todo li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#fffdf9;border:1px solid var(--line);margin-bottom:6px}
+.todo li.done span{text-decoration:line-through;color:var(--muted)}
+.todo li button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:18px}
+.todo input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal)}
+.streak{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.streak i{width:22px;height:22px;border-radius:6px;background:#e6f7f4}
+.streak i.on{background:var(--teal)}
+.demo-out{min-height:160px;border-radius:14px;background:#f7f5ff;padding:14px;white-space:pre-wrap;border:1px solid #e3ddff}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--purple);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.queue{font-size:54px;font-weight:700;color:var(--purple);line-height:1;font-variant-numeric:tabular-nums}
+.feat{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.confetti{position:absolute;width:8px;height:12px;top:-10px;animation:fall 1.6s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+.gal{height:420px;border-radius:18px;background:radial-gradient(ellipse at center,#2c2645,#14121f);perspective:1100px;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.gal:active{cursor:grabbing}
+.ringg{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.piece{position:absolute;width:150px;height:200px;left:-75px;top:-100px;border-radius:16px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.piece .f,.piece .bk{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff;font-weight:600;font-size:14px;box-shadow:0 20px 40px -20px #000}
+.piece:not(.flip) .bk{visibility:hidden}
+.piece .bk{transform:rotateY(180deg);background:#fff;color:var(--ink);justify-content:center;font-weight:400}
+.galui{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:5}
+.galui button{border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;padding:6px 14px}
+@media (max-width:600px){.galui{gap:5px}.galui button{padding:6px 10px;font-size:14px}}
+.galhint{position:absolute;top:12px;left:0;right:0;text-align:center;color:#cfc9ea;font-size:13px;padding:0 10px}
+@media (max-width:600px){.pills{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.pill{flex:none;height:32px;min-width:32px}.top .wrap{gap:6px}}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .card,.reco{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="brand" data-go="hub" aria-label="กลับหน้ารวม"><span class="bun"></span><span>หัวหน้าฮง · 10 แบบ</span></button>
+    <nav class="pills" id="pills" aria-label="เลือกแบบ"></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="view" id="v-hub">
+  <div class="hero">
+    <span class="tag">ต้นแบบ (prototype) · ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง</span>
+    <h1>Landing page <span class="hl">ทำได้มากกว่าขายของ</span></h1>
+    <p>HTML ไฟล์เดียว เปิดบนมือถือได้ ไม่ต้องมีเซิร์ฟเวอร์ ข้างล่างคือ 10 แบบที่กดเล่นได้จริง ลองเลือกดูทีละอันคับ</p>
+    <div class="floaty" aria-hidden="true"><span>🧮</span><span>🎟️</span><span>🗺️</span><span>🧩</span><span>🎛️</span></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="foot">ต้นแบบสำหรับดูภาพรวมก่อนเขียน Prompt Hack · ทุกชื่อ ตัวเลข และสถานที่ในหน้านี้เป็นข้อมูลตัวอย่าง</p>
+</section>
+
+<section class="view" id="v-1" data-title="เครื่องมือให้คำตอบทันที" data-desc="กรอกหรือเลื่อนนิดเดียว ได้ตัวเลขกับคำแนะนำกลับไปทันที">
+  <div class="stage grid2">
+    <div>
+      <span class="tag ex">ข้อมูลตัวอย่าง</span>
+      <h3 style="margin:8px 0 2px">AI ช่วยคืนเวลาให้คุณได้กี่ชั่วโมงต่อเดือน?</h3>
+      <p class="note">เลื่อนตามงานจริงของคุณ ตัวเลขเปลี่ยนทันที</p>
+      <div class="field"><label for="r1a">งานซ้ำๆ ต่อสัปดาห์: <span id="c1a">10</span> งาน</label><input type="range" id="r1a" min="1" max="40" value="10"></div>
+      <div class="field"><label for="r1b">เวลาต่องาน: <span id="c1b">30</span> นาที</label><input type="range" id="r1b" min="5" max="120" step="5" value="30"></div>
+      <div class="field"><label>ประเภทงาน</label>
+        <div class="chips" id="chips1">
+          <button class="chip on" data-v="0.5">เขียน/สรุป</button>
+          <button class="chip" data-v="0.35">ทำสไลด์</button>
+          <button class="chip" data-v="0.6">ตอบอีเมล</button>
+          <button class="chip" data-v="0.25">ประชุม</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="note" style="margin:0">เวลาที่น่าจะได้คืนต่อเดือน</p>
+      <div><span class="big" id="out1">0</span> <b style="font-size:22px">ชม.</b></div>
+      <div class="meter"><i id="meter1" style="width:0"></i></div>
+      <div class="advice" id="adv1"></div>
+      <p class="note">*สูตรตัวอย่างแบบง่าย (งาน × นาที × สัดส่วนที่ AI ช่วย × 4 สัปดาห์) ไม่ใช่ผลวิจัย</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-2" data-title="ตัวสร้างของให้เอาออกจากหน้าไปใช้" data-desc="กรอกนิดเดียว ได้การ์ดเช็กลิสต์ที่ดาวน์โหลดเป็นรูปไปแชร์หรือพิมพ์ได้">
+  <div class="stage grid2">
+    <div>
+      <span class="tag ex">ข้อมูลตัวอย่าง</span>
+      <div class="field" style="margin-top:10px"><label for="g-name">ชื่อที่จะโชว์บนการ์ด</label><input type="text" id="g-name" value="คุณตัวอย่าง" maxlength="28"></div>
+      <div class="field"><label for="g-goal">เป้าหมาย 30 วัน</label><input type="text" id="g-goal" value="ทำเว็บหน้าเดียวของตัวเอง" maxlength="40"></div>
+      <div class="field"><label>สิ่งที่จะทำ (แก้ได้)</label>
+        <input type="text" class="g-item" value="เขียน prompt แรก" maxlength="34" style="margin-bottom:6px" aria-label="ข้อ 1">
+        <input type="text" class="g-item" value="ลองแก้สีกับข้อความ" maxlength="34" style="margin-bottom:6px" aria-label="ข้อ 2">
+        <input type="text" class="g-item" value="ส่งลิงก์ให้เพื่อนดู" maxlength="34" aria-label="ข้อ 3">
+      </div>
+      <div class="field"><label>สีการ์ด</label><div class="swatches" id="sw2"></div></div>
+      <div class="row"><button class="btn orange" id="dl2">⬇ ดาวน์โหลดเป็นรูป PNG</button><span class="note" id="dl2n"></span></div>
+    </div>
+    <div>
+      <div class="cardout" id="card2">
+        <div class="who">เช็กลิสต์ 30 วันของ</div>
+        <h4 id="c2name"></h4>
+        <div style="margin-top:6px;font-weight:600" id="c2goal"></div>
+        <ul id="c2list"></ul>
+        <div class="who">เริ่มวันที่ <span id="c2date"></span> · ทำจาก landing page ตัวอย่างของหัวหน้าฮง</div>
+        <div class="seal"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-3" data-title="หน้าเล่าเรื่องตามการเลื่อน" data-desc="ไม่มีปุ่มซื้อ มีแต่เรื่องที่ค่อยๆ เผยตามจังหวะการเลื่อน (scrollytelling)">
+  <div class="stage" style="padding:0">
+    <div class="scrolly" id="scrolly">
+      <div class="progress3" id="prog3"></div>
+      <div class="inner">
+        <div class="sticky"><div class="vis"><div class="blob" id="blob"></div><div class="lbl" id="blobl">ไอเดีย</div></div></div>
+        <div class="steps">
+          <div class="step"><div class="box"><b>01 · ไอเดียเล็กๆ</b><br>ทุกอย่างเริ่มจากจุดเล็กๆ จุดเดียว เช่น โน้ตในมือถือว่า "อยากมีหน้าเว็บของตัวเอง"</div></div>
+          <div class="step"><div class="box"><b>02 · เขียนเป็นคำสั่ง</b><br>เล่าให้ AI ฟังว่าอยากได้อะไร จุดเล็กๆ เริ่มมีรูปร่าง</div></div>
+          <div class="step"><div class="box"><b>03 · ลองแล้วแก้</b><br>ไม่ต้องสวยตั้งแต่รอบแรก ปรับทีละนิด สีกับรูปทรงเปลี่ยนไปเรื่อยๆ</div></div>
+          <div class="step"><div class="box"><b>04 · ส่งต่อได้</b><br>กลายเป็นหน้าเว็บที่ส่งลิงก์ให้คนอื่นดูได้ ทั้งหมดนี้เล่าด้วยการเลื่อน ไม่มีปุ่มซื้อสักปุ่ม</div></div>
+        </div>
+      </div>
+      <div class="scrollhint" id="hint3">เลื่อนในกรอบนี้ลงไป ↓</div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px">เรื่องตัวอย่าง โครงเดียวกันใช้เล่าเรื่องจริงได้ เช่น ไทม์ไลน์โปรเจกต์ หรือสรุปหนังสือ</p>
+</section>
+
+<section class="view" id="v-4" data-title="เรซูเม่ / พอร์ตโฟลิโอ / เคสศึกษาหน้าเดียว" data-desc="ไม่ใช่ลิงก์ในไบโอ แต่เป็นหน้าที่เล่าว่าคุณทำอะไรได้ พร้อมเคสที่กดดูรายละเอียดได้">
+  <div class="stage">
+    <span class="tag ex">ข้อมูลตัวอย่าง · บุคคลสมมติ</span>
+    <div class="cv-head" style="margin-top:12px">
+      <div class="cv-av">ม</div>
+      <div><h3 style="margin:0">มินตรา ตัวอย่าง</h3><div class="note">นักออกแบบประสบการณ์ผู้ใช้ · ทำงานร่วมกับ AI ทุกวัน</div>
+        <div class="row" style="margin-top:8px"><button class="btn teal" id="cv-contact">ติดต่อ (ตัวอย่าง)</button><span class="note" id="cv-cn"></span></div></div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div>
+        <h4 style="margin:0 0 6px">ทักษะ</h4>
+        <div id="skills"></div>
+        <h4 style="margin:18px 0 8px">เส้นทาง</h4>
+        <div class="tl"><div><b>2026</b> · หัวหน้าทีมออกแบบ บริษัทสมมติ A</div><div><b>2024</b> · นักออกแบบ บริษัทสมมติ B</div><div><b>2022</b> · ฟรีแลนซ์</div></div>
+      </div>
+      <div>
+        <h4 style="margin:0 0 6px">เคสศึกษา <span class="note">(กดเพื่อดูรายละเอียด)</span></h4>
+        <div class="chips" id="cvf" style="margin-bottom:6px"><button class="chip on" data-f="all">ทั้งหมด</button><button class="chip" data-f="web">เว็บ</button><button class="chip" data-f="app">แอป</button><button class="chip" data-f="ai">AI</button></div>
+        <div id="cases"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-5" data-title="ไกด์สถานที่บนแผนที่" data-desc="รวมจุดแวะกับเส้นทางไว้บนแผนที่จริง เปิดบนมือถือแล้วเดินตามได้">
+  <div class="stage">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div><span class="tag ex">ข้อมูลตัวอย่าง · ชื่อร้านสมมติ</span> <b style="margin-left:6px">เดินเล่นเกาะรัตนโกสินทร์ครึ่งวัน</b></div>
+      <div class="row"><button class="btn orange" id="play5">▶ เล่นเส้นทาง</button><button class="btn ghost" id="fit5">ดูทั้งหมด</button></div>
+    </div>
+    <div class="mapwrap"><div class="plist" id="plist"></div><div id="map" role="region" aria-label="แผนที่"></div></div>
+    <p class="note">แผนที่: Leaflet + Esri World Street Map · พิกัดคร่าวๆ เพื่อสาธิต ร้านในรายการเป็นชื่อสมมติ</p>
+  </div>
+</section>
+
+<section class="view" id="v-6" data-title="หน้าเทียบหรือสลับดูหลายแบบ" data-desc="เนื้อหาเดียวกัน ลากแถบเทียบก่อน/หลัง หรือกดสลับสไตล์ดูได้ทันที">
+  <div class="stage grid2">
+    <div>
+      <h4 style="margin:0 0 8px">ลากแถบเพื่อเทียบ</h4>
+      <div class="ba" id="ba">
+        <div class="layer fancy"><h5>สรุปไลฟ์ 1 ชั่วโมง<br>ใน 3 นาที</h5><div>อ่านจบก่อนกาแฟเย็น ☕</div><span class="cta">อ่านสรุป</span></div>
+        <div class="layer plain" id="baPlain"><h5>สรุปไลฟ์ 1 ชั่วโมง ใน 3 นาที</h5><div>อ่านจบก่อนกาแฟเย็น</div><u>อ่านสรุป</u></div>
+        <div class="handle" id="baH"></div>
+        <span class="lab" style="left:12px">ก่อน</span><span class="lab" style="right:12px">หลัง</span>
+      </div>
+      <p class="note">ลากหรือแตะที่ภาพ · ใช้กับรูปจริงก็ได้ เช่น ห้องก่อน/หลังแต่ง</p>
+    </div>
+    <div>
+      <h4 style="margin:0 0 8px">กดสลับสไตล์</h4>
+      <div class="chips" id="themes" style="margin-bottom:10px"><button class="chip on" data-t="minimal">มินิมอล</button><button class="chip" data-t="cute">น่ารัก</button><button class="chip" data-t="dark">ดาร์ก</button><button class="chip" data-t="paper">กระดาษ</button></div>
+      <div class="themecard t-minimal" id="tcard"><span style="font-size:13px;opacity:.7">ข้อมูลตัวอย่าง</span><h5>เวิร์กช็อปทำเว็บหน้าเดียว</h5><div>เนื้อหาเดิมทุกตัวอักษร เปลี่ยนแค่หน้าตา ช่วยให้ลูกค้าเลือกสไตล์ได้ง่ายขึ้น</div><span class="b">ดูรายละเอียด</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-7" data-title="ควิซได้ผลลัพธ์ · เก็บไว้เปิดใช้ต่อได้" data-desc="ทำควิซ ได้ผลลัพธ์ แล้วเก็บไว้ใช้ต่อ: หน้าจำผลให้เอง และดาวน์โหลดเป็นไฟล์ควิซพกพาได้">
+  <div class="q7">
+    <div class="stage" id="quizRoot"></div>
+    <div class="savebar">
+      <h4>💾 เซฟแล้วเปิดใช้ต่อได้ยังไง</h4>
+      <div class="note">ต้นแบบนี้มี 3 ทาง</div>
+      <div class="how">
+        <div><b>1. หน้าจำให้เอง</b>ทำค้างไว้หรือทำจบแล้ว ปิดแล้วเปิดใหม่ ผลยังอยู่ (เก็บในเบราว์เซอร์ด้วย localStorage)</div>
+        <div><b>2. ไฟล์ควิซพกพา</b>ดาวน์โหลดเป็น .html ไฟล์เดียว ดับเบิลคลิกเปิดเล่น หรือส่งต่อให้เพื่อนได้ทันที</div>
+        <div><b>3. การ์ดผลลัพธ์</b>ดาวน์โหลดผลเป็นรูป PNG ไว้ลงโซเชียล</div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn orange" id="dlQuiz">⬇ ดาวน์โหลดไฟล์ควิซพกพา (.html)</button>
+        <button class="btn ghost" id="reopen">↻ จำลองการปิดแล้วเปิดใหม่</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-8" data-title="มินิแอปใช้ซ้ำในชีวิตประจำวัน" data-desc="ตัวจับเวลาโฟกัส + รายการงานวันนี้ ที่บุ๊กมาร์กไว้เปิดใช้ทุกวัน ข้อมูลอยู่ในเครื่องคุณ">
+  <div class="stage grid2">
+    <div class="timer">
+      <div class="chips" id="modes8"><button class="chip on" data-m="25">โฟกัส 25</button><button class="chip" data-m="5">พัก 5</button><button class="chip" data-m="1">ลอง 1 นาที</button></div>
+      <div class="tring"><svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" stroke="#e6f7f4" stroke-width="16" fill="none"/><circle id="ring8" cx="110" cy="110" r="96" stroke="#10a99a" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="0"/></svg><div class="tt" id="tt8">25:00</div></div>
+      <div class="row" style="justify-content:center"><button class="btn teal" id="start8">▶ เริ่ม</button><button class="btn ghost" id="reset8">รีเซ็ต</button><label class="note"><input type="checkbox" id="fast8"> เร่ง 60 เท่า (ดูเดโม)</label></div>
+      <div><div class="note" style="text-align:center">รอบโฟกัสที่ทำครบวันนี้</div><div class="streak" id="streak8"></div></div>
+    </div>
+    <div>
+      <h4 style="margin:0 0 6px">งานวันนี้</h4>
+      <div class="row"><input type="text" id="todoIn" placeholder="พิมพ์งานแล้วกด Enter" aria-label="งานใหม่" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf9;min-width:0"><button class="btn" id="todoAdd">เพิ่ม</button></div>
+      <ul class="todo" id="todo"></ul>
+      <p class="note">รีเฟรชหน้าแล้วงานยังอยู่ (เก็บในเบราว์เซอร์ของคุณเอง ไม่ได้ส่งไปที่ไหน)</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-9" data-title="เดโมให้ลองของก่อนมีของจริง" data-desc="ยังไม่มีแอปจริงก็ให้คนกดลองฟีเจอร์ได้ แล้วค่อยชวนลงชื่อรอคิว">
+  <div class="stage grid2">
+    <div>
+      <span class="tag ex">ไอเดียสมมติ · เดโมจำลอง</span>
+      <h3 style="margin:8px 0 4px">"สรุปให้" แอปสรุปข้อความยาวให้สั้นลง</h3>
+      <div class="field"><label for="d9in">วางข้อความ หรือกดใส่ตัวอย่าง</label><textarea id="d9in" rows="5"></textarea></div>
+      <div class="feat" id="feat9"><button class="chip on" data-k="sum">สรุป 3 ข้อ</button><button class="chip" data-k="tweet">เป็นโพสต์สั้น</button><button class="chip" data-k="todo">เป็นสิ่งที่ต้องทำ</button></div>
+      <div class="row"><button class="btn purple" id="run9">✨ ลองเลย</button><button class="btn ghost" id="sample9">ใส่ตัวอย่าง</button></div>
+    </div>
+    <div>
+      <div class="demo-out" id="out9"><span class="note">ผลลัพธ์จะพิมพ์ออกมาตรงนี้…</span></div>
+      <div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:14px">
+        <b>ชอบไหม? ลงชื่อรอคิว</b>
+        <div class="row" style="margin-top:8px"><input type="text" id="w9name" placeholder="ชื่อเล่น" aria-label="ชื่อเล่น" style="flex:1;min-width:120px;border:1px solid var(--line);border-radius:12px;padding:10px"><input type="email" id="w9mail" placeholder="อีเมล" aria-label="อีเมล" style="flex:2;min-width:160px;border:1px solid var(--line);border-radius:12px;padding:10px"><button class="btn purple" id="w9go">ลงชื่อ</button></div>
+        <div id="w9res" class="note" style="margin-top:8px">ต้นแบบ: ไม่ได้ส่งข้อมูลไปไหน เก็บไว้ในเครื่องนี้เท่านั้น</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-10" data-title="แกลเลอรีหรือโชว์งานที่เล่นได้" data-desc="ลากหมุน ซูม และแตะพลิกดูเบื้องหลังผลงานแต่ละชิ้น แทนการวางรูปนิ่งๆ">
+  <div class="stage" style="padding:12px">
+    <div class="gal" id="gal">
+      <div class="galhint">ลากซ้าย-ขวาเพื่อหมุน · แตะชิ้นงานเพื่อพลิก · ผลงานตัวอย่าง</div>
+      <div class="ringg" id="ringg"></div>
+      <div class="galui"><button id="g-l" aria-label="ก่อนหน้า">◀</button><button id="g-zo">－ ซูม</button><button id="g-auto">⏸ หยุดหมุน</button><button id="g-zi">＋ ซูม</button><button id="g-r" aria-label="ถัดไป">▶</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+"use strict";
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},2600)}
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k)||'null')}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function download(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+function countTo(el,to,dur){if(RM){el.textContent=to;return}var from=parseFloat(el.textContent)||0,t0=performance.now();dur=dur||600;(function f(t){var k=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function pickOne(sel,cb){$$(sel).forEach(function(c){c.addEventListener('click',function(){$$(sel).forEach(function(x){x.classList.remove('on')});c.classList.add('on');cb(c)})})}
+
+var TYPES=[
+ {n:1,t:'เครื่องมือให้คำตอบทันที',d:'กรอก/เลื่อน แล้วได้ตัวเลขกับคำแนะนำทันที',m:'m1',h:'<i class="bar" style="left:12%"></i><i class="bar" style="left:32%;animation-delay:.3s"></i><i class="bar" style="left:52%;animation-delay:.6s"></i><i class="bar" style="left:72%;animation-delay:.9s"></i>'},
+ {n:2,t:'ตัวสร้างของให้เอาออกไปใช้',d:'สร้างการ์ด/เช็กลิสต์ แล้วดาวน์โหลดเป็นรูป',m:'m2',h:'<div class="ticket"></div>'},
+ {n:3,t:'หน้าเล่าเรื่องตามการเลื่อน',d:'ไม่มีปุ่มซื้อ เรื่องค่อยๆ เผยตามการเลื่อน',m:'m3',h:'<i class="ln" style="top:0"></i><i class="ln" style="top:0;animation-delay:1s;right:30%"></i><i class="ln" style="top:0;animation-delay:2s"></i><i class="ln" style="top:0;animation-delay:3s;right:40%"></i>'},
+ {n:4,t:'เรซูเม่ / พอร์ต / เคสศึกษา',d:'หน้าเดียวเล่าว่าคุณทำอะไรได้ พร้อมเคส',m:'m4',h:'<i class="av"></i><i class="sk" style="top:26%"></i><i class="sk" style="top:44%;animation-delay:.4s"></i><i class="sk" style="top:62%;animation-delay:.8s"></i>'},
+ {n:5,t:'ไกด์สถานที่บนแผนที่',d:'จุดแวะ ร้านอาหาร เส้นทาง บนแผนที่จริง',m:'m5',h:'<svg viewBox="0 0 200 110" preserveAspectRatio="none"><path class="route" d="M20 90 C60 20, 100 100, 140 40 S 190 30, 185 20" stroke="#ff7a45" stroke-width="4" fill="none"/><circle cx="20" cy="90" r="7" fill="#6c5ce7"/><circle cx="140" cy="40" r="7" fill="#6c5ce7"/><circle cx="185" cy="20" r="7" fill="#6c5ce7"/></svg>'},
+ {n:6,t:'หน้าเทียบ / สลับดูหลายแบบ',d:'ลากแถบก่อน-หลัง หรือกดสลับสไตล์',m:'m6',h:'<div class="half"></div>'},
+ {n:7,t:'ควิซได้ผลลัพธ์ · เซฟเปิดใช้ต่อได้',d:'ทำควิซ ได้ผล แชร์การ์ด และดาวน์โหลดเป็นไฟล์ควิซไปใช้ต่อ',m:'m7',h:'<i class="opt" style="top:18%"></i><i class="opt pick" style="top:42%"></i><i class="opt" style="top:66%"></i><div class="res">🧠</div>',f:1},
+ {n:8,t:'มินิแอปใช้ซ้ำทุกวัน',d:'ตัวจับเวลา + รายการงาน ที่บุ๊กมาร์กไว้ใช้',m:'m8',h:'<div class="ring"></div>'},
+ {n:9,t:'เดโมให้ลองก่อนมีของจริง',d:'กดลองฟีเจอร์ แล้วลงชื่อรอคิว',m:'m9',h:'<div class="phone"></div><div class="tap"></div>'},
+ {n:10,t:'แกลเลอรีที่เล่นได้',d:'ลากหมุน ซูม พลิกดูผลงานแบบ 3D',m:'m10',h:'<div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>'}
+];
+
+/* hub + router */
+$('#pills').innerHTML='<button class="pill" data-go="hub">รวม</button>'+TYPES.map(function(x){return '<button class="pill'+(x.f?' star':'')+'" data-go="'+x.n+'" aria-label="แบบที่ '+x.n+'">'+x.n+(x.f?' ★':'')+'</button>'}).join('');
+$('#cards').innerHTML=TYPES.map(function(x,i){return '<button class="card'+(x.f?' feature':'')+'" data-go="'+x.n+'" style="animation-delay:'+(i*70)+'ms"><span class="n">'+String(x.n).padStart(2,'0')+'</span>'+(x.f?'<span class="badge">ไฮไลต์</span>':'')+'<div class="mini '+x.m+'">'+x.h+'</div><h3>'+x.t+'</h3><p>'+x.d+'</p></button>'}).join('');
+$$('.view').forEach(function(v){
+  if(v.id==='v-hub')return;var n=+v.id.split('-')[1];
+  var h=document.createElement('div');h.className='vhead';
+  h.innerHTML='<div><div class="num">แบบที่ '+String(n).padStart(2,'0')+' / 10</div><h2>'+v.dataset.title+'</h2><p>'+v.dataset.desc+'</p></div><div class="navbtns"><button class="btn ghost" data-go="'+(n>1?n-1:'hub')+'">← '+(n>1?'ก่อนหน้า':'หน้ารวม')+'</button><button class="btn" data-go="'+(n<10?n+1:'hub')+'">'+(n<10?'ถัดไป':'กลับหน้ารวม')+' →</button></div>';
+  v.insertBefore(h,v.firstChild);
+});
+var INIT={},ENTER={},inited={};
+function show(id){
+  id=String(id||'hub');if(!/^(hub|[1-9]|10)$/.test(id))id='hub';
+  $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+id)});
+  $$('.pill').forEach(function(p){p.classList.toggle('on',p.dataset.go===id)});
+  if(!inited[id]&&INIT[id]){inited[id]=1;INIT[id]()}
+  if(ENTER[id])ENTER[id]();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();var id=g.dataset.go;if(location.hash!=='#'+id)history.pushState(null,'','#'+id);show(id)}});
+window.addEventListener('popstate',function(){show(location.hash.slice(1))});
+
+/* 1 calculator */
+INIT[1]=function(){
+  var a=$('#r1a'),b=$('#r1b'),ratio=0.5,lastLv=-1;
+  pickOne('#chips1 .chip',function(c){ratio=+c.dataset.v;calc()});
+  function calc(){
+    $('#c1a').textContent=a.value;$('#c1b').textContent=b.value;
+    var h=Math.round(a.value*b.value*ratio*4/60);countTo($('#out1'),h);
+    $('#meter1').style.width=Math.min(100,h/80*100)+'%';
+    var i=h<8?0:h<25?1:2;if(i===lastLv)return;lastLv=i;
+    var lv=[['เริ่มจากงานเดียวก่อน','ลองให้ AI ช่วยร่างงานที่ทำบ่อยที่สุด 1 อย่างในสัปดาห์นี้'],['คุ้มที่จะทำเป็นระบบ','เก็บ prompt ที่ใช้บ่อยไว้เป็นชุด แล้วใช้ซ้ำทุกครั้ง'],['เท่ากับได้วันหยุดเพิ่ม 🎉','ถึงเวลาทำ workflow อัตโนมัติ ให้ AI ทำต่อกันเป็นทอดๆ']][i];
+    $('#adv1').innerHTML='<div class="reco"><b>คำแนะนำ: '+lv[0]+'</b>'+lv[1]+'</div>';
+  }
+  a.addEventListener('input',calc);b.addEventListener('input',calc);calc();
+};
+
+/* 2 generator */
+var COLORS2=[['#6c5ce7','#a29bfe'],['#ff7a45','#ffb26b'],['#10a99a','#5fd3c4'],['#1f1b2e','#4b4467'],['#ff5d8f','#ffa3c0']];
+INIT[2]=function(){
+  var ci=0;$('#sw2').innerHTML=COLORS2.map(function(c,i){return '<button class="sw'+(i?'':' on')+'" data-i="'+i+'" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')" aria-label="สีที่ '+(i+1)+'"></button>'}).join('');
+  pickOne('#sw2 .sw',function(s){ci=+s.dataset.i;render(true)});
+  $('#c2date').textContent=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+  function items(){return $$('.g-item').map(function(i){return i.value.trim()}).filter(Boolean)}
+  function render(fl){var c=COLORS2[ci],card=$('#card2');card.style.background='linear-gradient(135deg,'+c[0]+','+c[1]+')';
+    $('#c2name').textContent=$('#g-name').value||'คุณตัวอย่าง';$('#c2goal').textContent='🎯 '+($('#g-goal').value||'');
+    var ul=$('#c2list');ul.innerHTML='';items().forEach(function(t){var li=document.createElement('li');li.innerHTML='<span class="bx"></span>';li.appendChild(document.createTextNode(t));ul.appendChild(li)});
+    if(fl){card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash')}}
+  $$('#v-2 input[type=text]').forEach(function(i){i.addEventListener('input',function(){render(false)})});render(false);
+  $('#dl2').addEventListener('click',function(){
+    var c=COLORS2[ci],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+    var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle='rgba(255,255,255,.15)';x.beginPath();x.arc(W-60,H-60,260,0,7);x.fill();
+    var F='"IBM Plex Sans Thai",sans-serif';x.fillStyle='#fff';x.font='500 44px '+F;x.fillText('เช็กลิสต์ 30 วันของ',90,170);
+    x.font='700 96px '+F;x.fillText($('#c2name').textContent,90,290,W-180);x.font='600 52px '+F;x.fillText($('#c2goal').textContent,90,390,W-180);
+    items().forEach(function(t,i){var y=540+i*130;x.strokeStyle='#fff';x.lineWidth=6;x.strokeRect(90,y-48,56,56);x.font='500 54px '+F;x.fillText(t,180,y,W-270);x.globalAlpha=.35;x.fillRect(90,y+40,W-180,3);x.globalAlpha=1});
+    x.font='400 34px '+F;x.fillText('เริ่มวันที่ '+$('#c2date').textContent+' · ทำจาก landing page ตัวอย่างของหัวหน้าฮง',90,H-90,W-180);
+    cv.toBlob(function(b){download('checklist-30-days.png',b);$('#dl2n').textContent='ดาวน์โหลดแล้ว ✓';toast('ได้ไฟล์ checklist-30-days.png แล้วคับ')});
+  });
+};
+
+/* 3 scrollytelling */
+var S3=[{s:40,c:'#ffc845',r:'50%',l:'ไอเดีย'},{s:120,c:'#ff7a45',r:'40%',l:'คำสั่ง'},{s:190,c:'#6c5ce7',r:'28%',l:'ลองแล้วแก้'},{s:240,c:'#10a99a',r:'22px',l:'หน้าเว็บจริง 🎉'}];
+INIT[3]=function(){
+  var sc=$('#scrolly'),blob=$('#blob'),lbl=$('#blobl'),steps=$$('#scrolly .step'),cur=-1;
+  function set(i){if(i===cur)return;cur=i;var s=S3[i],k=(sc.clientWidth<700)?.6:1;blob.style.width=blob.style.height=(s.s*k)+'px';blob.style.background=s.c;blob.style.borderRadius=s.r;blob.style.transform='rotate('+(i*45)+'deg)';lbl.textContent=s.l;steps.forEach(function(x,j){x.classList.toggle('act',j===i)})}
+  set(0);
+  sc.addEventListener('scroll',function(){
+    var mid=sc.getBoundingClientRect().top+sc.clientHeight*0.6,best=0;
+    steps.forEach(function(st,i){if(st.getBoundingClientRect().top<mid-120)best=i});set(best);
+    $('#prog3').style.width=(sc.scrollTop/Math.max(1,sc.scrollHeight-sc.clientHeight)*100)+'%';
+    $('#hint3').style.opacity=sc.scrollTop>20?0:1;
+  },{passive:true});
+};
+
+/* 4 resume */
+INIT[4]=function(){
+  var SK=[['ออกแบบ UX',92],['เขียน prompt',85],['ทำ prototype',78],['นำเสนองาน',70]];
+  $('#skills').innerHTML=SK.map(function(s){return '<div class="skill"><div class="t"><span>'+s[0]+'</span><b>'+s[1]+'%</b></div><div class="tr"><i data-w="'+s[1]+'"></i></div></div>'}).join('');
+  var CS=[{f:'web',t:'รีดีไซน์หน้าสมัครเรียนออนไลน์',p:'ปัญหา: คนกรอกฟอร์มไม่จบ',s:'ตัดฟอร์มจาก 9 ช่องเหลือ 4 ช่อง แล้วแบ่งเป็น 2 ขั้น',k:['สมัครจบเพิ่ม 38%*','2 สัปดาห์']},
+   {f:'app',t:'แอปจดรายจ่ายสำหรับวัยเริ่มงาน',p:'ปัญหา: ใช้ 3 วันแล้วเลิก',s:'เพิ่มการจดด้วยเสียงกับสรุปรายสัปดาห์',k:['ใช้ต่อเนื่องนานขึ้น 2 เท่า*','6 สัปดาห์']},
+   {f:'ai',t:'ผู้ช่วย AI ตอบคำถามลูกค้าร้านกาแฟ',p:'ปัญหา: แอดมินตอบแชทไม่ทัน',s:'ทำชุดคำตอบ + ส่งต่อคนจริงเมื่อจำเป็น',k:['ตอบเร็วขึ้นจาก 2 ชม. เหลือ 5 นาที*','1 เดือน']}];
+  $('#cases').innerHTML=CS.map(function(c,i){return '<div class="case'+(i?'':' open')+'" data-f="'+c.f+'" role="button" tabindex="0"><b>'+c.t+'</b> <span class="note">· '+c.f.toUpperCase()+'</span><div class="more"><div class="note" style="margin-top:6px">'+c.p+'</div><div>'+c.s+'</div><div class="kpi">'+c.k.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div></div>'}).join('')+'<p class="note">*ตัวเลขสมมติเพื่อสาธิต</p>';
+  $$('.case').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')})});
+  pickOne('#cvf .chip',function(ch){var f=ch.dataset.f;$$('.case').forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.f!==f)})});
+  $('#cv-contact').addEventListener('click',function(){$('#cv-cn').textContent='ตัวอย่าง: ปุ่มนี้ลิงก์ไปอีเมลหรือ LINE ได้'});
+};
+ENTER[4]=function(){var bars=$$('#skills i');bars.forEach(function(b){b.style.width=0});setTimeout(function(){bars.forEach(function(b){b.style.width=b.dataset.w+'%'})},250)};
+
+/* 5 map */
+var P5=[{n:'ร้านกาแฟริมทาง (สมมติ)',d:'จุดเริ่ม · กาแฟเย็น',ll:[13.7570,100.4950]},{n:'สนามหลวง',d:'เดินเล่น ถ่ายรูป',ll:[13.7553,100.4925]},{n:'ร้านก๋วยเตี๋ยวเรือ (สมมติ)',d:'มื้อกลางวัน',ll:[13.7515,100.4965]},{n:'ท่าเรือริมแม่น้ำ (ตัวอย่าง)',d:'นั่งเรือชมวิว',ll:[13.7500,100.4885]},{n:'ร้านขนมไทย (สมมติ)',d:'ของหวานปิดท้าย',ll:[13.7462,100.4920]}];
+var map5,mk5=[],line5,walker5,playing5=false;
+INIT[5]=function(){
+  $('#plist').innerHTML=P5.map(function(p,i){return '<button class="place" data-i="'+i+'"><span class="pn">'+(i+1)+'</span><span><b>'+p.n+'</b><small>'+p.d+'</small></span></button>'}).join('');
+  if(!window.L){$('#map').innerHTML='<div style="padding:20px" class="note">โหลดแผนที่ไม่ได้ (ต้องต่อเน็ตเพื่อโหลด Leaflet)</div>';return}
+  map5=L.map('map',{scrollWheelZoom:false}).fitBounds(P5.map(function(p){return p.ll}),{padding:[40,40]});
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(map5);
+  function sel(i,fly){$$('.place').forEach(function(x,j){x.classList.toggle('on',j===i)});if(fly){map5.flyTo(P5[i].ll,17,{duration:RM?0:.8});mk5[i].openPopup()}}
+  P5.forEach(function(p,i){var m=L.marker(p.ll,{icon:L.divIcon({className:'',html:'<div class="pin"><span>'+(i+1)+'</span></div>',iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28]})}).addTo(map5).bindPopup('<b>'+p.n+'</b><br>'+p.d);m.on('click',function(){sel(i,false)});mk5.push(m)});
+  line5=L.polyline(P5.map(function(p){return p.ll}),{color:'#6c5ce7',weight:5,opacity:.85,dashArray:'8 10'}).addTo(map5);
+  $$('.place').forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.i,true)})});
+  $('#fit5').addEventListener('click',function(){map5.closePopup();map5.flyToBounds(line5.getBounds(),{padding:[40,40],duration:RM?0:.8})});
+  $('#play5').addEventListener('click',function(){
+    if(playing5)return;playing5=true;map5.closePopup();var pts=P5.map(function(p){return p.ll}),seg=0,t=0;
+    if(walker5)map5.removeLayer(walker5);
+    walker5=L.marker(pts[0],{icon:L.divIcon({className:'',html:'<div class="walker">🚶</div>',iconSize:[30,30],iconAnchor:[15,26]}),zIndexOffset:1000}).addTo(map5);
+    map5.fitBounds(line5.getBounds(),{padding:[40,40]});sel(0,false);
+    (function step(){t+=RM?1:0.018;if(t>=1){t=0;seg++;sel(seg,false);if(seg>=pts.length-1){walker5.setLatLng(pts[pts.length-1]);mk5[pts.length-1].openPopup();playing5=false;return}}
+      var a=pts[seg],b=pts[seg+1];walker5.setLatLng([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);requestAnimationFrame(step)})();
+  });
+};
+ENTER[5]=function(){if(map5)setTimeout(function(){map5.invalidateSize();map5.fitBounds(line5.getBounds(),{padding:[40,40]})},60)};
+
+/* 6 compare */
+INIT[6]=function(){
+  var ba=$('#ba'),pl=$('#baPlain'),h=$('#baH'),drag=false,touched=false;
+  function setK(k){k=Math.max(0,Math.min(1,k));pl.style.clipPath='inset(0 '+((1-k)*100)+'% 0 0)';h.style.left=(k*100)+'%'}
+  function setX(px){var r=ba.getBoundingClientRect();setK((px-r.left)/r.width)}
+  ba.addEventListener('pointerdown',function(e){drag=touched=true;try{ba.setPointerCapture(e.pointerId)}catch(_){}setX(e.clientX)});
+  ba.addEventListener('pointermove',function(e){if(drag)setX(e.clientX)});
+  ba.addEventListener('pointerup',function(){drag=false});
+  ba.addEventListener('pointercancel',function(){drag=false});
+  if(RM){setK(.5)}else{var t0=performance.now();(function intro(t){if(touched)return;var k=Math.min(1,(t-t0)/1600);setK(.5+.35*Math.sin(k*Math.PI*2));if(k<1)requestAnimationFrame(intro);else setK(.5)})(t0)}
+  pickOne('#themes .chip',function(c){$('#tcard').className='themecard t-'+c.dataset.t});
+};
+/* 7 QUIZ: data + app (QuizApp is serialized as-is into the downloadable standalone file) */
+var QUIZ={
+ key:'hh-quiz-ai-style-v1',
+ title:'คุณใช้ AI แบบไหน?',
+ sub:'5 คำถาม ใช้เวลาไม่ถึง 1 นาที · ควิซตัวอย่างเพื่อความสนุก ไม่ใช่แบบทดสอบทางวิชาการ',
+ qs:[
+  {q:'เจอโจทย์ใหม่ที่ไม่เคยทำ คุณเริ่มยังไง?',o:[['ลองเครื่องมือใหม่ๆ ดูก่อนเลย','E'],['ลงมือทำเวอร์ชันแรกทันที','B'],['แตกงานเป็นขั้นๆ ก่อน','O'],['ถาม AI ให้ช่วยคิดหลายมุม','T']]},
+  {q:'แชทกับ AI ส่วนใหญ่ของคุณหน้าตาแบบไหน?',o:[['เปิดแชทใหม่บ่อย ลองหลายแบบ','E'],['สั่งให้เขียนโค้ดหรือทำชิ้นงาน','B'],['ให้สรุปและจัดหมวดหมู่','O'],['คุยยาวๆ ถามกลับไปมา','T']]},
+  {q:'ถ้าได้เวลาว่างเพิ่ม 1 ชั่วโมง คุณจะ…',o:[['ไล่ดูเครื่องมือ AI ที่เพิ่งออก','E'],['ทำโปรเจกต์ข้างที่ค้างไว้','B'],['จัดระบบงานให้เป็นระเบียบ','O'],['อ่านหรือคิดเรื่องที่สงสัย','T']]},
+  {q:'ผลงานจาก AI ที่คุณภูมิใจที่สุดคือ…',o:[['รู้จักเครื่องมือเยอะกว่าใครในทีม','E'],['เว็บหรือแอปที่ใช้ได้จริง','B'],['เทมเพลตที่ใช้ซ้ำได้ทุกวัน','O'],['ไอเดียที่ไม่เคยคิดได้มาก่อน','T']]},
+  {q:'คำที่ตรงกับคุณที่สุด',o:[['อยากรู้','E'],['ลงมือ','B'],['เป็นระบบ','O'],['ลึกซึ้ง','T']]}
+ ],
+ res:{
+  E:{e:'🧪',n:'นักทดลอง',c:'#e08a00',d:'คุณชอบลองของใหม่และเรียนรู้เร็ว จุดแข็งคือรู้ว่าเครื่องมือไหนเหมาะกับงานไหน',tips:['เลือก 1 เครื่องมือแล้วใช้จริง 7 วันติด','จดว่าอันไหนเวิร์ก อันไหนไม่เวิร์ก','แชร์สิ่งที่ลองให้คนอื่นได้ประโยชน์']},
+  B:{e:'🛠️',n:'นักสร้าง',c:'#ff7a45',d:'คุณใช้ AI เพื่อให้ได้ของจริงออกมา จุดแข็งคือปล่อยงานได้เร็ว',tips:['เก็บ prompt ที่ใช้สร้างงานไว้ใช้ซ้ำ','ให้ AI ช่วยรีวิวงานก่อนปล่อย','ปล่อยเวอร์ชันเล็กก่อนแล้วค่อยเพิ่ม']},
+  O:{e:'🗂️',n:'นักจัดระบบ',c:'#10a99a',d:'คุณใช้ AI ทำให้งานซับซ้อนเป็นระเบียบ จุดแข็งคือทำให้งานซ้ำๆ ง่ายขึ้นทุกวัน',tips:['เปลี่ยนงานที่ทำบ่อยให้เป็นเทมเพลต','ให้ AI สรุปงานประจำสัปดาห์','ลองต่อขั้นตอนให้ทำงานอัตโนมัติ']},
+  T:{e:'🧠',n:'นักคิด',c:'#6c5ce7',d:'คุณใช้ AI เป็นคู่คิด จุดแข็งคือมองปัญหาได้หลายมุมและตั้งคำถามดี',tips:['ให้ AI แย้งความคิดของคุณก่อนตัดสินใจ','ถามว่า "ถ้าตรงข้ามล่ะ?" ทุกครั้ง','สรุปสิ่งที่คิดได้ออกมาเป็นโพสต์']}
+ }
+};
+
+function QuizApp(DATA, root){
+  var RMQ=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ld(){try{return JSON.parse(localStorage.getItem(DATA.key)||'null')||{}}catch(e){return {}}}
+  function sv(s){try{localStorage.setItem(DATA.key,JSON.stringify(s))}catch(e){}}
+  var st=ld();if(!st.ans)st.ans=[];
+  function anim(node){if(RMQ||!node.animate)return;node.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  function score(a){var c={E:0,B:0,O:0,T:0};a.forEach(function(k){c[k]++});var best='E';for(var k in c)if(c[k]>c[best])best=k;return {best:best,c:c}}
+  function fmt(t){return new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+  var B='border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:600;';
+  var GH=B+'background:#fff;border:1px solid #eadfce;color:#1f1b2e;';
+  var OPT='display:block;width:100%;text-align:left;border:2px solid #eadfce;background:#fffdf9;color:#1f1b2e;border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;font:inherit;transition:all .2s;';
+  function paint(h){root.innerHTML='<div>'+h+'</div>';anim(root.firstChild)}
+  function welcome(){
+    var last=st.done?DATA.res[st.done.best]:null,mid=!st.done&&st.ans.length>0;
+    var h='<div style="text-align:center;padding:6px 0"><div style="font-size:52px;line-height:1.2">🤖</div><h3 style="margin:6px 0;font-size:26px">'+DATA.title+'</h3><p style="color:#6b6478;margin:0 0 16px">'+DATA.sub+'</p>';
+    if(last)h+='<div style="background:#f6f2ff;border-radius:14px;padding:12px;margin:0 auto 14px;max-width:420px"><div style="font-size:13px;color:#6b6478">👋 ยินดีต้อนรับกลับ · ผลล่าสุดเมื่อ '+fmt(st.done.at)+'</div><b style="font-size:18px">'+last.e+' '+last.n+'</b></div>';
+    if(mid)h+='<div style="background:#fff3e8;border-radius:14px;padding:12px;margin:0 auto 14px;max-width:420px">👋 ยินดีต้อนรับกลับ · คุณทำค้างไว้ที่ข้อ '+(st.ans.length+1)+' จาก '+DATA.qs.length+'</div>';
+    h+='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">';
+    if(mid)h+='<button data-a="cont" style="'+B+'background:#ff7a45;color:#fff">ทำต่อข้อ '+(st.ans.length+1)+' →</button>';
+    if(last)h+='<button data-a="see" style="'+B+'background:#6c5ce7;color:#fff">ดูผลของฉันอีกครั้ง</button>';
+    h+=(mid||last)?'<button data-a="new" style="'+GH+'">เริ่มใหม่</button>':'<button data-a="new" style="'+B+'background:#ff7a45;color:#fff;padding:12px 26px;font-size:18px">เริ่มควิซ →</button>';
+    h+='</div>';
+    if(st.hist&&st.hist.length)h+='<div style="margin-top:16px;font-size:13px;color:#6b6478">ประวัติในเครื่องนี้: '+st.hist.slice(-4).map(function(x){return DATA.res[x.b].e+' '+fmt(x.at)}).join(' · ')+'</div>';
+    paint(h+'</div>');
+  }
+  function question(){
+    var i=st.ans.length,q=DATA.qs[i],pct=Math.round(i/DATA.qs.length*100);
+    var h='<div style="display:flex;justify-content:space-between;font-size:13px;color:#6b6478"><span>ข้อ '+(i+1)+' / '+DATA.qs.length+'</span><span>บันทึกอัตโนมัติ ✓</span></div>'+
+      '<div style="height:8px;border-radius:4px;background:#f3e9dc;margin:6px 0 14px;overflow:hidden"><i data-bar style="display:block;height:100%;width:'+pct+'%;background:#ff7a45;border-radius:4px;transition:width .5s"></i></div>'+
+      '<h3 style="margin:0 0 6px;font-size:22px;line-height:1.4">'+q.q+'</h3>'+q.o.map(function(o,j){return '<button data-o="'+j+'" style="'+OPT+'">'+String.fromCharCode(65+j)+'. '+o[0]+'</button>'}).join('')+
+      (i>0?'<button data-a="back" style="'+B+'background:none;color:#6b6478;padding-left:0">← ย้อนกลับ</button>':'');
+    paint(h);
+    setTimeout(function(){var b=root.querySelector('[data-bar]');if(b)b.style.width=Math.round((i+.5)/DATA.qs.length*100)+'%'},60);
+  }
+  function result(){
+    var r=DATA.res[st.done.best],c=st.done.c,tot=DATA.qs.length;
+    var bars=Object.keys(DATA.res).map(function(k){var x=DATA.res[k];return '<div style="display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0"><span style="width:100px">'+x.e+' '+x.n+'</span><span style="flex:1;height:10px;background:#f3e9dc;border-radius:5px;overflow:hidden"><i data-w="'+(c[k]/tot*100)+'" style="display:block;height:100%;width:0;background:'+x.c+';border-radius:5px;transition:width 1s cubic-bezier(.2,.8,.2,1)"></i></span><b style="width:22px;text-align:right">'+c[k]+'</b></div>'}).join('');
+    var h='<div style="text-align:center"><div style="font-size:13px;color:#6b6478">ผลของคุณคือ</div><div data-pop style="font-size:72px;line-height:1.15;margin-top:6px">'+r.e+'</div><h3 style="margin:4px 0;font-size:30px;color:'+r.c+'">'+r.n+'</h3><p style="margin:0 auto;max-width:480px">'+r.d+'</p></div>'+
+      '<div style="margin:16px 0;padding:14px;border-radius:14px;background:#fffaf3;border:1px solid #eadfce">'+bars+'</div>'+
+      '<b>3 อย่างที่ลองได้เลย</b><ol style="margin:6px 0 14px;padding-left:22px">'+r.tips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button data-a="png" style="'+B+'background:'+r.c+';color:#fff">⬇ การ์ดผลลัพธ์ (PNG)</button><button data-a="copy" style="'+GH+'">คัดลอกข้อความแชร์</button><button data-a="new" style="'+GH+'">ทำใหม่</button></div>'+
+      '<div data-msg style="font-size:13px;color:#0b7c71;margin-top:10px">✓ เซฟผลไว้ในเบราว์เซอร์นี้แล้ว ปิดแล้วเปิดใหม่ก็ยังเห็นผลนี้</div>';
+    paint(h);
+    var p=root.querySelector('[data-pop]');if(p&&!RMQ&&p.animate)p.animate([{transform:'scale(0) rotate(-120deg)'},{transform:'scale(1.15) rotate(10deg)'},{transform:'scale(1) rotate(0)'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});
+    setTimeout(function(){Array.prototype.forEach.call(root.querySelectorAll('[data-w]'),function(b){b.style.width=b.getAttribute('data-w')+'%'})},120);
+  }
+  function msg(t){var m=root.querySelector('[data-msg]');if(m)m.textContent=t}
+  function png(){
+    var r=DATA.res[st.done.best],W=1080,H=1080,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),F='"IBM Plex Sans Thai",system-ui,sans-serif';
+    x.fillStyle='#FFF8EE';x.fillRect(0,0,W,H);x.fillStyle=r.c;x.beginPath();x.arc(W/2,400,230,0,7);x.fill();
+    x.textAlign='center';x.font='190px '+F;x.fillText(r.e,W/2,470);x.fillStyle='#1f1b2e';x.font='500 40px '+F;x.fillText(DATA.title+' ผลของฉันคือ',W/2,720);
+    x.fillStyle=r.c;x.font='700 104px '+F;x.fillText(r.n,W/2,840);x.fillStyle='#6b6478';x.font='400 32px '+F;x.fillText('ควิซตัวอย่างจากหัวหน้าฮง',W/2,980);
+    cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='quiz-result.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);msg('ดาวน์โหลด quiz-result.png แล้ว ✓')});
+  }
+  root.addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]'),a=e.target.closest('[data-a]');
+    if(o){if(root.getAttribute('data-busy'))return;root.setAttribute('data-busy','1');var q=DATA.qs[st.ans.length];o.style.background='#ff7a45';o.style.color='#fff';o.style.borderColor='#ff7a45';
+      st.ans.push(q.o[+o.getAttribute('data-o')][1]);sv(st);
+      setTimeout(function(){root.removeAttribute('data-busy');if(st.ans.length>=DATA.qs.length){var s=score(st.ans);st.done={best:s.best,c:s.c,at:Date.now()};st.hist=(st.hist||[]).concat([{b:s.best,at:st.done.at}]).slice(-10);st.ans=[];sv(st);result()}else question()},RMQ?0:260);return}
+    if(!a)return;var k=a.getAttribute('data-a');
+    if(k==='new'){st.ans=[];st.done=null;sv(st);question()}
+    else if(k==='cont')question();
+    else if(k==='see')result();
+    else if(k==='back'){st.ans.pop();sv(st);question()}
+    else if(k==='png')png();
+    else if(k==='copy'){var r=DATA.res[st.done.best],t='ฉันได้ '+r.e+' '+r.n+' จากควิซ "'+DATA.title+'" ของหัวหน้าฮง';var p=(navigator.clipboard&&navigator.clipboard.writeText)?navigator.clipboard.writeText(t):Promise.reject();p.then(function(){msg('คัดลอกแล้ว: '+t)},function(){msg(t)})}
+  });
+  return {reopen:function(){st=ld();if(!st.ans)st.ans=[];welcome()}};
+}
+
+var quizApi;
+INIT[7]=function(){
+  quizApi=QuizApp(QUIZ,$('#quizRoot'));quizApi.reopen();
+  $('#reopen').addEventListener('click',function(){var r=$('#quizRoot');r.style.transition='opacity .3s';r.style.opacity=0;toast('ปิดหน้า… แล้วเปิดใหม่');setTimeout(function(){quizApi.reopen();r.style.opacity=1},RM?0:500)});
+  $('#dlQuiz').addEventListener('click',function(){
+    var S='scr'+'ipt';
+    var html='<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+QUIZ.title+' · ควิซพกพา</title>'+
+    '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">'+
+    '<style>body{margin:0;background:#FFF8EE;color:#1f1b2e;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;line-height:1.6}main{max-width:640px;margin:0 auto;padding:24px 16px}#q{background:#fff;border:1px solid #eadfce;border-radius:22px;padding:22px;box-shadow:0 10px 30px -12px rgba(60,40,20,.25)}footer{text-align:center;color:#6b6478;font-size:13px;margin-top:14px}</style></head><body><main><div id="q"></div>'+
+    '<footer>ควิซพกพาไฟล์เดียว · เปิดเล่นได้แม้ไม่มีเน็ต · ผลเก็บในเบราว์เซอร์ของคุณ · ตัวอย่างจากหัวหน้าฮง</footer></main>'+
+    '<'+S+'>'+QuizApp.toString()+'\nQuizApp('+JSON.stringify(QUIZ).replace(/</g,'\\u003c')+',document.getElementById("q")).reopen();</'+S+'></body></html>';
+    download('quiz-ai-style.html',new Blob([html],{type:'text/html'}));toast('ได้ไฟล์ quiz-ai-style.html แล้ว ดับเบิลคลิกเปิดเล่นได้เลย');
+  });
+};
+
+/* 8 mini app */
+INIT[8]=function(){
+  var K='hh-miniapp-v1',s=store(K)||{todo:[{t:'ตอบอีเมลสำคัญ (ตัวอย่าง)',d:false},{t:'ร่างโพสต์ 1 ชิ้น (ตัวอย่าง)',d:true}],rounds:0};
+  var total=25*60,left=total,run=null,C=603.2;
+  function save(){store(K,s)}
+  function draw(){var m=Math.floor(left/60),x=left%60;$('#tt8').textContent=String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');$('#ring8').style.strokeDashoffset=C*(1-left/total)}
+  function streak(){var h='';for(var i=0;i<8;i++)h+='<i class="'+(i<s.rounds?'on':'')+'"></i>';$('#streak8').innerHTML=h}
+  function stop(){clearInterval(run);run=null;$('#start8').textContent='▶ เริ่ม'}
+  $('#start8').addEventListener('click',function(){if(run){stop();return}if(left<=0)left=total;$('#start8').textContent='⏸ หยุด';run=setInterval(function(){left=Math.max(0,left-($('#fast8').checked?60:1));draw();if(left<=0){stop();s.rounds=Math.min(8,s.rounds+1);save();streak();toast('ครบเวลาแล้ว 🎉 พักสายตาหน่อยคับ')}},1000)});
+  $('#reset8').addEventListener('click',function(){stop();left=total;draw()});
+  pickOne('#modes8 .chip',function(c){stop();total=left=(+c.dataset.m)*60;draw()});
+  function list(){var ul=$('#todo');ul.innerHTML='';s.todo.forEach(function(x,i){var li=document.createElement('li');if(x.d)li.className='done';li.innerHTML='<input type="checkbox" data-i="'+i+'" '+(x.d?'checked':'')+' aria-label="ทำแล้ว"><span></span><button data-x="'+i+'" aria-label="ลบ">×</button>';li.querySelector('span').textContent=x.t;ul.appendChild(li)})}
+  $('#todo').addEventListener('click',function(e){var c=e.target.closest('[data-i]'),x=e.target.closest('[data-x]');if(c){s.todo[+c.dataset.i].d=c.checked;save();list()}if(x){s.todo.splice(+x.dataset.x,1);save();list()}});
+  function add(){var v=$('#todoIn').value.trim();if(!v)return;s.todo.push({t:v,d:false});$('#todoIn').value='';save();list()}
+  $('#todoAdd').addEventListener('click',add);$('#todoIn').addEventListener('keydown',function(e){if(e.key==='Enter')add()});
+  draw();streak();list();
+};
+
+/* 9 demo + waitlist */
+INIT[9]=function(){
+  var SAMPLE='วันนี้ทีมคุยกันเรื่องเปิดตัวเวิร์กช็อปใหม่ เราตกลงว่าจะเปิดรับสมัครวันจันทร์หน้า ราคาเปิดตัวลดให้ 20 คนแรก ทุกคนต้องส่งตัวอย่างงานภายในวันศุกร์ ส่วนเรื่องสถานที่ยังต้องโทรถามอีกสองที่';
+  var OUT={sum:'📝 สรุป 3 ข้อ\n1. เปิดรับสมัครเวิร์กช็อปใหม่วันจันทร์หน้า\n2. ราคาเปิดตัวลดให้ 20 คนแรก\n3. ส่งตัวอย่างงานภายในวันศุกร์ / สถานที่ยังรอยืนยัน',tweet:'📣 เวิร์กช็อปใหม่มาแล้ว! เปิดรับสมัครวันจันทร์หน้า 20 คนแรกได้ราคาพิเศษ 🔥 ใครสนใจคอมเมนต์ไว้ก่อนได้เลย',todo:'✅ สิ่งที่ต้องทำ\n☐ เตรียมหน้ารับสมัคร (ก่อนวันจันทร์)\n☐ ส่งตัวอย่างงาน (ภายในวันศุกร์)\n☐ โทรถามสถานที่อีก 2 ที่'};
+  var mode='sum',typing=null;$('#d9in').value=SAMPLE;
+  $('#sample9').addEventListener('click',function(){$('#d9in').value=SAMPLE});
+  pickOne('#feat9 .chip',function(c){mode=c.dataset.k});
+  $('#run9').addEventListener('click',function(){
+    var t=$('#d9in').value.trim();if(!t){toast('ใส่ข้อความก่อนนะคับ');return}
+    clearInterval(typing);var out=$('#out9'),own=t!==SAMPLE;
+    var txt=own?'(ต้นแบบนี้มีผลลัพธ์สำเร็จรูปแค่ข้อความตัวอย่าง)\nตัวอย่างผลลัพธ์:\n\n'+OUT[mode]:OUT[mode];txt+='\n\n— เดโมจำลอง ยังไม่ได้เชื่อม AI จริง';var i=0;
+    out.innerHTML='<span class="note">กำลังคิด…</span>';
+    setTimeout(function(){if(RM){out.textContent=txt;return}typing=setInterval(function(){i+=2;out.textContent=txt.slice(0,i);var c=document.createElement('span');c.className='caret';out.appendChild(c);if(i>=txt.length){clearInterval(typing);c.remove()}},22)},RM?0:500);
+  });
+  $('#w9go').addEventListener('click',function(){
+    var n=$('#w9name').value.trim(),m=$('#w9mail').value.trim();
+    if(!n||!/^\S+@\S+\.\S+$/.test(m)){$('#w9res').textContent='ใส่ชื่อเล่นกับอีเมลให้ครบก่อนนะคับ';return}
+    var q=(store('hh-wait-v1')||128)+1;store('hh-wait-v1',q);
+    $('#w9res').innerHTML='ขอบคุณ <b></b> คุณอยู่คิวที่<div class="queue" id="qn">0</div><span class="note">(ตัวเลขสมมติ · ต้นแบบไม่ได้ส่งข้อมูลไปไหน)</span>';$('#w9res b').textContent=n;
+    countTo($('#qn'),q,900);
+    if(!RM){var stg=$('#v-9 .stage');for(var i=0;i<28;i++){var c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#ff7a45','#6c5ce7','#10a99a','#ffc845','#ff5d8f'][i%5];c.style.animationDelay=(Math.random()*.4)+'s';stg.appendChild(c);setTimeout(function(x){x.remove()}.bind(null,c),2300)}}
+  });
+};
+
+/* 10 3D gallery */
+INIT[10]=function(){
+  var W=[['โปสเตอร์คอนเสิร์ต','linear-gradient(160deg,#ff7a45,#ff5d8f)','ใช้เวลา 2 วัน · โทนสีร้อน'],['โลโก้ร้านขนม','linear-gradient(160deg,#ffc845,#ff7a45)','3 ร่าง ก่อนได้แบบนี้'],['ภาพประกอบหนังสือ','linear-gradient(160deg,#6c5ce7,#a29bfe)','วาดมือแล้วลงสีดิจิทัล'],['แพ็กเกจชา','linear-gradient(160deg,#10a99a,#9be7dc)','ทดลองพิมพ์ 4 แบบ'],['ไอคอนแอป','linear-gradient(160deg,#1f1b2e,#6c5ce7)','ชุด 24 ไอคอน'],['การ์ดเชิญ','linear-gradient(160deg,#ff5d8f,#ffb3cc)','กระดาษสา + ปั๊มทอง'],['ปกพอดแคสต์','linear-gradient(160deg,#0f6b62,#10a99a)','ทดสอบอ่านง่ายบนจอเล็ก'],['สติกเกอร์ซาลาเปา','linear-gradient(160deg,#e9b57f,#c98a4b)','8 อารมณ์']];
+  var ring=$('#ringg'),n=W.length,g=$('#gal');
+  ring.innerHTML=W.map(function(w,i){return '<div class="piece" data-i="'+i+'"><div class="f" style="background:'+w[1]+'"><span style="font-size:12px;opacity:.85">ผลงานตัวอย่าง '+(i+1)+'</span>'+w[0]+'</div><div class="bk"><b>'+w[0]+'</b><span class="note">'+w[2]+'</span><span class="note" style="margin-top:8px">แตะอีกครั้งเพื่อพลิกกลับ</span></div></div>'}).join('');
+  var pieces=$$('.piece',ring),R=300,rot=0,zoom=0,vel=0,auto=!RM,drag=false,lx=0,moved=0;
+  function radius(){R=Math.max(200,Math.min(320,g.clientWidth*0.42));zoom=g.clientWidth<600?-380:-60}
+  function draw(){pieces.forEach(function(p,i){p.style.transform='rotateY('+(i*360/n)+'deg) translateZ('+R+'px)'+(p.classList.contains('flip')?' rotateY(180deg)':'')});ring.style.transform='translateZ('+zoom+'px) rotateY('+rot+'deg)'}
+  function ease(ms){ring.style.transition='transform '+ms+'ms cubic-bezier(.2,.8,.2,1)';draw();setTimeout(function(){ring.style.transition=''},ms+20)}
+  radius();draw();
+  g.addEventListener('pointerdown',function(e){if(e.target.closest('.galui'))return;drag=true;moved=0;lx=e.clientX;try{g.setPointerCapture(e.pointerId)}catch(_){}});
+  g.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);rot+=dx*0.35;vel=dx*0.35;draw()});
+  g.addEventListener('pointerup',function(e){if(!drag)return;drag=false;if(moved<6){var p=document.elementsFromPoint(e.clientX,e.clientY).map(function(el){return el.closest&&el.closest('.piece')}).filter(Boolean)[0];if(p){p.classList.toggle('flip');draw()}}});
+  g.addEventListener('pointercancel',function(){drag=false});
+  g.addEventListener('wheel',function(e){e.preventDefault();zoom=Math.max(-700,Math.min(200,zoom-e.deltaY*0.5));draw()},{passive:false});
+  $('#g-l').addEventListener('click',function(){rot+=360/n;ease(600)});
+  $('#g-r').addEventListener('click',function(){rot-=360/n;ease(600)});
+  $('#g-zi').addEventListener('click',function(){zoom=Math.min(200,zoom+90);ease(400)});
+  $('#g-zo').addEventListener('click',function(){zoom=Math.max(-700,zoom-90);ease(400)});
+  var ab=$('#g-auto');function lab(){ab.textContent=auto?'⏸ หยุดหมุน':'▶ หมุนเอง'}lab();
+  ab.addEventListener('click',function(){auto=!auto;lab()});
+  (function loop(){if(!drag&&!ring.style.transition){if(Math.abs(vel)>0.05){rot+=vel;vel*=0.94;draw()}else if(auto&&$('#v-10').classList.contains('on')){rot-=0.15;draw()}}requestAnimationFrame(loop)})();
+  window.addEventListener('resize',function(){radius();draw()});
+};
+
+show(location.hash.slice(1)||'hub');
+})();
+</script>
+</body>
+</html>
