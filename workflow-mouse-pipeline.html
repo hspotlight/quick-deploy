@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow Pipeline · Mouse Animation (จำลอง)</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#1a222c; --card:#222c38; --line:#314155;
+    --text:#e8eef5; --muted:#8aa0b8; --ok:#3dd68c; --wait:#f0b429;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;
+    min-height:100vh; padding:24px;
+  }
+  h1{font-size:20px; margin:0 0 4px; font-weight:700}
+  .sub{color:var(--muted); font-size:13px; margin-bottom:18px}
+  .badge{
+    display:inline-block; font-size:11px; letter-spacing:.06em;
+    color:#f0b429; border:1px solid #f0b42955; border-radius:999px;
+    padding:2px 10px; margin-right:8px; vertical-align:middle;
+  }
+
+  /* pipeline */
+  .pipe{display:flex; align-items:stretch; gap:0; margin:28px 0 16px; position:relative;}
+  .step{
+    flex:1; background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:14px 14px 16px; position:relative;
+    transition:border-color .3s, transform .3s, box-shadow .3s;
+    min-height:240px;
+  }
+  .step.active{
+    border-color:var(--accent, #5b9dff);
+    box-shadow:0 0 0 2px color-mix(in srgb, var(--accent,#5b9dff) 35%, transparent),
+               0 12px 40px rgba(0,0,0,.35);
+    transform:translateY(-4px);
+  }
+  .step.done{border-color:var(--ok);}
+  .step + .step{margin-left:28px;} .step{min-width:0;}
+  .arrow{
+    position:absolute; right:-30px; top:50%; transform:translateY(-50%);
+    width:24px; height:2px; background:var(--line); z-index:1;
+  }
+  .arrow::after{
+    content:""; position:absolute; right:-1px; top:-4px;
+    border:5px solid transparent; border-left:7px solid var(--line);
+  }
+  .step.done .arrow, .step.done .arrow::after{background:var(--ok); border-left-color:var(--ok);}
+  .num{
+    width:26px; height:26px; border-radius:50%; display:inline-flex;
+    align-items:center; justify-content:center; font-size:13px; font-weight:700;
+    background:var(--panel); border:1px solid var(--line); margin-right:8px;
+  }
+  .step.done .num{background:var(--ok); border-color:var(--ok); color:#082015;}
+  .step.active .num{background:var(--accent,#5b9dff); border-color:var(--accent,#5b9dff); color:#071422;}
+  .stitle{font-size:15px; font-weight:700; margin:0 0 2px; display:flex; align-items:flex-start; line-height:1.35;}
+  .stitle .tt{flex:1;}
+  .seng{font-size:11px; color:var(--muted); letter-spacing:.02em; margin:0 0 12px 34px; line-height:1.4;}
+  .item{
+    font-size:13px; padding:7px 10px; margin:6px 0; border-radius:8px;
+    background:var(--panel); border:1px solid transparent; color:var(--muted);
+    display:flex; align-items:flex-start; gap:8px; transition:all .25s;
+    line-height:1.4;
+  }
+  .item .lab{flex:1;}
+  .item .who{flex:none; font-size:11px; opacity:.85; margin-top:1px;}
+  .item .dot{width:8px; height:8px; border-radius:50%; background:#3d4d60; flex:none}
+  .item.doing{border-color:var(--wait); color:var(--text); background:#2a2416;}
+  .item.doing .dot{background:var(--wait); animation:pulse 1s infinite;}
+  .item.did{border-color:var(--ok); color:var(--text);}
+  .item.did .dot{background:var(--ok);}
+  @keyframes pulse{50%{opacity:.4; transform:scale(1.3)}}
+  .signoff{
+    margin-top:12px; padding:8px 10px; border-radius:8px; font-size:13px; font-weight:600;
+    border:1px dashed var(--line); color:var(--muted); text-align:center;
+    transition:all .25s;
+  }
+  .signoff.wait{border-style:solid; border-color:#e85d75; color:#e85d75; background:#2a151a;}
+  .signoff.ok{border-style:solid; border-color:var(--ok); color:var(--ok); background:#0f2a1c;}
+  .handoff{
+    margin-top:12px; padding:8px 10px; border-radius:8px; font-size:13px;
+    border:1px dashed var(--line); color:var(--muted); text-align:center;
+  }
+  .handoff.ok{border-style:solid; border-color:var(--ok); color:var(--ok); background:#0f2a1c;}
+
+  /* mice overlay */
+  .mice{position:fixed; inset:0; pointer-events:none; z-index:50;}
+  .mouse{
+    position:absolute; left:0; top:0; width:22px; height:22px;
+    transition:none; filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));
+  }
+  .mouse svg{width:22px; height:22px; display:block;}
+  .tag{
+    position:absolute; left:20px; top:-22px; white-space:nowrap;
+    font-size:12px; font-weight:700; color:#fff; padding:3px 8px; border-radius:6px;
+    background:var(--c); box-shadow:0 4px 12px rgba(0,0,0,.4);
+  }
+  .click-rip{
+    position:absolute; width:14px; height:14px; border-radius:50%;
+    border:2px solid var(--c); left:0; top:0; opacity:0; pointer-events:none;
+  }
+  .mouse.clicking .click-rip{animation:rip .45s ease-out;}
+  @keyframes rip{
+    0%{transform:scale(.4); opacity:1}
+    100%{transform:scale(2.6); opacity:0}
+  }
+
+  .layout{display:grid; grid-template-columns:1fr; gap:18px; align-items:start;}
+  .side{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px;}
+  .side h2{font-size:13px; margin:0 0 10px; color:var(--muted); font-weight:600;}
+  .log{display:flex; flex-direction:column; gap:6px; max-height:160px; overflow:auto; font-size:12.5px; line-height:1.5;}
+  .log .row{border-bottom:none; background:var(--card); border-radius:8px; padding:6px 10px;}
+  .log .row{padding:5px 0; border-bottom:1px solid #2a3544; color:var(--muted);}
+  .log .row b{color:var(--c, var(--text));}
+  .log .row.now{color:var(--text);}
+  .roles{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 8px;}
+  .role{
+    font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; color:#fff;
+  }
+  .controls{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
+  button{
+    font-family:inherit; font-size:13px; padding:8px 14px; border-radius:8px;
+    border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer;
+  }
+  button.primary{background:#5b9dff; border-color:#5b9dff; color:#071422; font-weight:700;}
+  button:hover{filter:brightness(1.12);}
+  .note{margin-top:18px; font-size:12px; color:var(--muted); max-width:820px;}
+  /* color tokens */
+  .c-ba{--c:#4c8dff} .c-ux{--c:#a855f7} .c-dev{--c:#22c55e} .c-qa{--c:#f59e0b} .c-po{--c:#e85d75}
+</style>
+</head>
+<body>
+  <h1><span class="badge">SIMULATION</span>Pipeline 5 ขั้น · เมาส์ของแต่ละบทบาทวิ่งไปคลิกตามงาน</h1>
+  <p class="sub">แต่ละขั้นมีเมาส์ทำงาน 2 ตัว · PO เข้ามา Sign off เฉพาะขั้นรวบรวมความต้องการ กับขั้นปิดงาน ขั้นอื่นงานครบแล้วไปต่อเลย · ของปลอมทั้งหมด ไม่ได้ต่อกับระบบจริง</p>
+
+  <div class="roles">
+    <span class="role c-ba" style="background:#4c8dff">BA</span>
+    <span class="role c-ux" style="background:#a855f7">UX</span>
+    <span class="role c-dev" style="background:#22c55e">Developer</span>
+    <span class="role c-qa" style="background:#f59e0b">QA</span>
+    <span class="role c-po" style="background:#e85d75">PO · รับ scope + ปิดงาน</span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="pipe" id="pipe"></div>
+      <div class="controls">
+        <button class="primary" id="btnPlay">เริ่ม / ทำต่อ</button>
+        <button id="btnPause">หยุด</button>
+        <button id="btnReset">เริ่มใหม่</button>
+        <button id="spd">ความเร็ว 1×</button>
+      </div>
+      <p class="note">
+        รายละเอียดที่เพิ่มให้: แต่ละขั้นมีการ์ดงานย่อย 2–3 ใบ ผูกกับบทบาทที่รับผิดชอบ
+        เมาส์จะวิ่งไปคลิกการ์ดนั้น การ์ดเปลี่ยนเป็น “กำลังทำ” แล้วเป็น “เสร็จ”
+        PO sign off แค่ 2 ขั้น คือ Requirement กับ Done ขั้นกลางงานครบแล้วขยับต่อเอง · ถ้าอยากให้เหมือนของจริงมากขึ้น ขั้นต่อไปคือผูกคลิกเหล่านี้กับ event จริงจากเครื่องมือ เช่น Jira, GitHub, CI
+        ไม่ให้เมาส์วิ่งสุ่ม
+      </p>
+    </div>
+    <aside class="side">
+      <h2>ล็อกเหตุการณ์</h2>
+      <div class="log" id="log"></div>
+    </aside>
+  </div>
+
+  <div class="mice" id="mice"></div>
+
+<script>
+const ROLES = {
+  BA:  { name:'BA',  cls:'c-ba' },
+  UX:  { name:'UX',  cls:'c-ux' },
+  DEV: { name:'Developer', cls:'c-dev' },
+  QA:  { name:'QA',  cls:'c-qa' },
+  PO:  { name:'PO',  cls:'c-po' },
+};
+
+const STEPS = [
+  {
+    id:'requirement', th:'รวบรวมความต้องการ', en:'Requirement', accent:'#4c8dff',
+    mice:['BA','UX'],
+    items:[
+      { id:'r1', role:'BA', label:'เขียน user story' },
+      { id:'r2', role:'UX', label:'วาด user flow' },
+      { id:'r3', role:'BA', label:'เขียน AC' },
+    ],
+    po:true,
+    sign:'PO รับ scope',
+  },
+  {
+    id:'development', th:'พัฒนา', en:'Development', accent:'#22c55e',
+    mice:['DEV','UX'],
+    items:[
+      { id:'d1', role:'DEV', label:'เขียนโค้ด' },
+      { id:'d2', role:'UX',  label:'ตรวจ UI' },
+      { id:'d3', role:'DEV', label:'เปิด PR' },
+    ],
+    po:false,
+  },
+  {
+    id:'testing', th:'ทดสอบ', en:'Testing', accent:'#f59e0b',
+    mice:['QA','DEV'],
+    items:[
+      { id:'t1', role:'QA',  label:'เขียนเทสเคส' },
+      { id:'t2', role:'QA',  label:'รันเทส แจ้งบั๊ก' },
+      { id:'t3', role:'DEV', label:'แก้บั๊ก' },
+    ],
+    po:false,
+  },
+  {
+    id:'monitoring', th:'เฝ้าระวัง', en:'Monitoring', accent:'#a855f7',
+    mice:['DEV','QA'],
+    items:[
+      { id:'m1', role:'DEV', label:'ดู error บน prod' },
+      { id:'m2', role:'QA',  label:'smoke test prod' },
+      { id:'m3', role:'DEV', label:'ปิด alert' },
+    ],
+    po:false,
+  },
+  {
+    id:'done', th:'เสร็จสิ้น', en:'Done', accent:'#e85d75',
+    mice:['BA','UX'],
+    items:[
+      { id:'z1', role:'BA', label:'ตรวจว่าครบ requirement' },
+      { id:'z2', role:'UX', label:'สรุปงานที่ส่งมอบ' },
+    ],
+    po:true,
+    sign:'PO ปิดงาน',
+  },
+];
+
+const pipe = document.getElementById('pipe');
+const miceEl = document.getElementById('mice');
+const logEl = document.getElementById('log');
+
+function cursorSVG(){
+  return `<svg viewBox="0 0 24 24" fill="none">
+    <path d="M4 2.5 L4 18.5 L8.2 14.6 L11.2 21.2 L13.6 20.1 L10.6 13.6 L16.2 13.6 Z"
+      fill="var(--c)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
+  </svg><div class="tag"></div><div class="click-rip"></div>`;
+}
+
+STEPS.forEach((s,i)=>{
+  const div = document.createElement('div');
+  div.className = 'step';
+  div.id = 'step-'+s.id;
+  div.style.setProperty('--accent', s.accent);
+  div.innerHTML = `
+    <p class="stitle"><span class="num">${i+1}</span><span class="tt">${s.th}</span></p>
+    <p class="seng">${s.en}<br>เมาส์ ${s.mice.map(m=>ROLES[m].name).join(' + ')}${s.po ? ' · แล้ว PO sign off' : ''}</p>
+    ${s.items.map(it=>`
+      <div class="item" id="item-${it.id}" data-role="${it.role}">
+        <span class="dot"></span>
+        <span class="lab">${it.label}</span>
+        <span class="who">${ROLES[it.role].name}</span>
+      </div>`).join('')}
+    ${s.po
+      ? `<div class="signoff" id="sign-${s.id}">รอ Sign off · ${s.sign}</div>`
+      : `<div class="handoff" id="hand-${s.id}">งานครบแล้วไปขั้นถัดไป</div>`}
+    ${i < STEPS.length-1 ? '<div class="arrow"></div>' : ''}
+  `;
+  pipe.appendChild(div);
+});
+
+const mouseNodes = {};
+Object.keys(ROLES).forEach(k=>{
+  const d = document.createElement('div');
+  d.className = 'mouse '+ROLES[k].cls;
+  d.id = 'mouse-'+k;
+  d.innerHTML = cursorSVG();
+  d.querySelector('.tag').textContent = ROLES[k].name;
+  d.style.opacity = '0';
+  d.style.transform = 'translate(40px, 80px)';
+  miceEl.appendChild(d);
+  mouseNodes[k] = d;
+});
+
+let speed = 1;
+let playing = false;
+let queue = [];
+let timer = null;
+
+function log(html, cls, color){
+  const r = document.createElement('div');
+  r.className = 'row '+(cls||'');
+  r.innerHTML = html;
+  if(color) r.style.setProperty('--c', color);
+  logEl.prepend(r);
+}
+
+function roleColor(role){
+  return getComputedStyle(mouseNodes[role]).getPropertyValue('--c').trim();
+}
+
+function moveMouse(role, targetEl, then){
+  const m = mouseNodes[role];
+  const r = targetEl.getBoundingClientRect();
+  const x = r.left + Math.min(28, r.width*0.25);
+  const y = r.top + r.height*0.55;
+  m.style.opacity = '1';
+  m.style.transition = `transform ${0.7/speed}s cubic-bezier(.22,.7,.3,1)`;
+  m.style.transform = `translate(${x}px, ${y}px)`;
+  setTimeout(then, 750/speed);
+}
+
+function clickMouse(role, then){
+  const m = mouseNodes[role];
+  m.classList.remove('clicking');
+  void m.offsetWidth;
+  m.classList.add('clicking');
+  setTimeout(then, 280/speed);
+}
+
+function hideUnused(active){
+  Object.keys(mouseNodes).forEach(k=>{
+    const m = mouseNodes[k];
+    if(!active.includes(k)){
+      m.style.transition = 'none';
+      m.style.opacity = '0';
+    } else {
+      m.style.opacity = '1';
+    }
+  });
+}
+
+function buildQueue(){
+  queue = [];
+  STEPS.forEach((s, si)=>{
+    queue.push({ type:'enter', step:s, si });
+    s.items.forEach(it=>{
+      queue.push({ type:'do', step:s, item:it });
+    });
+    if(s.po){
+      queue.push({ type:'waitSign', step:s });
+      queue.push({ type:'sign', step:s });
+    } else {
+      queue.push({ type:'complete', step:s });
+    }
+  });
+  queue.push({ type:'alldone' });
+}
+
+function runNext(){
+  if(!playing) return;
+  const ev = queue.shift();
+  if(!ev){ playing = false; return; }
+
+  if(ev.type === 'enter'){
+    document.querySelectorAll('.step').forEach(el=>el.classList.remove('active'));
+    const el = document.getElementById('step-'+ev.step.id);
+    el.classList.add('active');
+    hideUnused(ev.step.mice);
+    const r = el.getBoundingClientRect();
+    ev.step.mice.forEach((role,i)=>{
+      mouseNodes[role].style.transition = `transform ${0.6/speed}s cubic-bezier(.22,.7,.3,1), opacity .3s`;
+      mouseNodes[role].style.opacity = '1';
+      mouseNodes[role].style.transform = `translate(${r.left + 20 + i*48}px, ${r.top - 22}px)`;
+    });
+    log(`<b>${ev.step.th}</b> · เมาส์ ${ev.step.mice.map(m=>ROLES[m].name).join(' + ')} เข้ามาทำงาน`, 'now');
+    timer = setTimeout(runNext, 700/speed);
+    return;
+  }
+
+  if(ev.type === 'do'){
+    const itemEl = document.getElementById('item-'+ev.item.id);
+    const role = ev.item.role;
+    itemEl.classList.add('doing');
+    log(`${ROLES[role].name} กำลังทำ: <b>${ev.item.label}</b>`, 'now', roleColor(role));
+    moveMouse(role, itemEl, ()=>{
+      clickMouse(role, ()=>{
+        timer = setTimeout(()=>{
+          itemEl.classList.remove('doing');
+          itemEl.classList.add('did');
+          log(`${ROLES[role].name} เสร็จ: ${ev.item.label}`, '', roleColor(role));
+          runNext();
+        }, 550/speed);
+      });
+    });
+    return;
+  }
+
+  if(ev.type === 'waitSign'){
+    const so = document.getElementById('sign-'+ev.step.id);
+    so.classList.add('wait');
+    hideUnused(ev.step.mice.concat(['PO']));
+    const r = so.getBoundingClientRect();
+    mouseNodes['PO'].style.transition = `transform ${0.6/speed}s cubic-bezier(.22,.7,.3,1), opacity .3s`;
+    mouseNodes['PO'].style.opacity = '1';
+    mouseNodes['PO'].style.transform = `translate(${r.left + r.width*0.55}px, ${r.top - 28}px)`;
+    log(`งานในขั้น <b>${ev.step.th}</b> ครบแล้ว · รอ PO Sign off`);
+    timer = setTimeout(runNext, 700/speed);
+    return;
+  }
+
+  if(ev.type === 'sign'){
+    const so = document.getElementById('sign-'+ev.step.id);
+    const stepEl = document.getElementById('step-'+ev.step.id);
+    moveMouse('PO', so, ()=>{
+      clickMouse('PO', ()=>{
+        so.classList.remove('wait');
+        so.classList.add('ok');
+        so.textContent = '✓ '+ev.step.sign;
+        stepEl.classList.remove('active');
+        stepEl.classList.add('done');
+        log(`<b>PO Sign off</b> · ${ev.step.sign}`, 'now', roleColor('PO'));
+        timer = setTimeout(runNext, 700/speed);
+      });
+    });
+    return;
+  }
+
+  if(ev.type === 'complete'){
+    const stepEl = document.getElementById('step-'+ev.step.id);
+    const h = document.getElementById('hand-'+ev.step.id);
+    h.classList.add('ok');
+    h.textContent = '✓ งานครบ · ไปขั้นถัดไป';
+    stepEl.classList.remove('active');
+    stepEl.classList.add('done');
+    hideUnused([]);
+    log(`ขั้น <b>${ev.step.th}</b> งานครบ · ไม่มี PO ในขั้นนี้ ไปต่อเลย`, 'now');
+    timer = setTimeout(runNext, 700/speed);
+    return;
+  }
+
+  if(ev.type === 'alldone'){
+    hideUnused(['BA','UX','DEV','QA','PO']);
+    Object.keys(mouseNodes).forEach(k=> mouseNodes[k].style.opacity = '1');
+    log('<b>Done</b> · pipeline จบแล้ว', 'now');
+    playing = false;
+    document.getElementById('btnPlay').textContent = 'เริ่มใหม่ทั้งท่อน';
+  }
+}
+
+function reset(){
+  playing = false;
+  clearTimeout(timer);
+  document.querySelectorAll('.step').forEach(el=>el.classList.remove('active','done'));
+  document.querySelectorAll('.item').forEach(el=>el.classList.remove('doing','did'));
+  STEPS.forEach(s=>{
+    if(s.po){
+      const el = document.getElementById('sign-'+s.id);
+      el.className = 'signoff';
+      el.textContent = 'รอ Sign off · '+s.sign;
+    } else {
+      const el = document.getElementById('hand-'+s.id);
+      el.className = 'handoff';
+      el.textContent = 'งานครบแล้วไปขั้นถัดไป';
+    }
+  });
+  logEl.innerHTML = '';
+  Object.values(mouseNodes).forEach(m=>{
+    m.style.opacity = '0';
+    m.style.transition = 'none';
+    m.style.transform = 'translate(40px, 90px)';
+  });
+  buildQueue();
+  document.getElementById('btnPlay').textContent = 'เริ่ม / ทำต่อ';
+}
+
+document.getElementById('btnPlay').onclick = ()=>{
+  if(!queue.length) reset();
+  if(playing) return;
+  playing = true;
+  document.getElementById('btnPlay').textContent = 'กำลังเล่น…';
+  runNext();
+};
+document.getElementById('btnPause').onclick = ()=>{
+  playing = false;
+  document.getElementById('btnPlay').textContent = 'เริ่ม / ทำต่อ';
+};
+document.getElementById('btnReset').onclick = reset;
+document.getElementById('spd').onclick = function(){
+  speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
+  this.textContent = 'ความเร็ว '+speed+'×';
+};
+
+buildQueue();
+// autoplay for first view
+playing = true;
+document.getElementById('btnPlay').textContent = 'กำลังเล่น…';
+setTimeout(runNext, 400);
+</script>
+</body>
+</html>
