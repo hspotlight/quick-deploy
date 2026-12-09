@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook Brain — ถอดความรู้จากแชทเพจ</title>
+  <meta name="description" content="ดึงบทสนทนาจาก Facebook Page ปกปิดข้อมูลส่วนตัวอัตโนมัติ พร้อมส่ง AI ถอด framework การคิดของคุณ">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #fdfaf5;
+      --bg-soft:     #f4ede0;
+      --ink:         #2b2620;
+      --body:        #4f443b;
+      --muted:       #7d6a5c;
+      --line:        #e0d8cc;
+      --green:       #2e7d5b;
+      --green-dark:  #1f5c42;
+      --green-soft:  #e6f2ec;
+      --orange:      #e8842c;
+      --orange-dark: #c96e1e;
+      --orange-soft: #fff4eb;
+      --peach:       #ffede0;
+      --navy:        #1a2744;
+      --radius:      18px;
+      --radius-lg:   24px;
+      --shadow-sm:   0 1px 3px rgba(43,38,32,.08);
+      --shadow-md:   0 10px 28px -4px rgba(43,38,32,.14);
+      --shadow-lg:   0 24px 60px -8px rgba(43,38,32,.2);
+      --mono:        'JetBrains Mono', ui-monospace, monospace;
+      color-scheme: light;
+    }
+
+    ::selection { background: var(--green); color: #fff; }
+    html { scroll-behavior: smooth; font-size: 18px; }           /* +2px base: 16 → 18 */
+
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left:  max(22px, env(safe-area-inset-left,  0px));
+      padding-right: max(22px, env(safe-area-inset-right, 0px));
+    }
+
+    section { padding: 5.5rem 0; position: relative; }
+    h1, h2, h3 { color: var(--ink); font-weight: 700; letter-spacing: -.02em; }
+    h2 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); line-height: 1.25; margin-bottom: 1rem; text-wrap: balance; }
+
+    /* ── section kicker (bigger, numbered eyebrow) ── */
+    .kicker {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-size: 1rem; font-weight: 700; letter-spacing: .01em;
+      color: var(--green); background: var(--green-soft);
+      border: 1.5px solid #bedfcf;
+      padding: .5rem 1.2rem; border-radius: 999px; margin-bottom: 1.3rem;
+    }
+    .kicker .num {
+      font-family: var(--mono); font-size: .8rem; font-weight: 700;
+      background: var(--green); color: #fff;
+      width: 1.5rem; height: 1.5rem; border-radius: 50%;
+      display: inline-grid; place-items: center;
+    }
+    .kicker.orange { color: var(--orange-dark); background: var(--orange-soft); border-color: #f3c293; }
+    .kicker.orange .num { background: var(--orange); }
+
+    /* legacy small chip (hero) */
+    .chip {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .95rem; font-weight: 600;
+      color: var(--green); background: var(--green-soft);
+      border: 1px solid #c0dfd0;
+      padding: .4rem 1.1rem; border-radius: 999px; margin-bottom: 1.1rem;
+    }
+    .chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+    .lead { color: var(--muted); font-size: 1.18rem; max-width: 640px; line-height: 1.7; }
+    .center { text-align: center; }
+    .center .lead { margin-left: auto; margin-right: auto; }
+    .section-head { margin-bottom: .5rem; }
+
+    /* strong divider between sections */
+    .divider-top { border-top: 1px solid var(--line); }
+
+    /* ── buttons (capsule) ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      font-family: inherit; font-weight: 600; font-size: 1.05rem;
+      padding: .85rem 2rem; border-radius: 999px;
+      text-decoration: none; border: 1.5px solid transparent;
+      transition: all .18s ease; cursor: pointer; white-space: nowrap;
+    }
+    .btn:focus-visible { outline: 3px solid var(--green-soft); outline-offset: 2px; }
+    .btn-primary {
+      background: var(--green); color: #fff;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .btn-primary:hover  { background: var(--green-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn-secondary {
+      background: #fff; color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { background: var(--bg-soft); transform: translateY(-1px); }
+    .btn-orange {
+      background: var(--orange); color: #fff;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .btn-orange:hover  { background: var(--orange-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    /* ── NAVBAR ── */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(253,250,245,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 1rem; }
+    .logo {
+      display: flex; align-items: center; gap: .6rem;
+      font-weight: 800; font-size: 1.08rem; color: var(--ink);
+      text-decoration: none; letter-spacing: -.02em; white-space: nowrap;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--green) 0%, #5aad88 100%);
+      display: grid; place-items: center; color: #fff; font-size: .85rem; font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 1.7rem; list-style: none; }
+    .nav-links a { font-size: 1rem; font-weight: 500; color: var(--body); text-decoration: none; transition: color .15s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav .btn { padding: .6rem 1.4rem; font-size: .98rem; }
+
+    /* ── HERO ── */
+    .hero {
+      background: radial-gradient(ellipse 60% 70% at 80% 10%, var(--green-soft) 0%, transparent 65%), var(--bg);
+      padding: 6rem 0 5.5rem; border-bottom: 1px solid var(--line);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; }
+    .hero-grid > * { min-width: 0; }
+    .hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.4rem); font-weight: 800; line-height: 1.18; margin-bottom: 1.3rem; }
+    .hero h1 .acc { color: var(--green); }
+    .hero .lead { margin-bottom: 2.1rem; font-size: 1.22rem; }
+    .hero-ctas { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.9rem; }
+    .hero-note { font-size: .98rem; color: var(--muted); }
+
+    .hero-card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg); padding: 2.1rem; justify-self: end; width: min(410px, 100%);
+    }
+    .hc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.3rem; gap: .5rem; }
+    .hc-title { font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+    .hc-tag {
+      font-size: .82rem; font-weight: 600; color: var(--green);
+      background: var(--green-soft); border: 1px solid #c0dfd0;
+      padding: .22rem .75rem; border-radius: 999px; white-space: nowrap;
+    }
+    .hc-flow {
+      background: var(--ink); border-radius: var(--radius); padding: 1.1rem 1.2rem;
+      margin-bottom: 1.3rem; font-size: .92rem; line-height: 2; color: #d4cec7; font-family: var(--mono);
+    }
+    .hc-flow .ok  { color: #6dd4a0; }
+    .hc-list { list-style: none; margin-bottom: 1.5rem; }
+    .hc-list li { display: flex; gap: .6rem; font-size: .98rem; padding: .45rem 0; }
+    .check {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--green-soft); color: var(--green);
+      font-size: .78rem; font-weight: 800; display: inline-grid; place-items: center; margin-top: .15rem;
+    }
+    .hero-card .btn { width: 100%; }
+    .hc-note { text-align: center; font-size: .88rem; color: var(--muted); margin-top: .8rem; }
+
+    /* ── 3-col cards ── */
+    .cards, .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.8rem; text-align: left;
+    }
+    .card, .step {
+      min-width: 0; background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 1.9rem 1.7rem; box-shadow: var(--shadow-sm);
+    }
+    .card { transition: box-shadow .2s, transform .2s; }
+    .card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .card .icon {
+      width: 50px; height: 50px; border-radius: 13px;
+      background: var(--peach); display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .card h3, .step h3 { font-size: 1.18rem; margin-bottom: .5rem; }
+    .card p,  .step p  { font-size: 1.02rem; color: var(--muted); line-height: 1.65; }
+
+    .steps { counter-reset: step; }
+    .step::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      display: inline-block; font-size: .9rem; font-weight: 700; font-family: var(--mono);
+      color: var(--green); background: var(--green-soft);
+      padding: .25rem .8rem; border-radius: 999px; margin-bottom: 1rem;
+    }
+
+    /* soft-bg sections */
+    .sec-soft  { background: var(--bg-soft);  border-block: 1px solid var(--line); }
+    .sec-peach { background: var(--peach);     border-block: 1px solid #f0d4bd; }
+
+    /* ── FIT grid ── */
+    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-top: 2.8rem; text-align: left; }
+    .fit-box {
+      border-radius: var(--radius-lg); border: 1.5px solid; padding: 1.8rem;
+      background: #fff; box-shadow: var(--shadow-sm);
+    }
+    .fit-box.ok { border-color: #a8d9bd; }
+    .fit-box.no { border-color: #f4b8a4; }
+    .fit-box h4 { font-size: .95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.1rem; }
+    .fit-box.ok h4 { color: var(--green); }
+    .fit-box.no h4 { color: #c0552b; }
+    .fit-box ul  { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .fit-box li  { font-size: 1.04rem; display: flex; gap: 9px; align-items: flex-start; }
+    .fit-box.ok li::before { content: '✓'; color: var(--green);  font-weight: 700; flex-shrink: 0; }
+    .fit-box.no li::before { content: '✗'; color: #c0552b; font-weight: 700; flex-shrink: 0; }
+
+    /* ══════════ FLOW PIXEL CANVAS ══════════ */
+    .flow-stage {
+      margin-top: 3rem; background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+      padding: 1.6rem 1.6rem 1.9rem; overflow: hidden;
+    }
+    .flow-canvas-wrap {
+      position: relative; width: 100%; border-radius: var(--radius); overflow: hidden;
+      background: radial-gradient(130% 120% at 50% -10%, #fff7ec 0%, #fbf5ea 55%, #f6efe2 100%);
+      border: 1px solid #efe6d7;
+    }
+    .flow-scene { display: block; width: 100%; height: auto; }
+
+    /* motion: flowing conduits */
+    @keyframes dashflow { to { stroke-dashoffset: -14; } }
+    .flow-scene .conduit-a, .flow-scene .conduit-b, .flow-scene .out-path { animation: dashflow .9s linear infinite; }
+
+    /* chat bubbles pop in sequence */
+    @keyframes bubpop { 0%, 72%, 100% { opacity: .28; } 12%, 60% { opacity: 1; } }
+    .flow-scene .b1 { animation: bubpop 3.2s ease-in-out infinite; }
+    .flow-scene .b2 { animation: bubpop 3.2s ease-in-out .6s infinite; }
+    .flow-scene .b3 { animation: bubpop 3.2s ease-in-out 1.2s infinite; }
+
+    /* privacy scanner sweep */
+    @keyframes scansweep { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(132px); } }
+    .flow-scene .scanbeam { animation: scansweep 2.6s ease-in-out infinite; }
+
+    /* brain halo + neuron pulse */
+    @keyframes haloPulse { 0%, 100% { opacity: .45; transform: scale(1); } 50% { opacity: .85; transform: scale(1.09); } }
+    .flow-scene .halo { transform-box: fill-box; transform-origin: center; animation: haloPulse 3s ease-in-out infinite; }
+    @keyframes neuron { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+    .flow-scene .brainnet circle { transform-box: fill-box; transform-origin: center; animation: neuron 2.2s ease-in-out infinite; }
+    .flow-scene .brainnet circle:nth-child(2n)  { animation-delay: .4s; }
+    .flow-scene .brainnet circle:nth-child(3n)  { animation-delay: .8s; }
+    .flow-scene .brainnet circle:nth-child(4n)  { animation-delay: 1.2s; }
+
+    /* typing dots on reply bubble */
+    @keyframes typedot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2.5px); } }
+    .flow-scene .typing circle { transform-box: fill-box; transform-origin: center; animation: typedot 1.2s ease-in-out infinite; }
+    .flow-scene .typing circle:nth-child(2) { animation-delay: .2s; }
+    .flow-scene .typing circle:nth-child(3) { animation-delay: .4s; }
+
+    .flow-scene text { font-family: 'Noto Sans Thai', sans-serif; }
+    .flow-scene .shield-label { fill: var(--green-dark); font-size: 15px; font-weight: 600; }
+    .flow-scene .brain-label  { fill: var(--green-dark); font-size: 15px; font-weight: 700; }
+    .flow-scene .reply-label  { fill: var(--ink); font-size: 14px; font-weight: 600; }
+    .flow-scene .src-label    { fill: var(--muted); font-size: 13px; font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow-scene .conduit-a, .flow-scene .conduit-b, .flow-scene .out-path,
+      .flow-scene .b1, .flow-scene .b2, .flow-scene .b3,
+      .flow-scene .scanbeam, .flow-scene .halo, .flow-scene .brainnet circle,
+      .flow-scene .typing circle { animation: none; }
+    }
+
+    .flow-cols {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.3rem; text-align: center;
+    }
+    .flow-col h4 {
+      font-size: 1.05rem; color: var(--ink); margin-bottom: .25rem;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .flow-col .cnum {
+      font-family: var(--mono); font-size: .78rem; font-weight: 700; color: #fff;
+      width: 1.4rem; height: 1.4rem; border-radius: 6px; display: inline-grid; place-items: center;
+    }
+    .flow-col:nth-child(1) .cnum { background: var(--orange); }
+    .flow-col:nth-child(2) .cnum { background: #8a7566; }
+    .flow-col:nth-child(3) .cnum { background: var(--green); }
+    .flow-col p { font-size: .95rem; color: var(--muted); line-height: 1.55; }
+    .flow-outcome {
+      margin-top: 1.4rem; text-align: center; font-size: 1.02rem; color: var(--ink);
+      background: var(--green-soft); border: 1px solid #c0dfd0; border-radius: 999px;
+      padding: .7rem 1.3rem; display: inline-flex; gap: .5rem; align-items: center;
+    }
+    .flow-outcome b { color: var(--green-dark); }
+
+    /* ══════════ EVIDENCE before/after ══════════ */
+    .ba-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch; margin-top: 2.8rem; text-align: left; }
+    .ba-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+    }
+    .ba-bar {
+      display: flex; align-items: center; gap: .55rem; padding: .85rem 1.1rem;
+      border-bottom: 1px solid var(--border, var(--line)); font-size: .9rem; font-weight: 600;
+    }
+    .ba-dots { display: flex; gap: 5px; }
+    .ba-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .ba-tag { margin-left: auto; font-family: var(--mono); font-size: .76rem; padding: .18rem .6rem; border-radius: 6px; }
+
+    /* left = raw chat (viewer look) */
+    .ba-chat .ba-bar { background: #fff; color: var(--ink); }
+    .ba-chat .ba-tag { background: var(--orange-soft); color: var(--orange-dark); }
+    .chat-body { background: #f7f5f2; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 3px; flex: 1; min-height: 340px; }
+    .mrow { display: flex; }
+    .mrow.page { justify-content: flex-end; }
+    .mrow.cust { justify-content: flex-start; }
+    .mrow.gap-top { margin-top: 9px; }
+    .bub { max-width: 74%; padding: .55rem .85rem; border-radius: 16px; font-size: .95rem; line-height: 1.55; word-break: break-word; }
+    .mrow.page .bub { background: var(--navy); color: #e8edf8; border-bottom-right-radius: 4px; }
+    .mrow.cust .bub { background: #fff; color: #1a2030; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.04); border-bottom-left-radius: 4px; }
+    .mask { background: rgba(232,132,44,.22); color: var(--orange-dark); border-radius: 5px; padding: 0 .3rem; font-family: var(--mono); font-size: .86em; font-weight: 600; }
+    .bub .mask.on-dark { background: rgba(255,255,255,.2); color: #ffd9b3; }
+
+    /* middle arrow */
+    .ba-mid { display: flex; align-items: center; justify-content: center; }
+    .ba-arrow {
+      width: 54px; height: 54px; border-radius: 50%; background: var(--green); color: #fff;
+      display: grid; place-items: center; font-size: 1.5rem; box-shadow: var(--shadow-md);
+    }
+
+    /* right = structured data */
+    .ba-data .ba-bar { background: var(--ink); color: #e9e2d8; border-bottom-color: rgba(255,255,255,.08); }
+    .ba-data .ba-tag { background: var(--green-soft); color: var(--green-dark); }
+    .data-body {
+      background: #211b16; color: #d4cec7; flex: 1; min-height: 340px;
+      padding: 1.1rem 1.2rem; font-family: var(--mono); font-size: .82rem; line-height: 1.85;
+      white-space: pre-wrap; overflow-x: auto; tab-size: 2;
+    }
+    .data-body .n  { color: #d98f6a; }   /* number */
+    .data-body .c  { color: #6f655c; }   /* comment/dim */
+    .data-body .mk { color: #ffb570; background: rgba(232,132,44,.16); border-radius: 4px; padding: 0 .25rem; } /* masked token */
+    /* markdown view */
+    .data-body .h1 { color: #ffb570; font-weight: 600; }
+    .data-body .li { color: #9a8c7f; }
+    .data-body .hr { color: #43392f; }
+    .data-body .t  { color: #6f655c; }                   /* timestamp */
+    .data-body .rp { color: #8fd0a7; font-weight: 600; } /* role: page */
+    .data-body .rc { color: #e0a56a; font-weight: 600; } /* role: customer */
+
+    .ba-note { margin-top: 1.5rem; font-size: 1rem; color: var(--muted); text-align: center; }
+    .ba-note b { color: var(--green-dark); }
+
+    /* ══════════ INSTRUCTOR / ABOUT ══════════ */
+    .instructor-card {
+      margin-top: 2.8rem; background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+      padding: 2.2rem; display: grid; grid-template-columns: 250px 1fr; gap: 2.4rem;
+      align-items: start; text-align: left;
+    }
+    .instructor-photo {
+      width: 250px; height: 320px; object-fit: cover; border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md); background: var(--bg-soft);
+    }
+    .instructor-role {
+      display: inline-block; font-size: .95rem; font-weight: 600; color: var(--green);
+      background: var(--green-soft); border: 1px solid #c0dfd0;
+      padding: .35rem 1rem; border-radius: 999px; margin-bottom: 1.1rem;
+    }
+    .instructor-bio { font-size: 1.1rem; color: var(--body); line-height: 1.8; margin-bottom: 1.7rem; max-width: 620px; }
+    .instructor-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.7rem; }
+    .istat { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1rem; text-align: center; }
+    .istat-num { font-size: 1.7rem; font-weight: 800; color: var(--green); letter-spacing: -.02em; line-height: 1.1; }
+    .istat-label { font-size: .92rem; color: var(--muted); margin-top: .35rem; line-height: 1.35; }
+    .proof-images { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .proof-images img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+    .instructor-cta { text-align: center; margin-top: 2.2rem; }
+
+    /* ── FAQ ── */
+    .faq { max-width: 780px; margin: 2.8rem auto 0; text-align: left; }
+    .faq details {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.1rem 1.4rem; margin-bottom: .9rem; box-shadow: var(--shadow-sm);
+    }
+    .faq summary { font-weight: 600; font-size: 1.08rem; color: var(--ink); cursor: pointer; }
+    .faq details p { color: var(--muted); font-size: 1.02rem; margin-top: .7rem; line-height: 1.8; }
+    .faq details strong { color: var(--orange); }
+
+    /* ══════════ OFFERS ══════════ */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 3rem; align-items: start; }
+    .price-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-lg);
+      padding: 0 0 1.8rem; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .price-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .price-card.featured { border-color: var(--green); border-width: 2px; box-shadow: var(--shadow-md); transform: translateY(-8px); }
+    .price-card.featured:hover { transform: translateY(-11px); box-shadow: var(--shadow-lg); }
+    .price-body { padding: 0 1.7rem; display: flex; flex-direction: column; flex: 1; }
+
+    /* offer mini-diagram header */
+    .offer-viz { position: relative; background: radial-gradient(120% 120% at 50% 0%, #2a211a 0%, #1b1510 100%); padding: .6rem .5rem; border-bottom: 1px solid var(--line); }
+    .price-card.featured .offer-viz { background: radial-gradient(120% 120% at 50% 0%, #1b3528 0%, #10241a 100%); }
+    .offer-viz svg { display: block; width: 100%; height: 150px; }
+
+    .price-badge {
+      display: inline-block; font-size: .82rem; font-weight: 700;
+      background: var(--green); color: #fff;
+      padding: .25rem .9rem; border-radius: 999px; margin: 1.4rem 0 .3rem; align-self: flex-start;
+    }
+    .price-tier { font-size: .86rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 1.4rem 0 .35rem; }
+    .featured .price-tier { color: var(--green); }
+    .price-name { font-size: 1.2rem; font-weight: 800; color: var(--ink); line-height: 1.3; margin-bottom: .7rem; }
+    .price-desc { font-size: .98rem; color: var(--muted); margin-bottom: 1.1rem; line-height: 1.6; }
+    .price-feat { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 1.6rem; flex: 1; }
+    .price-feat li { font-size: .98rem; display: flex; gap: 9px; align-items: flex-start; }
+    .price-feat li::before { content: '→'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+    .price-card .btn { width: 100%; text-align: center; }
+
+    /* enterprise concept note inside Ultimate */
+    .ent-note {
+      background: var(--peach); border: 1px dashed #e8842c; border-radius: 12px;
+      padding: .8rem 1rem; font-size: .92rem; color: var(--orange-dark); line-height: 1.6; margin-bottom: 1.2rem;
+    }
+    .ent-note b { color: #a3521a; }
+
+    /* ── CTA band ── */
+    .cta-band { padding: 0 0 5.5rem; }
+    .cta-inner {
+      background: linear-gradient(135deg, var(--ink) 0%, #3d2e25 60%, #2b1e18 100%);
+      border-radius: var(--radius-lg); padding: 3.8rem 2.5rem; text-align: center; color: #fff;
+    }
+    .cta-inner h2 { color: #fff; margin-bottom: .7rem; }
+    .cta-inner p  { color: #c4bab2; max-width: 560px; margin: 0 auto 1.9rem; font-size: 1.1rem; }
+
+    /* ── footer ── */
+    footer { border-top: 1px solid var(--line); background: var(--bg); padding: 2.6rem 0; }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .95rem; color: var(--muted); }
+    .foot-links { display: flex; gap: 1.5rem; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--green); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      html { font-size: 17px; }
+      section { padding: 4rem 0; }
+      .nav-links  { display: none; }
+      .hero       { padding: 4rem 0; }
+      .hero-grid  { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-card  { display: none; }
+      .cards, .steps, .pricing-grid { grid-template-columns: 1fr; }
+      .fit-grid   { grid-template-columns: 1fr; }
+      .flow-cols  { grid-template-columns: 1fr; gap: 1.3rem; }
+      .ba-grid    { grid-template-columns: 1fr; }
+      .ba-mid     { padding: .3rem 0; }
+      .ba-arrow   { transform: rotate(90deg); }
+      .price-card.featured { transform: none; }
+      .cta-inner  { padding: 2.6rem 1.4rem; }
+      .instructor-card { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; justify-items: center; }
+      .instructor-photo { width: 100%; max-width: 320px; height: auto; }
+      .proof-images { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .card, .price-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#">
+      <span class="logo-mark">H</span>หัวหน้าฮง - โปรแกรมเมอร์ซาลาเปา
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">ปัญหา</a></li>
+      <li><a href="#fit">เหมาะกับใคร</a></li>
+      <li><a href="#flow">วิธีทำงาน</a></li>
+      <li><a href="#credit">หลักฐาน</a></li>
+      <li><a href="#instructor">ผู้สอน</a></li>
+      <li><a href="#goldilock">เลือก Offer</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#goldilock">เลือก Offer</a>
+  </div>
+</nav>
+
+<!-- ══════════ 1 · HERO ══════════ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="chip">เหมาะสำหรับเพจ Consulting ที่มีองค์ความรู้อยู่ในแชทจำนวนมาก</span>
+      <h1>Extract Your <span class="acc">Enterprise Brain</span><br> From FB Chat</h1>
+      <p class="lead">ถอดองค์ความรู้ วิธีคิดของคุณ จากแชทลูกค้านับพัน — สร้างสมองที่มีวิธีคิดแบบเดียวกับคุณ ตัดสินใจเหมือนกับคุณได้</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#goldilock">จะเอาแบบนี้</a>
+        <a class="btn btn-secondary" href="#problem">ดูก่อนว่าช่วยอย่างไร</a>
+      </div>
+      <p class="hero-note">📋 ดึงข้อมูลแชทจาก Facebook Page · ปกปิดข้อมูลส่วนตัวอัตโนมัติ · พร้อมส่ง AI วิเคราะห์</p>
+    </div>
+
+    <div class="hero-card" aria-hidden="true">
+      <div class="hc-head">
+        <span class="hc-title">สิ่งที่คุณจะได้รับ</span>
+        <span class="hc-tag">● พร้อมลุย</span>
+      </div>
+      <div class="hc-flow">
+        <span class="ok">✓</span> ระบบดึงข้อมูลอัตโนมัติ<br>
+        <span class="ok">✓</span> ปกปิดชื่อ · ที่อยู่ · อีเมล<br>
+        <span class="ok">✓</span> framework การคิดของคุณ<br>
+      </div>
+      <ul class="hc-list">
+        <li><span class="check">✓</span>ไม่ต้องทำเอง ฮงทำทั้งหมดให้ Do For You</li>
+        <li><span class="check">✓</span>ข้อมูลลูกค้าปลอดภัย ปกปิดตัวตนก่อน save</li>
+      </ul>
+      <a class="btn btn-primary" href="#goldilock">จะเอาแบบนี้</a>
+      <p class="hc-note">ดูรายละเอียด Offer ด้านล่าง</p>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ 2 · PROBLEM ══════════ -->
+<section id="problem">
+  <div class="wrap center">
+    <span class="kicker"><span class="num">01</span>ปัญหาที่คุณเจอ</span>
+    <h2>ความรู้ วิธีคิด ของคุณอยู่ในแชทนับพัน<br>ดึงออกมาไม่ได้ — ต้องตอบเองทุกวัน</h2>
+    <p class="lead">ทุกแชทที่คุณตอบ คือความรู้และวิธีคิดที่สะสมมา แต่ไม่มีทางดึงออกมาใช้ประโยชน์ได้</p>
+    <div class="cards">
+      <div class="card">
+        <span class="icon">🔄</span>
+        <h3>ตอบคำถามเดิมซ้ำทุกวัน</h3>
+        <p>ลูกค้าใหม่ทุกคนถามเรื่องเดิม ต้องอธิบายซ้ำ ใช้เวลาเยอะ ทั้งที่เคยตอบไปแล้วหลายร้อยครั้ง</p>
+      </div>
+      <div class="card">
+        <span class="icon">💭</span>
+        <h3>วิธีคิดจมอยู่ในแชทที่ไม่มีใครเห็น</h3>
+        <p>ประสบการณ์และ framework การตัดสินใจของคุณอยู่ในแชทเหล่านั้น แต่ไม่มีทางดึงออกมาใช้ต่อได้</p>
+      </div>
+      <div class="card">
+        <span class="icon">⏳</span>
+        <h3>ถ้าหยุดตอบ ลูกค้ารอ รายได้หาย</h3>
+        <p>ทุกอย่างผูกอยู่กับเวลาของคุณคนเดียว ไม่มีระบบที่ทำแทนคุณได้ แม้ว่าความรู้มีอยู่แล้ว</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 3 · FIT ══════════ -->
+<section class="sec-soft" id="fit">
+  <div class="wrap center">
+    <span class="kicker"><span class="num">02</span>เหมาะกับใคร</span>
+    <h2>เช็กก่อนว่านี่คือสิ่งที่คุณต้องการ</h2>
+    <p class="lead">เครื่องมือนี้ถูกออกแบบมาสำหรับคนที่มีความรู้อยู่ในแชท<br>ไม่ใช่ทุกเพจที่จะได้ประโยชน์เท่ากัน</p>
+    <div class="fit-grid">
+      <div class="fit-box ok">
+        <h4>✓ เหมาะกับ</h4>
+        <ul>
+          <li>เพจ consulting ที่คุยกับลูกค้าผ่านแชทจำนวนมาก</li>
+          <li>ตอบลูกค้าช้า ใช้เวลาเยอะในแต่ละแชท</li>
+          <li>อธิบายเรื่องเดิมซ้ำๆ ให้ลูกค้าใหม่ทุกคน</li>
+          <li>อยากสร้างระบบที่ทำงานหรือตัดสินใจแทนคุณได้</li>
+        </ul>
+      </div>
+      <div class="fit-box no">
+        <h4>✗ ไม่เหมาะกับ</h4>
+        <ul>
+          <li>เพจที่ปิดการขายในแชทอย่างเดียว ไม่มีบทสนทนา</li>
+          <li>ข้อมูลบทสนทนา ไม่มีองค์ความรู้ การตัดสินใจใดๆ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 4 · FLOW (pixel canvas) ══════════ -->
+<section id="flow">
+  <div class="wrap center">
+    <span class="kicker"><span class="num">03</span>วิธีทำงาน</span>
+    <h2>จากแชทในเพจ สู่ สมองที่คิดแบบคุณ</h2>
+    <p class="lead">ข้อมูลบทสนทนาทั้งหมดถูกดึงออกมา วิ่งผ่านสายพานปกปิดตัวตน แล้วหลอมเป็นสมองที่พร้อมตอบแทนคุณ</p>
+
+    <div class="flow-stage">
+      <div class="flow-canvas-wrap">
+        <svg class="flow-scene" viewBox="0 0 1000 380" role="img"
+          aria-label="แอนิเมชันแสดงการไหลของข้อมูลจากแชท Facebook ผ่านสายพานปกปิดตัวตน ไปรวมเป็นสมอง AI ที่ตอบแชทเพจได้">
+          <defs>
+            <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f3a35a"/><stop offset="1" stop-color="#e8842c"/>
+            </linearGradient>
+            <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5aad88"/><stop offset="1" stop-color="#2e7d5b"/>
+            </linearGradient>
+            <radialGradient id="brainHalo">
+              <stop offset="0" stop-color="#2e7d5b" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#2e7d5b" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
+            <filter id="glow" x="-120%" y="-120%" width="340%" height="340%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- conduit -->
+          <line x1="250" y1="190" x2="755" y2="190" stroke="#ece0cd" stroke-width="12" stroke-linecap="round"/>
+          <line class="conduit-a" x1="250" y1="190" x2="500" y2="190" stroke="url(#gOrange)" stroke-width="3.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <line class="conduit-b" x1="500" y1="190" x2="755" y2="190" stroke="url(#gGreen)"  stroke-width="3.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+
+          <!-- STAGE 1 · chat window -->
+          <g class="stage-chat">
+            <rect x="58" y="108" width="196" height="164" rx="18" fill="#fff" stroke="#e4dccf"/>
+            <circle cx="80" cy="130" r="4.5" fill="#f87171"/><circle cx="95" cy="130" r="4.5" fill="#fbbf24"/><circle cx="110" cy="130" r="4.5" fill="#34d399"/>
+            <line x1="58" y1="148" x2="254" y2="148" stroke="#f0ece4"/>
+            <rect class="b1" x="128" y="164" width="112" height="28" rx="10" fill="#1a2744"/>
+            <rect class="b2" x="74"  y="202" width="98"  height="24" rx="10" fill="#eef1f6" stroke="#e2e6ee"/>
+            <rect class="b3" x="128" y="238" width="112" height="26" rx="10" fill="#1a2744"/>
+          </g>
+
+          <!-- STAGE 2 · privacy shield / conveyor -->
+          <g class="stage-shield">
+            <rect x="416" y="120" width="168" height="140" rx="20" fill="rgba(46,125,91,.06)" stroke="#bedfcf"/>
+            <rect class="scanbeam" x="426" y="130" width="12" height="120" rx="6" fill="url(#gGreen)" opacity=".45" filter="url(#soft)"/>
+            <g transform="translate(486,78)">
+              <rect x="0" y="14" width="28" height="22" rx="4" fill="#2e7d5b"/>
+              <path d="M5 14 v-6 a9 9 0 0 1 18 0 v6" fill="none" stroke="#2e7d5b" stroke-width="3.2"/>
+              <circle cx="14" cy="24" r="3" fill="#fff"/>
+            </g>
+            <text x="500" y="284" text-anchor="middle" class="shield-label">ปกปิดตัวตน</text>
+          </g>
+
+          <!-- STAGE 3 · brain -->
+          <g class="stage-brain">
+            <circle class="halo" cx="840" cy="190" r="74" fill="url(#brainHalo)"/>
+            <g class="brainnet" stroke="#2e7d5b" stroke-width="1.6" stroke-opacity=".5" fill="#2e7d5b">
+              <line x1="840" y1="190" x2="840" y2="156"/><line x1="840" y1="190" x2="806" y2="174"/>
+              <line x1="840" y1="190" x2="874" y2="176"/><line x1="840" y1="190" x2="800" y2="202"/>
+              <line x1="840" y1="190" x2="880" y2="204"/><line x1="840" y1="190" x2="822" y2="224"/>
+              <line x1="840" y1="190" x2="860" y2="224"/><line x1="806" y1="174" x2="800" y2="202"/>
+              <line x1="874" y1="176" x2="880" y2="204"/>
+              <circle cx="840" cy="190" r="7.5" filter="url(#glow)"/>
+              <circle cx="840" cy="156" r="5"/><circle cx="806" cy="174" r="5"/><circle cx="874" cy="176" r="5"/>
+              <circle cx="800" cy="202" r="5"/><circle cx="880" cy="204" r="5"/><circle cx="822" cy="224" r="4.5"/>
+              <circle cx="860" cy="224" r="4.5"/>
+            </g>
+            <text x="840" y="282" text-anchor="middle" class="brain-label">สมองของคุณ</text>
+          </g>
+
+          <!-- OUTPUT · reply to page -->
+          <path class="out-path" d="M840 262 V308" stroke="url(#gGreen)" stroke-width="3.5" stroke-dasharray="2 11" fill="none"/>
+          <g class="stage-reply">
+            <rect x="766" y="308" width="148" height="52" rx="13" fill="#fff" stroke="#e4dccf"/>
+            <text x="784" y="332" class="reply-label">ตอบแชทเพจ</text>
+            <g class="typing" fill="#8892a4"><circle cx="790" cy="346" r="3.2"/><circle cx="802" cy="346" r="3.2"/><circle cx="814" cy="346" r="3.2"/></g>
+          </g>
+
+          <g class="particles"></g>
+        </svg>
+      </div>
+      <div class="flow-cols">
+        <div class="flow-col">
+          <h4><span class="cnum">1</span>แชท Facebook</h4>
+          <p>บทสนทนากับลูกค้านับพันในเพจ ถูกดึงออกมาทีละข้อความ</p>
+        </div>
+        <div class="flow-col">
+          <h4><span class="cnum">2</span>สายพานปกปิดตัวตน</h4>
+          <p>ชื่อ · อีเมล · ที่อยู่ ถูกปกปิดทันทีในหน่วยความจำ ก่อนบันทึก</p>
+        </div>
+        <div class="flow-col">
+          <h4><span class="cnum">3</span>หลอมเป็นสมอง</h4>
+          <p>AI วิเคราะห์ ถอด framework การคิด รวมเป็นสมองของคุณ</p>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <span class="flow-outcome">🧠 → 💬 <b>สมองนี้นำไปตอบแชท Facebook Page แทนคุณได้</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 5 · EVIDENCE (real data before/after) ══════════ -->
+<section class="sec-soft" id="credit">
+  <div class="wrap center">
+    <span class="kicker"><span class="num">04</span>หลักฐาน · ผลทดสอบจริง</span>
+    <h2>บทสนทนาดิบ → ข้อมูลที่ปกปิดตัวตน พร้อมวิเคราะห์</h2>
+    <p class="lead">นี่คือ output จริงจากระบบ — ซ้ายคือแชทที่ดึงมา ขวาคือไฟล์ข้อมูลที่ปกปิดตัวตนแล้ว</p>
+
+    <div class="ba-grid">
+      <!-- BEFORE: raw chat (viewer look) -->
+      <div class="ba-panel ba-chat">
+        <div class="ba-bar">
+          <span class="ba-dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></span>
+          Chat Viewer
+          <span class="ba-tag">BEFORE · แชทดิบ</span>
+        </div>
+        <div class="chat-body">
+          <div class="mrow page"><div class="bub">สวัสดีครับ <span class="mask on-dark">customer-39b97597</span> ขอบคุณที่สนใจคอร์ส zero to saas ปรับพื้นฐานการสร้าง web จาก 0 ด้วยทุน 0 บาทนะครับ</div></div>
+          <div class="mrow page"><div class="bub">ตอนนี้<span class="mask on-dark">[เพจ]</span>กำลังทยอยอัพโหลด video ลงคอร์สอยู่นะครับ เดี๋ยวถ้าเสร็จแล้วจะส่ง email ไปแจ้งอีกทีครับ</div></div>
+          <div class="mrow page gap-top"><div class="bub">ดูรายละเอียด UI-Design ได้ที่นี่นะครับ <span class="mask on-dark">[ลิงก์]</span> มีของแจกจาก Challenge Advent Calendar ด้วยครับ</div></div>
+          <div class="mrow cust gap-top"><div class="bub">ครับ หัวหน้า 🙏</div></div>
+          <div class="mrow page gap-top"><div class="bub">ยินดีคับ</div></div>
+          <div class="mrow page"><div class="bub">ตอนนี้<span class="mask on-dark">[เพจ]</span>กำลังพยายามพาคนเข้าบ้าน (เว็ปรร) อยู่ครับ 🥳 ถ้าเข้าทุกวัน น่าจะไม่ลืมว่าเข้าเว็ปยังไงคับ 55</div></div>
+          <div class="mrow page gap-top"><div class="bub">ลิ้งกลุ่ม AI 2nd brain นะครับ <span class="mask on-dark">[ลิงก์]</span> กดพี่ join group ได้เลยนะครับ เดี๋ยว<span class="mask on-dark">[เพจ]</span>มา approve เข้ากลุ่มอีกที</div></div>
+        </div>
+      </div>
+
+      <!-- middle -->
+      <div class="ba-mid"><div class="ba-arrow">→</div></div>
+
+      <!-- AFTER: markdown output -->
+      <div class="ba-panel ba-data">
+        <div class="ba-bar">
+          <span class="ba-dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></span>
+          customer-39b97597.md
+          <span class="ba-tag">AFTER · ปกปิดแล้ว</span>
+        </div>
+        <div class="data-body md"><span class="h1"># customer-39b97597</span>
+<span class="li">- ลูกค้า: </span><span class="mk">customer-39b97597</span>
+<span class="li">- เพจ: เพจ</span>
+<span class="li">- ข้อความแรกที่เก็บได้: </span><span class="t">2026-11-15 19:12</span>
+<span class="li">- ข้อความล่าสุด: </span><span class="t">2026-12-08 15:25</span>
+<span class="li">- จำนวนข้อความในบทสนทนา: </span><span class="n">11</span>
+<span class="hr">---</span>
+<span class="t">[2026-11-15 19:12]</span> <span class="rp">เพจ:</span> สวัสดีครับ<span class="mk">[ชื่อ]</span>
+    ขอบคุณที่สนใจคอร์ส zero to saas
+    ปรับพื้นฐานการสร้าง web จาก 0 ด้วยทุน 0 บาท
+<span class="t">[2026-12-02 11:05]</span> <span class="rp">เพจ:</span> ดูรายละเอียด UI-Design ได้ที่นี่
+    <span class="mk">[ลิงก์]</span> มีของแจกจาก Advent Calendar ด้วย
+<span class="t">[2026-12-02 11:08]</span> <span class="rc">customer:</span> ครับ หัวหน้า
+<span class="t">[2026-12-02 11:24]</span> <span class="rp">เพจ:</span> ยินดีคับ
+<span class="t">[2026-12-08 15:25]</span> <span class="rp">เพจ:</span> ลิ้งกลุ่ม AI 2nd brain นะครับ
+    <span class="mk">[ลิงก์]</span> กดพี่ join group ได้เลย
+<span class="c"># ชื่อ · อีเมล · ที่อยู่ · ลิงก์ ถูกปกปิดก่อน save</span></div>
+      </div>
+    </div>
+    <p class="ba-note">ทดสอบจริงบนเพจของเราเอง · <b>5 บทสนทนา · 36 ข้อความ</b> · ปกปิดตัวตน 100% ก่อนบันทึกลงไฟล์ <code style="font-family:var(--mono);font-size:.9em">.md</code> + <code style="font-family:var(--mono);font-size:.9em">.json</code></p>
+  </div>
+</section>
+
+<!-- ══════════ 6 · INSTRUCTOR ══════════ -->
+<section id="instructor">
+  <div class="wrap center">
+    <span class="kicker"><span class="num">05</span>ทำไมเชื่อฮงได้</span>
+    <h2>หัวหน้าฮง โปรแกรมเมอร์ซาลาเปา</h2>
+    <p class="lead">คนที่ลงมือทำระบบนี้จริง · ศึกษาและสร้างคอนเทนต์ AI tools อย่างต่อเนื่อง</p>
+
+    <div class="instructor-card">
+      <img class="instructor-photo"
+        src="https://jniiwuygfotjntpizjlv.supabase.co/storage/v1/object/public/landing-images/798e2191-3369-45bf-a5d9-eaaa67a1f94a/1796208808773.jpg"
+        alt="หัวหน้าฮง โปรแกรมเมอร์ซาลาเปา" loading="lazy" />
+      <div>
+        <span class="instructor-role">นักพัฒนาซอฟต์แวร์ · 8 ปีในวงการ</span>
+        <p class="instructor-bio">ฮงเป็นโปรแกรมเมอร์ที่ Agoda มา 3+ ปี และเคยเป็นผู้ให้คำปรึกษาในการทำซอฟต์แวร์ มา 4 ปี<br/> เข้าใจวิธีการออกแบบซอฟต์แวร์หลากหลาย และถนัดการออกแบบระบบที่ใช้ได้จริงและยั่นยืน</p>
+        <div class="instructor-stats">
+          <div class="istat">
+            <div class="istat-num">1.5M+</div>
+            <div class="istat-label">Views ใน 90 วัน</div>
+          </div>
+          <div class="istat">
+            <div class="istat-num">30+</div>
+            <div class="istat-label">ผู้เข้าร่วม Workshop สด</div>
+          </div>
+          <div class="istat">
+            <div class="istat-num">8 ปี</div>
+            <div class="istat-label">ประสบการณ์พัฒนาซอฟต์แวร์</div>
+          </div>
+        </div>
+        <div class="proof-images">
+          <img src="https://jniiwuygfotjntpizjlv.supabase.co/storage/v1/object/public/landing-images/798e2191-3369-45bf-a5d9-eaaa67a1f94a/1796208824629.png" alt="สถิติ views 90 วัน" loading="lazy" />
+          <img src="https://jniiwuygfotjntpizjlv.supabase.co/storage/v1/object/public/landing-images/798e2191-3369-45bf-a5d9-eaaa67a1f94a/1796209054145.png" alt="คอนเทนต์ที่มี views สูงสุด" loading="lazy" />
+        </div>
+      </div>
+    </div>
+    <div class="instructor-cta">
+      <a href="#goldilock" class="btn btn-primary">เรียนกับฮง →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 7 · Q&A ══════════ -->
+<section class="sec-soft" id="qa">
+  <div class="wrap center">
+    <span class="kicker"><span class="num">06</span>คำถามที่พบบ่อย</span>
+    <h2>ก่อนตัดสินใจ</h2>
+    <div class="faq">
+      <details>
+        <summary>ต้องทำอะไรบ้าง?</summary>
+        <p>ฮงทำทั้งหมดให้ — คุณแค่ให้ access Facebook Page และเลือก offer ที่ต้องการ ไม่ต้องรู้เรื่อง technical เลย</p>
+      </details>
+      <details>
+        <summary>ข้อความลูกค้าปลอดภัยไหม?</summary>
+        <p>เราปกปิดข้อมูลที่ระบุตัวตนได้ทั้งหมด — ชื่อ Facebook, ชื่อคน, อีเมล, ที่อยู่<br>ข้อมูลดิบไม่ถูกบันทึกลงไฟล์เลย ปกปิดทันทีในหน่วยความจำก่อน save</p>
+      </details>
+      <details>
+        <summary>ข้อจำกัดในการดึงข้อมูลคืออะไร?</summary>
+        <p>Facebook API อนุญาตดึงได้สูงสุด <strong>20 ข้อความล่าสุด</strong>ต่อแชท แต่ดึงได้กี่แชทก็ได้ เรียงจากใหม่สุดไปเก่าสุด กำหนดจำนวนได้เอง<br><br><strong>Data Platform (Real-time)</strong> แก้ปัญหานี้ด้วยการรับข้อมูล real-time ทุกครั้งที่มีแชทใหม่ — ไม่มีข้อมูลหาย</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 7 · OFFERS ══════════ -->
+<section class="sec-peach" id="goldilock">
+  <div class="wrap center">
+    <span class="kicker orange"><span class="num">07</span>Offer ที่เหมาะกับคุณ</span>
+    <h2>เลือก Offer ที่เหมาะกับคุณ</h2>
+    <p class="lead">3 ระดับ ตามความต้องการและความพร้อม — แต่ละระดับต่างกันที่ "วิธีดึง" และ "สิ่งที่ได้" ดูภาพประกอบในแต่ละการ์ด</p>
+    <div class="pricing-grid">
+
+      <!-- LITE: schedule / batch -->
+      <div class="price-card">
+        <div class="offer-viz" aria-hidden="true">
+          <svg viewBox="0 0 300 150" class="viz-lite"></svg>
+        </div>
+        <div class="price-body">
+          <span class="price-tier">Offer Lite</span>
+          <span class="price-name">Schedule Delivery<br>ติดตั้งครั้งเดียว อัปเดตเป็นรอบ</span>
+          <p class="price-desc">เหมาะกับเพจ traffic น้อย–ปานกลาง <br/> ดึงข้อมูลออกมาเป็น <b>batch</b> ตามรอบเวลา แล้วบันทึกลง database</p>
+          <ul class="price-feat">
+            <li>ตั้งเวลาดึงอัตโนมัติ → ดึงเป็น batch → บันทึกลง DB</li>
+            <li>สอนรัน sync ด้วยตัวเองได้</li>
+            <li>ดึงแชทใหม่ได้ทุกเมื่อที่ต้องการ</li>
+            <li>เริ่มได้เลยตอนนี้</li>
+          </ul>
+          <a href="#" class="btn btn-secondary" onclick="return false;">พร้อมแล้ว!</a>
+        </div>
+      </div>
+
+      <!-- DATA PLATFORM: realtime webhook -->
+      <div class="price-card featured">
+        <div class="offer-viz" aria-hidden="true">
+          <svg viewBox="0 0 300 150" class="viz-rt"></svg>
+        </div>
+        <div class="price-body">
+          <span class="price-tier">Offer Standard</span>
+          <span class="price-name">Platform อัปเดตข้อมูล Real-time</span>
+          <p class="price-desc">เหมาะกับเพจ traffic สูง <br/> แชทใหม่เข้า → <b>webhook</b> → web app → บันทึกลง database ทันที</p>
+          <ul class="price-feat">
+            <li><b>ได้ทุกอย่างเหมือน Lite</b></li>
+            <li>แชทใหม่เข้า → บันทึกอัตโนมัติ real-time</li>
+            <li>ไม่มีข้อมูลหาย</li>
+            <li>อัปเดต/ดูข้อมูลผ่าน web app</li>
+            <li>Dashboard ค้นหาบทสนทนาทั้งหมด</li>
+          </ul>
+          <a href="#" class="btn btn-primary" onclick="return false;">มาเลย</a>
+        </div>
+      </div>
+
+      <!-- ULTIMATE: + enterprise brain -->
+      <div class="price-card">
+        <div class="offer-viz" aria-hidden="true">
+          <svg viewBox="0 0 300 150" class="viz-brain"></svg>
+        </div>
+        <div class="price-body">
+          <span class="price-tier">Offer Ultimate</span>
+          <span class="price-name">Platform + Enterprise Brain</span>
+          <p class="price-desc">เหมาะกับเพจ traffic สูงที่อยากถอดวิธีคิดจริงจัง  เต็มรูปแบบ + สกัดวิธีคิดเป็นสมอง</p>
+          <ul class="price-feat">
+            <li><b>ได้ทุกอย่างเหมือน Standard</b></li>
+            <li>ติดตั้งระบบ Enterprise Brain</li>
+            <li>สกัด framework การคิด → สมองที่ตอบแทนคุณ</li>
+          </ul>
+          <div class="ent-note">
+            🧪 <b>Extract Framework:</b> ดึง framework การคิด วิธีตัดสินใจ ออกมาเป็นระบบ — ยังเป็น concept ใหม่ <br/> เราจะ <b>grow ไปด้วยกันกับคุณ</b>
+          </div>
+          <a href="#" class="btn btn-secondary" onclick="return false;">Inbox คุยรายละเอียด</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 8 · FINAL CTA ══════════ -->
+<div class="cta-band divider-top">
+  <div class="wrap" style="padding-top:5.5rem">
+    <div class="cta-inner">
+      <h2>ทุกวันที่ไม่ดึงข้อมูลออกมา</h2>
+      <p>คือวันที่ความรู้ของคุณยังจมอยู่ในแชทต่อไป — เลือก Offer แล้วเริ่มได้เลย</p>
+      <a class="btn btn-orange" href="#goldilock">เลือก Offer ของฉัน</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Facebook Brain · Extract Knowledge · Build Your Brain</span>
+    <span class="foot-links">
+      <a href="#problem">ปัญหา</a>
+      <a href="#fit">เหมาะกับใคร</a>
+      <a href="#goldilock">เลือก Offer</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   FLOW — smooth motion scene (SVG + requestAnimationFrame)
+   data particles ride the conduit: orange (raw) → green (masked)
+   after crossing the privacy shield at x=500, then merge at brain.
+   Ambient motion (glow, scan, typing, neurons) is CSS-driven.
+   ════════════════════════════════════════════════════════════ */
+(function () {
+  const svg = document.querySelector('.flow-scene');
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const g = svg.querySelector('.particles');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const X0 = 250, XMID = 500, X1 = 755, Y = 190;
+  const parts = [];
+
+  function spawn() {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('r', 5);
+    c.setAttribute('cy', Y);
+    c.setAttribute('cx', X0);
+    c.setAttribute('fill', '#e8842c');
+    c.setAttribute('filter', 'url(#glow)');
+    g.appendChild(c);
+    // trailing halo
+    const tr = document.createElementNS(NS, 'circle');
+    tr.setAttribute('r', 9); tr.setAttribute('cy', Y); tr.setAttribute('cx', X0);
+    tr.setAttribute('fill', '#e8842c'); tr.setAttribute('opacity', '.18');
+    g.insertBefore(tr, c);
+    parts.push({ el: c, tr: tr, x: X0, masked: false });
+  }
+
+  let t = 0;
+  function loop() {
+    t++;
+    if (t % 24 === 0) spawn();
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.x += 3.3;
+      if (!p.masked && p.x >= XMID) {
+        p.masked = true;
+        p.el.setAttribute('fill', '#2e7d5b');
+        p.tr.setAttribute('fill', '#2e7d5b');
+      }
+      p.el.setAttribute('cx', p.x);
+      p.tr.setAttribute('cx', p.x - 6);
+      if (p.x >= X1) { p.el.remove(); p.tr.remove(); parts.splice(i, 1); }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  if (reduce) {
+    // static: a few frozen particles along the lane
+    [300, 360, 560, 650, 720].forEach(x => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', 5); c.setAttribute('cy', Y); c.setAttribute('cx', x);
+      c.setAttribute('fill', x > XMID ? '#2e7d5b' : '#e8842c');
+      c.setAttribute('filter', 'url(#glow)');
+      g.appendChild(c);
+    });
+    return;
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* ════════════════════════════════════════════════════════════
+   OFFER mini-diagrams — smooth animated SVG (viewBox 300 × 150)
+   lite  : ⏱ schedule → BATCH → DB   (dots released in timed bursts)
+   rt    : 💬 → HOOK → APP → DB       (continuous real-time stream)
+   brain : DATA + คิด → extract → 🧠  (particles converge, brain pulses)
+   ════════════════════════════════════════════════════════════ */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+  function addDefs(svg, id, c1, c2) {
+    const d = mk('defs', {});
+    d.innerHTML =
+      '<filter id="glow-' + id + '" x="-120%" y="-120%" width="340%" height="340%">' +
+        '<feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<linearGradient id="grad-' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>';
+    svg.appendChild(d);
+  }
+
+  function node(svg, x, y, label, grad) {
+    const w = 52, h = 34;
+    svg.appendChild(mk('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, fill: grad }));
+    const tx = mk('text', { x: x, y: y + 4.5, 'text-anchor': 'middle', 'font-size': 13, fill: '#fff', 'font-family': 'JetBrains Mono, monospace', 'font-weight': 600 });
+    tx.textContent = label; svg.appendChild(tx);
+  }
+  function wire(svg, x1, x2, y) {
+    svg.appendChild(mk('line', { x1: x1, y1: y, x2: x2, y2: y, stroke: '#5a4e3f', 'stroke-width': 2, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' }));
+  }
+  function cap(svg, x, y, text, fill) {
+    const t = mk('text', { x: x, y: y, 'text-anchor': 'middle', 'font-size': 12, fill: fill || '#b7a893', 'font-family': 'Noto Sans Thai, sans-serif', 'font-weight': 600 });
+    t.textContent = text; svg.appendChild(t);
+  }
+  function part(svg, id, color, r) {
+    return svg.appendChild(mk('circle', { r: r || 4, fill: color, filter: 'url(#glow-' + id + ')' }));
+  }
+
+  // ───────── LITE : scheduled batch ─────────
+  function initLite(svg) {
+    addDefs(svg, 'lite', '#f3a35a', '#e8842c');
+    const y = 92;
+    cap(svg, 150, 28, '⏱  ดึงเป็นรอบ → บันทึกลง DB');
+    wire(svg, 60, 130, y); wire(svg, 170, 240, y);
+    node(svg, 44,  y, '⏱',    'url(#grad-lite)');
+    node(svg, 150, y, 'BATCH', '#7d6a5c');
+    node(svg, 256, y, 'DB',    'url(#grad-lite)');
+    if (reduce) return;
+    const N = 4, dots = [];
+    for (let i = 0; i < N; i++) dots.push(part(svg, 'lite', '#f3a35a'));
+    let phase = 0, hold = 90;
+    (function loop() {
+      if (hold > 0) { hold--; dots.forEach(d => d.setAttribute('opacity', 0)); }
+      else {
+        phase += 0.009;
+        if (phase >= 1) { phase = 0; hold = 90; }        // burst → wait (scheduled)
+        dots.forEach((d, i) => {
+          const local = Math.max(0, Math.min(1, phase * 1.25 - i * 0.08));
+          const x = 60 + local * 196;
+          d.setAttribute('cx', x); d.setAttribute('cy', y);
+          d.setAttribute('opacity', local > 0 && local < 1 ? 1 : 0);
+        });
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // ───────── RT : continuous real-time stream ─────────
+  function initRt(svg) {
+    addDefs(svg, 'rt', '#5aad88', '#2e7d5b');
+    const y = 92;
+    cap(svg, 150, 28, 'แชทใหม่เข้า → บันทึกทันที (real-time)', '#9fd3b6');
+    wire(svg, 44, 104, y); wire(svg, 124, 176, y); wire(svg, 196, 256, y);
+    node(svg, 30,  y, '💬',   '#1a2744');
+    node(svg, 114, y, 'HOOK', 'url(#grad-rt)');
+    node(svg, 186, y, 'APP',  'url(#grad-rt)');
+    node(svg, 270, y, 'DB',   '#1f5c42');
+    if (reduce) return;
+    const N = 6, dots = [];
+    for (let i = 0; i < N; i++) dots.push({ el: part(svg, 'rt', '#8fe0b4'), p: i / N });
+    (function loop() {
+      dots.forEach(d => {
+        d.p += 0.0055; if (d.p > 1) d.p -= 1;
+        const x = 44 + d.p * (256 - 44);
+        d.el.setAttribute('cx', x); d.el.setAttribute('cy', y);
+        d.el.setAttribute('opacity', 1);
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // ───────── BRAIN : extract framework → brain ─────────
+  function initBrain(svg) {
+    addDefs(svg, 'brain', '#5aad88', '#2e7d5b');
+    const bx = 228, by = 86;
+    cap(svg, 110, 24, 'extract framework', '#e0a56a');
+    // halo
+    const glow = mk('circle', { cx: bx, cy: by, r: 30, fill: '#2e7d5b', opacity: .22 });
+    svg.appendChild(glow);
+    // sources
+    node(svg, 48, 58, 'DATA', '#7d6a5c');
+    node(svg, 48, 114, 'คิด', 'url(#grad-brain)');
+    wire(svg, 74, bx - 24, 60); wire(svg, 74, bx - 24, 112);
+    // brain ring + neurons
+    svg.appendChild(mk('circle', { cx: bx, cy: by, r: 26, fill: 'none', stroke: '#2e7d5b', 'stroke-width': 2.5 }));
+    const neur = [[bx, by - 14], [bx - 14, by - 4], [bx + 14, by - 4], [bx - 9, by + 12], [bx + 9, by + 12]];
+    const ncirc = neur.map(p => svg.appendChild(mk('circle', { cx: p[0], cy: p[1], r: 3.2, fill: '#2e7d5b', filter: 'url(#glow-brain)' })));
+    const bt = mk('text', { x: bx, y: by + 6, 'text-anchor': 'middle', 'font-size': 18 }); bt.textContent = '🧠'; svg.appendChild(bt);
+    if (reduce) return;
+    const srcs = [{ x: 74, y: 60 }, { x: 74, y: 112 }];
+    const parts = [];
+    for (let i = 0; i < 8; i++) parts.push({ el: part(svg, 'brain', i % 2 ? '#f3a35a' : '#b7a893', 3.5), p: (i / 8), s: i % 2 });
+    let pulse = 0;
+    (function loop() {
+      pulse += 0.045;
+      glow.setAttribute('r', 28 + Math.sin(pulse) * 5);
+      glow.setAttribute('opacity', (0.18 + (Math.sin(pulse) + 1) * 0.07).toFixed(3));
+      ncirc.forEach((n, k) => n.setAttribute('opacity', (0.55 + (Math.sin(pulse + k) + 1) * 0.22).toFixed(3)));
+      parts.forEach(d => {
+        d.p += 0.009; if (d.p > 1) d.p -= 1;
+        const s = srcs[d.s];
+        const e = 1 - Math.pow(1 - d.p, 2);                // ease-out toward brain
+        d.el.setAttribute('cx', s.x + (bx - s.x) * e);
+        d.el.setAttribute('cy', s.y + (by - s.y) * e);
+        d.el.setAttribute('opacity', (1 - d.p * 0.8).toFixed(2));
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  const lite = document.querySelector('.viz-lite');
+  const rt = document.querySelector('.viz-rt');
+  const brain = document.querySelector('.viz-brain');
+  if (lite) initLite(lite);
+  if (rt) initRt(rt);
+  if (brain) initBrain(brain);
+})();
+</script>
+
+</body>
+</html>
