@@ -420,6 +420,11 @@
     .featured .price-tier { color: var(--green); }
     .price-name { font-size: 1.2rem; font-weight: 800; color: var(--ink); line-height: 1.3; margin-bottom: .7rem; }
     .price-desc { font-size: .98rem; color: var(--muted); margin-bottom: 1.1rem; line-height: 1.6; }
+    .price-amount { display: flex; text-align:center; justify-content: center; align-items: baseline; gap: .4rem; margin: .1rem 0 1.1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+    .price-amount .val { font-size: 2.1rem; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1; }
+    .featured .price-amount .val { color: var(--green); }
+    .price-amount .cur { font-size: 1rem; font-weight: 700; color: var(--muted); }
+    .price-amount.contact .val { font-size: 1.5rem; color: var(--green-dark); }
     .price-feat { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 1.6rem; flex: 1; }
     .price-feat li { font-size: .98rem; display: flex; gap: 9px; align-items: flex-start; }
     .price-feat li::before { content: '→'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
@@ -823,6 +828,7 @@
         <div class="price-body">
           <span class="price-tier">Offer Lite</span>
           <span class="price-name">Schedule Delivery<br>ติดตั้งครั้งเดียว อัปเดตเป็นรอบ</span>
+          <div class="price-amount"><span class="val">19,999</span><span class="cur">บาท</span></div>
           <p class="price-desc">เหมาะกับเพจ traffic น้อย–ปานกลาง <br/> ดึงข้อมูลออกมาเป็น <b>batch</b> ตามรอบเวลา แล้วบันทึกลง database</p>
           <ul class="price-feat">
             <li>ตั้งเวลาดึงอัตโนมัติ → ดึงเป็น batch → บันทึกลง DB</li>
@@ -842,6 +848,7 @@
         <div class="price-body">
           <span class="price-tier">Offer Standard</span>
           <span class="price-name">Platform อัปเดตข้อมูล Real-time</span>
+          <div class="price-amount"><span class="val">39,999</span><span class="cur">บาท</span></div>
           <p class="price-desc">เหมาะกับเพจ traffic สูง <br/> แชทใหม่เข้า → <b>webhook</b> → web app → บันทึกลง database ทันที</p>
           <ul class="price-feat">
             <li><b>ได้ทุกอย่างเหมือน Lite</b></li>
@@ -862,6 +869,7 @@
         <div class="price-body">
           <span class="price-tier">Offer Ultimate</span>
           <span class="price-name">Platform + Enterprise Brain</span>
+          <div class="price-amount contact"><span class="val">ติดต่อแชท</span></div>
           <p class="price-desc">เหมาะกับเพจ traffic สูงที่อยากถอดวิธีคิดจริงจัง  เต็มรูปแบบ + สกัดวิธีคิดเป็นสมอง</p>
           <ul class="price-feat">
             <li><b>ได้ทุกอย่างเหมือน Standard</b></li>
